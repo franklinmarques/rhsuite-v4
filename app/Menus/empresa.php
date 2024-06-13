@@ -151,7 +151,7 @@ return [
     ],
     [
         'title' => 'Requisições de Pessoal',
-        'icon' => 'briefcase',
+        'icon' => 'archive',
         'id' => 'IN',
         'value' => '1',
         'url' => 'requisicoes-de-pessoal',
@@ -185,7 +185,7 @@ return [
     ],*/
     [
         'title' => 'Ferramentas de Assessment',
-        'icon' => 'charts',
+        'icon' => 'bar-chart',
         'id' => 'AS',
         'value' => '17',
         'children' => [
@@ -209,7 +209,7 @@ return [
     ],
     [
         'title' => 'Gestão de Desempenho',
-        'icon' => 'stats',
+        'icon' => 'line-chart',
         'id' => 'DE',
         'value' => '18',
         'children' => [
@@ -293,7 +293,7 @@ return [
     ],
     [
         'title' => 'Gestão de Ordens de Serviço',
-        'icon' => 'sticky-note-o',
+        'icon' => 'sticky-note',
         'id' => 'OS',
         'value' => '20',
         'url' => 'facilities/ordens-de-servico',
@@ -335,7 +335,7 @@ return [
     ],*/
     [
         'title' => 'Gestão de PJs',
-        'icon' => 'user-plus',
+        'icon' => 'id-card',
         'id' => 'PJ',
         'value' => '24',
         'url' => 'pj/colaboradores',
@@ -366,7 +366,7 @@ return [
     ],*/
     [
         'title' => 'Gestão Operacional ST',
-        'icon' => 'history',
+        'icon' => 'suitcase',
         'id' => 'IN',
         'value' => '1',
         'children' => [
@@ -382,7 +382,7 @@ return [
     ],
     [
         'title' => 'Gestão Operacional CD',
-        'icon' => 'history',
+        'icon' => 'blind',
         'id' => 'IN',
         'value' => '1',
         'children' => [
@@ -462,7 +462,7 @@ return [
     ],*/
     [
         'title' => 'Gestão Operacional Libras',
-        'icon' => 'history',
+        'icon' => 'asl-interpreting',
         'id' => 'IN',
         'value' => '1',
         'children' => [
@@ -557,36 +557,8 @@ return [
         ],
     ],*/
     [
-        'title' => 'Gestão da Plataforma',
-        'icon' => 'server',
-        'id' => 'PL',
-        'value' => '22',
-        'children' => [
-            [
-                'title' => 'Gestão de Processos',
-                'url' => 'gestao-de-processos',
-            ],
-            [
-                'title' => 'Backup/Restore de Database',
-                'url' => 'backups',
-            ],
-            [
-                'title' => 'Logs de Acessos',
-                'url' => 'logs-acessos',
-            ],
-            [
-                'title' => 'Páginas Visitadas',
-                'url' => 'paginas-visitadas',
-            ],
-            [
-                'title' => 'Termos de Uso/Consentimento',
-                'url' => 'termos-de-uso-consentimento',
-            ],
-        ],
-    ],
-    [
         'title' => 'Gestão Estratégica',
-        'icon' => 'server',
+        'icon' => 'star',
         'id' => 'ES',
         'showChildren' => true,
         'children' => [
@@ -703,6 +675,34 @@ return [
                 'id' => 'ES',
                 'value' => '119',
                 'url' => 'analises-grupos',
+            ],
+        ],
+    ],
+    [
+        'title' => 'Gestão da Plataforma',
+        'icon' => 'server',
+        'id' => 'PL',
+        'value' => '22',
+        'children' => [
+            [
+                'title' => 'Gestão de Processos',
+                'url' => 'gestao-de-processos',
+            ],
+            [
+                'title' => 'Backup/Restore de Database',
+                'url' => 'backups',
+            ],
+            [
+                'title' => 'Logs de Acessos',
+                'url' => 'logs-acessos',
+            ],
+            [
+                'title' => 'Páginas Visitadas',
+                'url' => 'paginas-visitadas',
+            ],
+            [
+                'title' => 'Termos de Uso/Consentimento',
+                'url' => 'termos-de-uso-consentimento',
             ],
         ],
     ],
