@@ -18,3 +18,6 @@ jobs:
           username: ${{ secrets.ftp_user }}
           password: ${{ secrets.ftp_password }}
           server-dir: ame-v4/
+
+      - name: 📂 Update/install dependencies
+        run: composer update
