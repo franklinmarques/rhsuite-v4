@@ -101,8 +101,6 @@ tests/coverage*
 #-------------------------
 vendor/
 node_modules/
-composer.lock
-package-lock.json
 
 #-------------------------
 # IDE / Development Files
