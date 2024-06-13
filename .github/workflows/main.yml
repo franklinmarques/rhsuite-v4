@@ -20,4 +20,4 @@ jobs:
           server-dir: ame-v4/
 
       - name: 📂 Update/install dependencies
-        run: composer update --with-all-dependencies
+        run: composer install
