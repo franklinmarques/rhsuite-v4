@@ -1,0 +1,28 @@
+@import "~bootstrap/scss/functions";
+@import "~bootstrap/scss/variables";
+
+$font-size-base: .9rem; // Assumes the browser default, typically `1rem` or `16px`
+//$default: #0000a0;
+// $default: #140077;
+$default: #111343;
+$custom-colors: (
+        "default": $default
+);
+$theme-colors: map-merge($theme-colors, $custom-colors);
+$input-border-color: tint-color($default, 25%);
+$input-group-addon-border-color: $input-border-color;
+$form-select-border-color: $input-border-color;
+$form-check-input-border: 1px solid $input-border-color;
+$pagination-font-size: $font-size-base;
+@import "~bootstrap/scss/bootstrap";
+@import '~flatpickr/dist/flatpickr.min.css';
+@import '~flatpickr/dist/themes/material_blue.css';
+@import 'datatables.net-bs5/css/dataTables.bootstrap5.css';
+@import 'datatables.net-buttons-bs5/css/buttons.bootstrap5.css';
+@import 'bootstrap-duallistbox/src/bootstrap-duallistbox.css';
+@import "jasny-bootstrap/dist/css/jasny-bootstrap.css";
+@import "@yaireo/tagify/dist/tagify.css";
+.img-thumbnail {
+  border-color: $input-border-color;
+}
+
