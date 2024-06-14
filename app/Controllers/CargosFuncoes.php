@@ -46,17 +46,19 @@ class CargosFuncoes extends BaseController
                 ActionCell::new(
                     onclick: "addFuncao('" . url_to('cargos_funcoes.new_funcao', $row->id) . "')",
                     title: 'Criar função',
-                    text: 'Função'
+                    text: 'Função',
                 ),
                 $row->funcao,
                 $row->ocupacao_cbo,
                 ActionCell::edit(
-                    onclick: "editFuncao('" . url_to('cargos_funcoes.edit_funcao', $row->id_funcao) . "')",
-                    title: 'Editar função'
+                    onclick: "editFuncao('" . url_to('cargos_funcoes.edit_funcao', $row->id_funcao ?? 0) . "')",
+                    title: 'Editar função',
+                    disabled: is_null($row->id_funcao)
                 ) .
                 ActionCell::delete(
-                    onclick: "deleteFuncao('" . url_to('cargos_funcoes.delete_funcao', $row->id_funcao) . "', '$row->funcao')",
-                    title: 'Excluir função'
+                    onclick: "deleteFuncao('" . url_to('cargos_funcoes.delete_funcao', $row->id_funcao ?? 0) . "', '$row->funcao')",
+                    title: 'Excluir função',
+                    disabled: is_null($row->id_funcao)
                 ),
             ];
         }
