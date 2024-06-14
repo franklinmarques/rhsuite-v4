@@ -53,26 +53,32 @@ class DepartamentosAreasSetores extends BaseController
                 ),
                 $row->area,
                 ActionCell::edit(
-                    onclick: "editArea('" . url_to('departamentos_areas_setores.edit_area', $row->id_area) . "')",
-                    title: 'Editar área'
+                    onclick: "editArea('" . url_to('departamentos_areas_setores.edit_area', $row->id_area ?? 0) . "')",
+                    title: 'Editar área',
+                    disabled: is_null($row->id_area)
                 ) .
                 ActionCell::delete(
-                    onclick: "deleteArea('" . url_to('departamentos_areas_setores.delete_area', $row->id_area) . "', '$row->area')",
-                    title: 'Excluir área'
+                    onclick: "deleteArea('" . url_to('departamentos_areas_setores.delete_area', $row->id_area ?? 0) . "', '$row->area')",
+                    title: 'Excluir área',
+                    disabled: is_null($row->id_area)
                 ) .
                 ActionCell::new(
-                    onclick: "addSetor('" . url_to('departamentos_areas_setores.new_setor', $row->id_area) . "')",
+                    onclick: "addSetor('" . url_to('departamentos_areas_setores.new_setor', $row->id_area ?? 0) . "')",
                     title: 'Criar setor',
-                    text: 'Setor'
+                    text: 'Setor',
+                    disabled: is_null($row->id_area)
+
                 ),
                 $row->setor,
                 ActionCell::edit(
-                    onclick: "editSetor('" . url_to('departamentos_areas_setores.edit_setor', $row->id_setor) . "')",
-                    title: 'Editar setor'
+                    onclick: "editSetor('" . url_to('departamentos_areas_setores.edit_setor', $row->id_setor ?? 0) . "')",
+                    title: 'Editar setor',
+                    disabled: is_null($row->id_setor)
                 ) .
                 ActionCell::delete(
-                    onclick: "deleteSetor('" . url_to('departamentos_areas_setores.delete_setor', $row->id_setor) . "', '$row->setor')",
-                    title: 'Excluir setor'
+                    onclick: "deleteSetor('" . url_to('departamentos_areas_setores.delete_setor', $row->id_setor ?? 0) . "', '$row->setor')",
+                    title: 'Excluir setor',
+                    disabled: is_null($row->id_setor)
                 ),
             ];
         }
