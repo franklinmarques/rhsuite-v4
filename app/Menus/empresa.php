@@ -9,7 +9,7 @@ return [
         'value' => '1',
         'hide' => true,
     ],
-    [
+    /*[
         'title' => 'Gestão de Processos/Atividades',
         'icon' => 'calendar-check',
         'id' => 'PD',
@@ -24,7 +24,7 @@ return [
                 'url' => 'lista-de-pendencias',
             ],
         ],
-    ],
+    ],*/
     [
         'title' => 'Estrutura Organizacional',
         'icon' => 'industry',
@@ -43,71 +43,11 @@ return [
         ],
     ],
     [
-        'title' => 'Job Descriptor',
-        'icon' => 'briefcase',
-        'url' => 'job-descriptor',
-        'id' => 'JD',
-        'value' => '13',
-    ],
-    [
-        'title' => 'Gestão de Pessoas',
-        'icon' => 'users',
-        'id' => 'GP',
-        'value' => '12',
-        'children' => [
-            [
-                'title' => 'Colaboradores (CLT/PJ)',
-                'url' => 'colaboradores',
-            ],
-            [
-                'title' => 'Importação de Colaboradores (CLT)',
-                'url' => 'colaboradores/importacao',
-            ],
-            [
-                'title' => 'Gestão de Pessoal',
-                'url' => 'gestao-de-pessoal',
-            ],
-            [
-                'title' => 'Exames Periódicos',
-                'url' => 'colaboradores/exames-periodicos',
-            ],
-            [
-                'title' => 'Afastamentos',
-                'url' => 'colaboradores/afastamentos',
-            ],
-            [
-                'title' => 'Admissões',
-                'url' => 'colaboradores/admissoes',
-            ],
-            [
-                'title' => 'Demissões',
-                'url' => 'colaboradores/demissoes',
-            ],
-            [
-                'title' => 'Documentos',
-                'url' => 'colaboradores/documentos',
-            ],
-            [
-                'title' => 'Aniversariantes',
-                'url' => 'colaboradores/aniversariantes',
-            ],
-            [
-                'title' => 'Alocações de Treinamentos',
-                'url' => 'alocacoes-de-treinamentos',
-            ],
-            [
-                'title' => 'Avaliações de Experiência',
-                'url' => 'avaliacoes-de-experiencia',
-            ],
-            [
-                'title' => 'Avaliações Periódicas',
-                'url' => 'avaliacoes-periodicas',
-            ],
-            [
-                'title' => 'PDI - Plano de Desenvolvimento Individuais',
-                'url' => 'pdi',
-            ],
-        ],
+        'title' => 'Requisições de Pessoal',
+        'icon' => 'archive',
+        'id' => 'IN',
+        'value' => '1',
+        'url' => 'requisicoes-de-pessoal',
     ],
     [
         'title' => 'Processos Seletivos',
@@ -150,11 +90,71 @@ return [
         ],
     ],
     [
-        'title' => 'Requisições de Pessoal',
-        'icon' => 'archive',
-        'id' => 'IN',
-        'value' => '1',
-        'url' => 'requisicoes-de-pessoal',
+        'title' => 'Gestão de Pessoas',
+        'icon' => 'users',
+        'id' => 'GP',
+        'value' => '12',
+        'children' => [
+            [
+                'title' => 'Colaboradores (CLT/PJ)',
+                'url' => 'colaboradores',
+            ],
+            [
+                'title' => 'Importação de Colaboradores (CLT)',
+                'url' => 'colaboradores/importacao',
+            ],
+            /*[
+                'title' => 'Gestão de Pessoal',
+                'url' => 'gestao-de-pessoal',
+            ],*/
+            [
+                'title' => 'Exames Periódicos',
+                'url' => 'colaboradores/exames-periodicos',
+            ],
+            [
+                'title' => 'Afastamentos',
+                'url' => 'colaboradores/afastamentos',
+            ],
+            [
+                'title' => 'Admissões',
+                'url' => 'colaboradores/admissoes',
+            ],
+            [
+                'title' => 'Demissões',
+                'url' => 'colaboradores/demissoes',
+            ],
+            /*[
+                'title' => 'Documentos',
+                'url' => 'colaboradores/documentos',
+            ],*/
+            /*[
+                'title' => 'Aniversariantes',
+                'url' => 'colaboradores/aniversariantes',
+            ],*/
+            [
+                'title' => 'Alocações de Treinamentos',
+                'url' => 'alocacoes-de-treinamentos',
+            ],
+            [
+                'title' => 'Avaliações de Experiência',
+                'url' => 'avaliacoes-de-experiencia',
+            ],
+            [
+                'title' => 'Avaliações Periódicas',
+                'url' => 'avaliacoes-periodicas',
+            ],
+            [
+                'title' => 'PDI - Plano de Desenvolvimento Individuais',
+                'url' => 'pdi',
+            ],
+        ],
+    ],
+    [
+        'title' => 'Job Descriptor',
+        'icon' => 'briefcase',
+        'url' => 'job-descriptor',
+        'id' => 'JD',
+        'value' => '13',
     ],
     [
         'title' => 'Programas de Capacitação',
@@ -183,7 +183,7 @@ return [
         'value' => '1',
         'url' => 'documentos-corporativos',
     ],*/
-    [
+    /*[
         'title' => 'Ferramentas de Assessment',
         'icon' => 'bar-chart',
         'id' => 'AS',
@@ -206,7 +206,7 @@ return [
                 'url' => 'personalidade-estilos-lifo',
             ],
         ],
-    ],
+    ],*/
     [
         'title' => 'Gestão de Desempenho',
         'icon' => 'line-chart',
@@ -243,11 +243,11 @@ return [
         'children' => [
             [
                 'title' => 'Pesquisa de Clima Organizacional',
-                'url' => 'pesquisa-de-clima-organizacional',
+                'url' => 'pesquisas/clima',
             ],
             [
                 'title' => 'Pesquisa de Perfil Profissional',
-                'url' => 'pesquisa-de-perfil-profissional',
+                'url' => 'pesquisas-de-perfil-profissional',
             ],
             [
                 'title' => 'Modelos de Pesquisa/Assessment',
@@ -255,7 +255,7 @@ return [
             ],
         ],
     ],
-    [
+    /*[
         'title' => 'Gestão de Facilities',
         'icon' => 'institution',
         'id' => 'FA',
@@ -290,14 +290,14 @@ return [
                 'url' => 'facilities/fornecedores',
             ],
         ],
-    ],
-    [
+    ],*/
+    /*[
         'title' => 'Gestão de Ordens de Serviço',
         'icon' => 'sticky-note',
         'id' => 'OS',
         'value' => '20',
         'url' => 'facilities/ordens-de-servico',
-    ],
+    ],*/
     /*[
         'title' => 'Gestão Comercial',
         'icon' => 'institution',
@@ -333,13 +333,13 @@ return [
         'value' => '1',
         'url' => 'relatorios-de-gestao',
     ],*/
-    [
+    /*[
         'title' => 'Gestão de PJs',
         'icon' => 'id-card',
         'id' => 'PJ',
         'value' => '24',
         'url' => 'pj/colaboradores',
-    ],
+    ],*/
     /*[
         'title' => 'Gestão de Processos',
         'icon' => 'truck',
@@ -380,7 +380,7 @@ return [
             ],
         ],
     ],
-    [
+    /*[
         'title' => 'Gestão Operacional CD',
         'icon' => 'blind',
         'id' => 'IN',
@@ -395,7 +395,7 @@ return [
                 'url' => 'requisicoes-de-pessoal/cd',
             ],
         ],
-    ],
+    ],*/
     /*[
         'title' => 'Gestão Operacional EI',
         'icon' => 'history',
@@ -460,7 +460,7 @@ return [
             ],
         ],
     ],*/
-    [
+    /*[
         'title' => 'Gestão Operacional Libras',
         'icon' => 'asl-interpreting',
         'id' => 'IN',
@@ -479,7 +479,7 @@ return [
                 'url' => 'icom/clientes',
             ],
         ],
-    ],
+    ],*/
     [
         'title' => 'Gestão Operacional ICOM',
         'icon' => 'history',
@@ -556,7 +556,7 @@ return [
             ],
         ],
     ],*/
-    [
+    /*[
         'title' => 'Gestão Estratégica',
         'icon' => 'star',
         'id' => 'ES',
@@ -677,7 +677,7 @@ return [
                 'url' => 'analises-grupos',
             ],
         ],
-    ],
+    ],*/
     [
         'title' => 'Gestão da Plataforma',
         'icon' => 'server',
