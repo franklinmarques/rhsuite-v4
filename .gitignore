@@ -118,9 +118,10 @@ _modules/*
 
 # Netbeans
 nbproject/
-#build/
+build/*.css
+build/*.js
 nbbuild/
-#dist/
+dist/
 nbdist/
 nbactions.xml
 nb-configuration.xml
