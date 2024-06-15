@@ -1,10 +1,11 @@
 <?= $this->extend('layout/default') ?>
 
 <?= $this->section('content') ?>
+<?= view_cell('BreadcrumbCell', ['active' => 'Cargos/Funções']) ?>
 <div id="alert"></div>
 <section class="card border-secondary">
     <header class="card-header text-bg-default d-flex align-items-center">
-        <span><i class="<?= service('menu')->activeIcon ?>"></i> Cargos/Funções</span>
+        <span><i class="<?= service('menu')->activeIcon ?>"></i> Gerenciar Cargos/Funções</span>
         <span class="tools d-flex ms-auto">
                 <a href="#" class="disabled"><i class="fa fa-question-circle"></i></a>
             </span>

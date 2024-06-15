@@ -1,10 +1,11 @@
 <?= $this->extend('layout/default') ?>
 
 <?= $this->section('content') ?>
+<?= view_cell('BreadcrumbCell', ['active' => 'Departamentos/Áreas/Setores']) ?>
 <div id="alert"></div>
 <section class="card border-secondary">
     <header class="card-header text-bg-default d-flex align-items-center">
-        <span><i class="<?= service('menu')->activeIcon ?>"></i> Departamentos/Áreas/Setores</span>
+        <span><i class="<?= service('menu')->activeIcon ?>"></i> Gerenciar Departamentos/Áreas/Setores</span>
         <span class="tools d-flex ms-auto">
                 <a href="#" class="disabled"><i class="fa fa-question-circle"></i></a>
             </span>

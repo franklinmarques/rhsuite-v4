@@ -304,6 +304,7 @@
 <?= $this->endSection() ?>
 
 <?= $this->section('content') ?>
+<?= view_cell('BreadcrumbCell',) ?>
 <div id="alert"></div>
 <section class="card border-secondary">
     <header class="card-header text-bg-default d-flex align-items-center">

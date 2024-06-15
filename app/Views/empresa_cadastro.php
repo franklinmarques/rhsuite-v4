@@ -21,6 +21,7 @@ use Config\Services;
     </style>
 <?= $this->endSection() ?>
 <?= $this->section('content') ?>
+<?= view_cell('BreadcrumbCell', ['items' => ['empresas' => 'Empresas'], 'active' => $empresa->id ? 'Editar empresa' : 'Nova empresa']) ?>
     <div id="alert"></div>
 
     <section class="card border-secondary">

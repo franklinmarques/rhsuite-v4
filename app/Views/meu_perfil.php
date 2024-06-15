@@ -8,6 +8,7 @@
  * @var array $tiposPessoa
  */
 
+use App\Cells\BreadcrumbCell;
 use App\Entities\AuthEntityInterface;
 use App\Enums\UsuarioTipoEnum;
 
@@ -26,6 +27,7 @@ use App\Enums\UsuarioTipoEnum;
 <?= $this->endSection() ?>
 
 <?= $this->section('content') ?>
+<?= view_cell(BreadcrumbCell::class, ['active' => 'Meu perfil']) ?>
     <div id="alert"></div>
 
     <section class="card border-secondary">
