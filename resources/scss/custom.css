@@ -152,8 +152,10 @@ ul.sidebar-menu li ul.sub li a:hover {
 
 ul.sidebar-menu li:not(.sub-menu) > a.active,
 ul.sidebar-menu li ul.sub li a.active {
-    color: var(--bs-default);
     background: rgba(255, 255, 255, 0.85);
+    color: var(--bs-default);
+    border-radius: .375rem;
+    margin: 0 6px;
 }
 
 ul.sidebar-menu li:not(.sub-menu) > a.active:hover,
