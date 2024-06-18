@@ -8,18 +8,6 @@ use CodeIgniter\Router\RouteCollection;
 
 $routes->group('', ['filter' => 'empresa'], static function ($routes) {
 
-    $routes->group('scheduler-atividades', static function ($routes) {
-        $routes->get('/', 'SchedulerAtividades::index', ['as' => 'scheduler_atividades']);
-        $routes->post('listar', 'SchedulerAtividades::list', ['as' => 'scheduler_atividades.list']);
-        $routes->get('novo', 'SchedulerAtividades::new', ['as' => 'scheduler_atividades.new']);
-        $routes->get('editar/(:num)', 'SchedulerAtividades::edit/$1', ['as' => 'scheduler_atividades.edit']);
-        $routes->get('excluir/(:num)', 'SchedulerAtividades::delete/$1', ['as' => 'scheduler_atividades.delete']);
-        $routes->get('documentos/(:num)', 'SchedulerAtividades::visualizarDocumento/$1', ['as' => 'scheduler_atividades.documentos']);
-    });
-
-    $routes->view('scheduler-atividades', 'manutencao');
-    $routes->view('lista-de-pendencias', 'manutencao');
-
     $routes->group('departamentos-areas-setores', static function ($routes) {
         $routes->get('/', 'DepartamentosAreasSetores::index', ['as' => 'departamentos_areas_setores']);
         $routes->post('listar', 'DepartamentosAreasSetores::list', ['as' => 'departamentos_areas_setores.list']);
@@ -53,6 +41,22 @@ $routes->group('', ['filter' => 'empresa'], static function ($routes) {
         $routes->delete('excluir-funcao/(:num)', 'CargosFuncoes::deleteFuncao/$1', ['as' => 'cargos_funcoes.delete_funcao']);
     });
 
+    $routes->group('requisicoes-de-pessoal', ['namespace' => 'App\Controllers\RequisicoesDePessoal'], static function ($routes) {
+        $routes->get('/', 'Home::index', ['as' => 'requisicoes_de_pessoal']);
+        $routes->post('listar', 'Home::list', ['as' => 'requisicoes_de_pessoal.list']);
+        $routes->get('nova', 'Home::new', ['as' => 'requisicoes_de_pessoal.new']);
+        $routes->post('criar', 'Home::create', ['as' => 'requisicoes_de_pessoal.create']);
+        $routes->get('editar/(:num)', 'Home::edit/$1', ['as' => 'requisicoes_de_pessoal.edit']);
+        $routes->put('atualizar/(:num)', 'Home::update/$1', ['as' => 'requisicoes_de_pessoal.update']);
+        $routes->delete('excluir/(:num)', 'Home::delete/$1', ['as' => 'requisicoes_de_pessoal.delete']);
+        $routes->get('editar-status/(:num)', 'Home::editStatus/$1', ['as' => 'requisicoes_de_pessoal.edit_status']);
+        $routes->post('salvar-status/(:num)', 'Home::saveStatus/$1', ['as' => 'requisicoes_de_pessoal.save_status']);
+        $routes->post('publicar-vaga/(:num)', 'Home::publicarVaga/$1', ['as' => 'requisicoes_de_pessoal.publicar_vaga']);
+        $routes->post('listar-aprovados', 'Home::listAprovados', ['as' => 'requisicoes_de_pessoal.list_aprovados']);
+        $routes->get('processo-seletivo/(:num)', 'Home::delete/$1', ['as' => 'requisicoes_de_pessoal.processo_seletivo']);
+        $routes->get('relatorio/(:num)', 'Home::delete/$1', ['as' => 'requisicoes_de_pessoal.relatorio']);
+    });
+
     $routes->view('job-descriptor', 'manutencao');
 
     $routes->view('colaboradores', 'manutencao');
@@ -78,8 +82,6 @@ $routes->group('', ['filter' => 'empresa'], static function ($routes) {
     $routes->view('relatorios-de-gestao', 'manutencao');
     $routes->view('texto-de-email-de-apoio', 'manutencao');
 
-    $routes->view('requisicoes-de-pessoal', 'manutencao');
-
     $routes->view('treinamentos', 'manutencao');
     $routes->view('treinamentos-de-clientes', 'manutencao');
     $routes->view('pilulas-de-conhecimento', 'manutencao');
@@ -98,6 +100,16 @@ $routes->group('', ['filter' => 'empresa'], static function ($routes) {
     $routes->view('avaliacoes-periodicas-de-desempenho', 'manutencao');
 
     $routes->group('pesquisas', static function ($routes) {
+        $routes->group('clima', static function ($routes) {
+            $routes->get('/', 'Pesquisas\Clima::index', ['as' => 'pesquisas.clima']);
+            $routes->post('listar', 'Pesquisas\Clima::list', ['as' => 'pesquisas.clima.list']);
+            $routes->get('editar/(:num)', 'Pesquisas\Clima::edit/$1', ['as' => 'pesquisas.clima.edit']);
+            $routes->post('criar', 'Pesquisas\Clima::create', ['as' => 'pesquisas.clima.create']);
+            $routes->put('atualizar/(:num)', 'Pesquisas\Clima::update/$1', ['as' => 'pesquisas.clima.update']);
+            $routes->delete('excluir/(:num)', 'Pesquisas\Clima::delete/$1', ['as' => 'pesquisas.clima.delete']);
+            $routes->get('participantes/(:num)', 'Pesquisas\Clima::participantes/$1', ['as' => 'pesquisas.clima.participantes']);
+        });
+
         $routes->group('modelos', static function ($routes) {
             $routes->get('/', 'Pesquisas\Modelos::index', ['as' => 'pesquisas.modelos']);
             $routes->post('listar', 'Pesquisas\Modelos::list', ['as' => 'pesquisas.modelos.list']);

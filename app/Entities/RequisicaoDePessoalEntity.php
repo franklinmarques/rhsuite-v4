@@ -5,6 +5,12 @@ namespace App\Entities;
 use App\Entities\Relations\EmpresaCargoTrait;
 use App\Entities\Relations\EmpresaFuncaoTrait;
 use App\Entities\Relations\UsuarioEmpresaTrait;
+use App\Enums\GestaoDeVagaTipoVinculoEnum;
+use App\Enums\RequisicaoDePessoalEstagioEnum;
+use App\Enums\RequisicaoDePessoalJustificativaContratacaoEnum;
+use App\Enums\RequisicaoDePessoalStatusEnum;
+use App\Enums\RequisicaoDePessoalConfidencialEnum;
+use App\Enums\RequisicaoDePessoalTipoVagaEnum;
 use App\Models\RequisicaoDePessoalModel;
 use App\Libraries\Entity;
 use CodeIgniter\I18n\Time;
@@ -97,8 +103,8 @@ class RequisicaoDePessoalEntity extends Entity
     use EmpresaCargoTrait, EmpresaFuncaoTrait, UsuarioEmpresaTrait;
 
     protected $datamap = [];
-    protected $dates   = ['created_at', 'updated_at'];
-    protected $casts   = [
+    protected $dates = ['created_at', 'updated_at'];
+    protected $casts = [
         'id' => 'int',
         'id_empresa' => 'int',
         'numero' => 'string',
@@ -178,6 +184,36 @@ class RequisicaoDePessoalEntity extends Entity
         'pis' => '?string',
         'departamento_informacoes' => '?string',
     ];
+
+    public function setTipoVaga($value): void
+    {
+        $this->tipo_vaga = RequisicaoDePessoalTipoVagaEnum::tryFrom($value) ? $value : '';
+    }
+
+    public function setRegimeContratacao($value): void
+    {
+        $this->regime_contratacao = GestaoDeVagaTipoVinculoEnum::tryFrom($value) ? $value : 0;
+    }
+
+    public function setJustificativaContratacao($value): void
+    {
+        $this->justificativa_contratacao = RequisicaoDePessoalJustificativaContratacaoEnum::tryFrom($value) ? $value : '';
+    }
+
+    public function setRequisicaoConfidencial($value): void
+    {
+        $this->requisicao_confidencial = RequisicaoDePessoalConfidencialEnum::tryFrom($value) ? $value : false;
+    }
+
+    public function setEstagio($value): void
+    {
+        $this->estagio = RequisicaoDePessoalEstagioEnum::tryFrom($value) ? $value : 0;
+    }
+
+    public function setStatus($value): void
+    {
+        $this->status = RequisicaoDePessoalStatusEnum::tryFrom($value) ? $value : '';
+    }
 
     public function getUsuarioRequisitanteInterno(): RequisicaoDePessoalEntity|array|null
     {

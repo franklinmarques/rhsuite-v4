@@ -8,6 +8,7 @@ enum UsuarioTipoEnum: string
     case EMPRESA = 'empresa';
     case FUNCIONARIO = 'funcionario';
     case SELECIONADOR = 'selecionador';
+    case SELECIONADOR_REQUISITANTE = 'selecionador requisitante';
 
     public function label(): string
     {
@@ -16,6 +17,7 @@ enum UsuarioTipoEnum: string
             self::EMPRESA => 'Empresa',
             self::FUNCIONARIO => 'Funcionário(a)',
             self::SELECIONADOR => 'Selecionador(a)',
+            self::SELECIONADOR_REQUISITANTE => 'Selecionador(a) requisitante',
         };
     }
 }

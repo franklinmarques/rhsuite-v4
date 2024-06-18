@@ -56,7 +56,9 @@ class ActionCell
     private static function setEvent(string $event, string $onclick, string $title, string $text, bool $disabled): string
     {
         $btn = match ($event) {
-            'run', 'new', 'show', 'edit' => 'btn-primary',
+            'call', 'run', 'new', 'show', 'edit' => 'btn-primary',
+            'update' => 'btn-success',
+            'warning' => 'btn-warning',
             'delete' => 'btn-danger',
             default => 'btn-default',
         };
