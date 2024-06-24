@@ -1,9 +1,16 @@
 <?php
 
 /**
+ * @var int $totalFilters
+ * @var string $status
+ * @var string $estagio
+ * @var string $inicio
+ * @var string $termino
  * @var string $tipo
  * @var string $departamento
  * @var string $nivel
+ * @var array $statusSelect
+ * @var array $estagios
  */
 
 use App\Enums\UsuarioNivelAcessoEnum;
@@ -26,12 +33,77 @@ use App\Enums\UsuarioTipoEnum;
         <div class="tab-pane show active" id="nav_office" role="tabpanel" aria-labelledby="nav_office-tab"
              tabindex="0">
             <div class="row-cols-auto mb-5">
+                <button id="btnFiltro" class="btn btn-sm btn-secondary" type="button" data-bs-toggle="collapse"
+                        data-bs-target="#collapseFiltro" aria-expanded="false" aria-controls="collapseFiltro">
+                    <i class="fa fa-eye"></i> Exibir filtros
+                    <?php if ($totalFilters): ?>
+                        <span class="badge rounded-pill text-bg-warning"><?= $totalFilters ?></span>
+                    <?php endif; ?>
+                </button>
                 <button id="addRequisicaoDePessoal" class="btn btn-sm btn-primary" onclick="addRequisicaoDePessoal()">
                     <i class="fa fa-plus"></i> Requisição de pessoal
                 </button>
                 <a class="btn btn-sm btn-default" href="#">
                     <i class="fa fa-print"></i> Relatório consolidado
                 </a>
+                <div class="collapse mt-3" id="collapseFiltro">
+                    <form action="#" id="form_filtro">
+                        <div class="card card-body">
+                            <div class="row">
+                                <div class="col mb-3">
+                                    <label for="filtro_status" class="form-label">Status</label>
+                                    <?= form_dropdown('status', ['' => 'Todos'] + $statusSelect, $status, 'id="filtro_status" class="form-select"') ?>
+                                </div>
+                                <div class="col mb-3">
+                                    <label for="filtro_estagio" class="form-label">Estágio</label>
+                                    <?= form_dropdown('estagio', ['' => 'Todos'] + $estagios, $estagio, 'id="filtro_estagio" class="form-select"') ?>
+                                </div>
+                                <div class="col mb-3">
+                                    <label for="filtro_municipio" class="form-label">Município</label>
+                                    <select id="filtro_municipio" name="municipio" class="form-select">
+                                        <option value="">Todos</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-4 mb-3">
+                                    <label for="filtro_cargo" class="form-label">Cargo</label>
+                                    <select id="filtro_cargo" name="cargo" class="form-select">
+                                        <option value="">Todos</option>
+                                    </select>
+                                </div>
+                                <div class="col-4 mb-3">
+                                    <label for="filtro_funcao" class="form-label">Função</label>
+                                    <select id="filtro_funcao" name="funcao" class="form-select">
+                                        <option value="">Todas</option>
+                                    </select>
+                                </div>
+                                <div class="col-2 mb-3">
+                                    <label for="filtro_data_inicio" class="form-label">Data início</label>
+                                    <input id="filtro_data_inicio" name="inicio" type="text" value="<?= $inicio ?>"
+                                           class="form-control text-center flatpickr">
+                                </div>
+                                <div class="col-2 mb-3">
+                                    <label for="filtro_data_termino" class="form-label">Data término</label>
+                                    <input id="filtro_data_termino" name="termino" type="text"
+                                           value="<?= $termino ?>" class="form-control text-center flatpickr">
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col">
+                                    <button type="button" class="btn btn-sm btn-secondary" id="btnLimparFiltros"
+                                            onclick="limparFiltros()">
+                                        <i class="fa fa-eraser"></i> Limpar filtros
+                                    </button>
+                                    <button type="button" class="btn btn-sm btn-default float-end"
+                                            id="btnFiltrarResultados" onclick="filtrarResultados()">
+                                        <i class="fa fa-filter"></i> Filtrar resultados
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
             </div>
             <table id="table_requisicoes_de_pessoal" class="table align-middle table-striped table-sm mt-3 w-100">
                 <thead>
@@ -757,7 +829,17 @@ use App\Enums\UsuarioTipoEnum;
         order: [[0, 'desc']],
         ajax: {
             url: '<?= url_to('requisicoes_de_pessoal.list') ?>',
-            type: 'POST'
+            type: 'POST',
+            data: d => {
+                d.filtro = $('#form_filtro').serialize();
+                return d;
+            },
+            dataSrc: function (json) {
+                $.each(json.dropdowns, function (index, value) {
+                    $('#form_filtro [name="' + index + '"]').html($(value).html());
+                });
+                return json.data;
+            }
         },
         columnDefs: [
             {
@@ -857,6 +939,36 @@ use App\Enums\UsuarioTipoEnum;
             }
         ]
     });
+
+    let totalFiltros = parseInt('<?= $totalFilters ?>');
+    const filtro = document.getElementById('collapseFiltro');
+
+    ['show.bs.collapse', 'hide.bs.collapse'].forEach(event => filtro.addEventListener(event, mudarBtnFiltro))
+
+    function mudarBtnFiltro(e) {
+        const badge = totalFiltros ? ' <span class="badge rounded-pill text-bg-warning">' + totalFiltros + '</span>' : '';
+        if (e.type === 'show.bs.collapse') {
+            $('#btnFiltro').html('<i class="fa fa-eye-slash"></i> Ocultar filtros' + badge);
+        } else if (e.type === 'hide.bs.collapse') {
+            $('#btnFiltro').html('<i class="fa fa-eye"></i> Exibir filtros' + badge);
+        }
+    }
+
+    window.filtrarResultados = () => {
+        const q = $('#form_filtro').serializeArray().filter(i => i.value);
+        totalFiltros = q.length;
+        filtro.dispatchEvent(new Event('show.bs.collapse'));
+        const new_url = encodeURI('<?= url_to('requisicoes_de_pessoal') ?>' + (totalFiltros ? '?' + $.param(q) : ''));
+        if (new_url !== '<?= current_url(true) ?>') {
+            history.replaceState({}, null, new_url);
+        }
+        tableRequisicoesDePessoal.draw();
+    };
+
+    window.limparFiltros = () => {
+        $('#form_filtro').find('select, input').val('');
+        filtrarResultados();
+    };
 
     window.addRequisicaoDePessoal = () => {
         $.ajax({

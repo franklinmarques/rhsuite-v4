@@ -19,11 +19,38 @@ trait EnumLabelsTrait
         return self::labels($gender, [null => $gender == 'F' ? 'Todas' : 'Todos']);
     }
 
+    public static function filter($enums, ?string $gender = null): array
+    {
+        $data = [null => $gender == 'F' ? 'Todas' : 'Todos'];
+        $labels = array_intersect_key(self::labels(), array_flip($enums));
+        return $data + array_combine($labels, $labels);
+    }
+
     public static function labels($gender = '', array $data = []): array
     {
         foreach (self::cases() as $enum) {
             $data[$enum->value] = $enum->label($gender) ?: $enum->value;
         }
         return $data;
+    }
+
+    public static function enums(): array
+    {
+        $data = [];
+        foreach (self::cases() as $enum) {
+            $label = $enum->label();
+            $data[$label] = $label;
+        }
+        return $data;
+    }
+
+    public static function tryLabel($label): ?static
+    {
+        foreach (self::cases() as $enum) {
+            if ($enum->label() === $label) {
+                return $enum;
+            }
+        }
+        return null;
     }
 }
