@@ -23,17 +23,19 @@ use App\Enums\UsuarioEmpresaStatusEnum;
                     <i class="fa fa-plus"></i> Nova empresa
                 </a>
             </div>
-            <table id="table_empresas" class="table table-striped table-sm align-middle mt-3 w-100">
-                <thead>
-                <tr>
-                    <th scope="col">Nome</th>
-                    <th scope="col">E-mail</th>
-                    <th scope="col" class="text-nowrap">Situação ativa</th>
-                    <th scope="col" class="text-center">Ações</th>
-                </tr>
-                </thead>
-                <tbody class="table-group-divider"></tbody>
-            </table>
+            <div class="table-responsive">
+                <table id="table_empresas" class="table table-striped table-sm align-middle mt-3 w-100">
+                    <thead>
+                    <tr>
+                        <th scope="col">Nome</th>
+                        <th scope="col">E-mail</th>
+                        <th scope="col" class="text-nowrap">Situação ativa</th>
+                        <th scope="col" class="text-center">Ações</th>
+                    </tr>
+                    </thead>
+                    <tbody class="table-group-divider"></tbody>
+                </table>
+            </div>
         </div>
     </div>
 </section>

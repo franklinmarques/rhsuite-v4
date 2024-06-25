@@ -16,23 +16,26 @@
                         class="fa fa-plus" data-bs-toggle="modal" data-bs-target="#modalCargo"></i> Cargo
             </button>
         </div>
-        <table id="table_cargos_funcoes" class="table align-middle table-striped table-bordered table-sm mt-3 w-100">
-            <thead>
-            <tr class="table-secondary">
-                <th class="text-center" colspan="3">Cargo</th>
-                <th class="text-center" colspan="3">Função</th>
-            </tr>
-            <tr>
-                <th scope="col">Nome</th>
-                <th scope="col" nowrap>Família CBO</th>
-                <th scope="col" class="text-center">Ações</th>
-                <th scope="col">Nome</th>
-                <th scope="col" nowrap>Ocupação CBO</th>
-                <th scope="col" class="text-center">Ações</th>
-            </tr>
-            </thead>
-            <tbody class="table-group-divider"></tbody>
-        </table>
+        <div class="table-responsive">
+            <table id="table_cargos_funcoes"
+                   class="table align-middle table-striped table-bordered table-sm mt-3 w-100">
+                <thead>
+                <tr class="table-secondary">
+                    <th class="text-center" colspan="3">Cargo</th>
+                    <th class="text-center" colspan="3">Função</th>
+                </tr>
+                <tr>
+                    <th scope="col">Nome</th>
+                    <th scope="col" nowrap>Família CBO</th>
+                    <th scope="col" class="text-center">Ações</th>
+                    <th scope="col">Nome</th>
+                    <th scope="col" nowrap>Ocupação CBO</th>
+                    <th scope="col" class="text-center">Ações</th>
+                </tr>
+                </thead>
+                <tbody class="table-group-divider"></tbody>
+            </table>
+        </div>
     </div>
 </section>
 <?= $this->endSection() ?>

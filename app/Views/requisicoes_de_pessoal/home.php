@@ -105,30 +105,32 @@ use App\Enums\UsuarioTipoEnum;
                     </form>
                 </div>
             </div>
-            <table id="table_requisicoes_de_pessoal" class="table align-middle table-striped table-sm mt-3 w-100">
-                <thead>
-                <tr>
-                    <th scope="col" class="text-end">#</th>
-                    <th scope="col">Abertura</th>
-                    <th scope="col">Fech.</th>
-                    <th scope="col">Canc.</th>
-                    <th scope="col">Justificativa contratação</th>
-                    <th scope="col">Status</th>
-                    <th scope="col">Estágio</th>
-                    <th scope="col">Selecionador(a)</th>
-                    <th scope="col">Total vagas</th>
-                    <th scope="col">Cargo/função</th>
-                    <th scope="col">Depto./Área/requisitante - Empresa/requisitante</th>
-                    <th scope="col">Qtde. vagas</th>
-                    <th scope="col">Previsão início</th>
-                    <th scope="col">Cargo/função</th>
-                    <th scope="col">Qtd vgs. abertas</th>
-                    <th scope="col">Qtd vgs. preenchidas</th>
-                    <th scope="col" class="text-center">Ações</th>
-                </tr>
-                </thead>
-                <tbody class="table-group-divider"></tbody>
-            </table>
+            <div class="table-responsive">
+                <table id="table_requisicoes_de_pessoal" class="table align-middle table-striped table-sm mt-3 w-100">
+                    <thead>
+                    <tr>
+                        <th scope="col" class="text-end">#</th>
+                        <th scope="col">Abertura</th>
+                        <th scope="col">Fech.</th>
+                        <th scope="col">Canc.</th>
+                        <th scope="col">Justificativa contratação</th>
+                        <th scope="col">Status</th>
+                        <th scope="col">Estágio</th>
+                        <th scope="col">Selecionador(a)</th>
+                        <th scope="col">Total vagas</th>
+                        <th scope="col">Cargo/função</th>
+                        <th scope="col">Depto./Área/requisitante - Empresa/requisitante</th>
+                        <th scope="col">Qtde. vagas</th>
+                        <th scope="col">Previsão início</th>
+                        <th scope="col">Cargo/função</th>
+                        <th scope="col">Qtd vgs. abertas</th>
+                        <th scope="col">Qtd vgs. preenchidas</th>
+                        <th scope="col" class="text-center">Ações</th>
+                    </tr>
+                    </thead>
+                    <tbody class="table-group-divider"></tbody>
+                </table>
+            </div>
         </div>
     </div>
 </section>
@@ -763,33 +765,35 @@ use App\Enums\UsuarioTipoEnum;
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
             <div class="modal-body">
-                <table id="table_aprovados" class="table align-middle table-striped table-sm w-100">
-                    <thead>
-                    <tr>
-                        <th scope="col" colspan="7" class="text-center">
-                            <h4><strong>Datas do Processo Seletivo</strong></h4>
-                        </th>
-                    </tr>
-                    <tr class="table-active">
-                        <th scope="col">Candidatos</th>
-                        <th scope="col">Abertura da vaga</th>
-                        <th scope="col">Aprovação aumento de quadro</th>
-                        <th scope="col">Entrevista seleção</th>
-                        <th scope="col">Entrevista requisitante</th>
-                        <th scope="col">Fechamento</th>
-                        <th scope="col">Admissão</th>
-                    </tr>
-                    <tr id="qtde_dias">
-                        <th scope="col" colspan="2">Qtde. dias</th>
-                        <th scope="col" class="text-center"></th>
-                        <th scope="col" class="text-center"></th>
-                        <th scope="col" class="text-center"></th>
-                        <th scope="col" class="text-center"></th>
-                        <th scope="col" class="text-center"></th>
-                    </tr>
-                    </thead>
-                    <tbody class="table-group-divider"></tbody>
-                </table>
+                <div class="table-responsive">
+                    <table id="table_aprovados" class="table align-middle table-striped table-sm w-100">
+                        <thead>
+                        <tr>
+                            <th scope="col" colspan="7" class="text-center">
+                                <h4><strong>Datas do Processo Seletivo</strong></h4>
+                            </th>
+                        </tr>
+                        <tr class="table-active">
+                            <th scope="col">Candidatos</th>
+                            <th scope="col">Abertura da vaga</th>
+                            <th scope="col">Aprovação aumento de quadro</th>
+                            <th scope="col">Entrevista seleção</th>
+                            <th scope="col">Entrevista requisitante</th>
+                            <th scope="col">Fechamento</th>
+                            <th scope="col">Admissão</th>
+                        </tr>
+                        <tr id="qtde_dias">
+                            <th scope="col" colspan="2">Qtde. dias</th>
+                            <th scope="col" class="text-center"></th>
+                            <th scope="col" class="text-center"></th>
+                            <th scope="col" class="text-center"></th>
+                            <th scope="col" class="text-center"></th>
+                            <th scope="col" class="text-center"></th>
+                        </tr>
+                        </thead>
+                        <tbody class="table-group-divider"></tbody>
+                    </table>
+                </div>
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Fechar</button>

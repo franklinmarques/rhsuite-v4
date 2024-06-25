@@ -16,25 +16,27 @@
                         class="fa fa-plus" data-bs-toggle="modal" data-bs-target="#modalDepartamento"></i> Departamento
             </button>
         </div>
-        <table id="table_departamentos_areas_setores"
-               class="table align-middle table-striped table-bordered table-sm mt-3 w-100">
-            <thead>
-            <tr class="table-secondary">
-                <th class="text-center" colspan="2">Departamento</th>
-                <th class="text-center" colspan="2">Área</th>
-                <th class="text-center" colspan="2">Setor</th>
-            </tr>
-            <tr>
-                <th scope="col">Nome</th>
-                <th scope="col" class="text-center">Ações</th>
-                <th scope="col">Nome</th>
-                <th scope="col" class="text-center">Ações</th>
-                <th scope="col">Nome</th>
-                <th scope="col" class="text-center">Ações</th>
-            </tr>
-            </thead>
-            <tbody class="table-group-divider"></tbody>
-        </table>
+        <div class="table-responsive">
+            <table id="table_departamentos_areas_setores"
+                   class="table align-middle table-striped table-bordered table-sm mt-3 w-100">
+                <thead>
+                <tr class="table-secondary">
+                    <th class="text-center" colspan="2">Departamento</th>
+                    <th class="text-center" colspan="2">Área</th>
+                    <th class="text-center" colspan="2">Setor</th>
+                </tr>
+                <tr>
+                    <th scope="col">Nome</th>
+                    <th scope="col" class="text-center">Ações</th>
+                    <th scope="col">Nome</th>
+                    <th scope="col" class="text-center">Ações</th>
+                    <th scope="col">Nome</th>
+                    <th scope="col" class="text-center">Ações</th>
+                </tr>
+                </thead>
+                <tbody class="table-group-divider"></tbody>
+            </table>
+        </div>
     </div>
 </section>
 <?= $this->endSection() ?>
