@@ -55,6 +55,10 @@ $routes->group('', ['filter' => 'empresa'], static function ($routes) {
         $routes->post('listar-aprovados', 'Home::listAprovados', ['as' => 'requisicoes_de_pessoal.list_aprovados']);
         $routes->get('processo-seletivo/(:num)', 'Home::delete/$1', ['as' => 'requisicoes_de_pessoal.processo_seletivo']);
         $routes->get('relatorio/(:num)', 'Home::delete/$1', ['as' => 'requisicoes_de_pessoal.relatorio']);
+
+        $routes->group('relatorio-consolidado', ['namespace' => 'App\Controllers\RequisicoesDePessoal'], static function ($routes) {
+            $routes->get('/', 'RelatorioConsolidado::index', ['as' => 'requisicoes_de_pessoal.relatorio_consolidado']);
+        });
     });
 
     $routes->view('job-descriptor', 'manutencao');

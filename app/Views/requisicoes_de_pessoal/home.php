@@ -33,19 +33,27 @@ use App\Enums\UsuarioTipoEnum;
         <div class="tab-pane show active" id="nav_office" role="tabpanel" aria-labelledby="nav_office-tab"
              tabindex="0">
             <div class="row-cols-auto mb-5">
-                <button id="btnFiltro" class="btn btn-sm btn-secondary" type="button" data-bs-toggle="collapse"
-                        data-bs-target="#collapseFiltro" aria-expanded="false" aria-controls="collapseFiltro">
-                    <i class="fa fa-eye"></i> Exibir filtros
-                    <?php if ($totalFilters): ?>
-                        <span class="badge rounded-pill text-bg-warning"><?= $totalFilters ?></span>
-                    <?php endif; ?>
-                </button>
-                <button id="addRequisicaoDePessoal" class="btn btn-sm btn-primary" onclick="addRequisicaoDePessoal()">
-                    <i class="fa fa-plus"></i> Requisição de pessoal
-                </button>
-                <a class="btn btn-sm btn-default" href="#">
-                    <i class="fa fa-print"></i> Relatório consolidado
-                </a>
+                <div class="row justify-content-between">
+                    <div class="col">
+                        <button id="addRequisicaoDePessoal" class="btn btn-sm btn-primary"
+                                onclick="addRequisicaoDePessoal()" title="Adicionar requisição de pessoal">
+                            <i class="fa fa-plus"></i><span class="d-none d-sm-inline"> Requisição de pessoal</span>
+                        </button>
+                        <a class="btn btn-sm btn-default" href="<?= url_to('requisicoes_de_pessoal.relatorio_consolidado') ?>" title="Relatório consolidado">
+                            <i class="fa fa-print"></i><span class="d-none d-sm-inline"> Relatório consolidado</span>
+                        </a>
+                    </div>
+                    <div class="col-auto">
+                        <button id="btnFiltro" class="btn btn-sm btn-secondary" type="button"
+                                data-bs-toggle="collapse" data-bs-target="#collapseFiltro" aria-expanded="false"
+                                aria-controls="collapseFiltro" title="Exibir filtros">
+                            <i class="fa fa-eye"></i><span class="d-none d-sm-inline"> Exibir filtros</span>
+                            <?php if ($totalFilters): ?>
+                                <span class="badge rounded-pill text-bg-warning"><?= $totalFilters ?></span>
+                            <?php endif; ?>
+                        </button>
+                    </div>
+                </div>
                 <div class="collapse mt-3" id="collapseFiltro">
                     <form action="#" id="form_filtro">
                         <div class="card card-body">
@@ -909,7 +917,13 @@ use App\Enums\UsuarioTipoEnum;
                 orderable: false,
                 searchable: false
             }
-        ]
+        ],
+        preDrawCallback: () => {
+            $('#form_filtro button').prop('disabled', true);
+        },
+        drawCallback: () => {
+            $('#form_filtro  button').prop('disabled', false);
+        }
     });
 
     const tableAprovados = new DataTable('#table_aprovados', {
@@ -952,9 +966,11 @@ use App\Enums\UsuarioTipoEnum;
     function mudarBtnFiltro(e) {
         const badge = totalFiltros ? ' <span class="badge rounded-pill text-bg-warning">' + totalFiltros + '</span>' : '';
         if (e.type === 'show.bs.collapse') {
-            $('#btnFiltro').html('<i class="fa fa-eye-slash"></i> Ocultar filtros' + badge);
+            $('#btnFiltro').prop('title', 'Ocultar filtros')
+                .html('<i class="fa fa-eye-slash"></i><span class="d-none d-sm-inline"> Ocultar filtros</span>' + badge);
         } else if (e.type === 'hide.bs.collapse') {
-            $('#btnFiltro').html('<i class="fa fa-eye"></i> Exibir filtros' + badge);
+            $('#btnFiltro').prop('title', 'Exibir filtros')
+                .html('<i class="fa fa-eye"></i><span class="d-none d-sm-inline"> Exibir filtros</span>' + badge);
         }
     }
 
@@ -963,9 +979,7 @@ use App\Enums\UsuarioTipoEnum;
         totalFiltros = q.length;
         filtro.dispatchEvent(new Event('show.bs.collapse'));
         const new_url = encodeURI('<?= url_to('requisicoes_de_pessoal') ?>' + (totalFiltros ? '?' + $.param(q) : ''));
-        if (new_url !== '<?= current_url(true) ?>') {
-            history.replaceState({}, null, new_url);
-        }
+        history.replaceState({}, null, new_url);
         tableRequisicoesDePessoal.draw();
     };
 
