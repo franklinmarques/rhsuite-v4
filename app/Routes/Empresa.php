@@ -58,6 +58,7 @@ $routes->group('', ['filter' => 'empresa'], static function ($routes) {
 
         $routes->group('relatorio-consolidado', ['namespace' => 'App\Controllers\RequisicoesDePessoal'], static function ($routes) {
             $routes->get('/', 'RelatorioConsolidado::index', ['as' => 'requisicoes_de_pessoal.relatorio_consolidado']);
+            $routes->get('pdf', 'RelatorioConsolidado::pdf', ['as' => 'requisicoes_de_pessoal.relatorio_consolidado.pdf']);
         });
     });
 

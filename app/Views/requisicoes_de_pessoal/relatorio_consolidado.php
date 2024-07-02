@@ -19,7 +19,6 @@
  * @var int $qtdeCandidatosContratados
  */
 
-
 ?>
 <?= $this->extend('layout/default') ?>
 
@@ -35,10 +34,9 @@
                 </button>
             </div>
             <div class="col-auto mb-3">
-                <button id="printRelatorioConsolidado" class="btn btn-sm btn-primary float-end"
-                        onclick="imprimirRelatorioConsolidado()" title="Imprimir relatório consolidado">
+                <a class="btn btn-sm btn-primary float-end" href="<?= url_to('requisicoes_de_pessoal.relatorio_consolidado.pdf') ?>" target="_blank" title="Imprimir relatório consolidado">
                     <i class="fa fa-print"></i><span class="d-none d-sm-inline"> Imprimir</span>
-                </button>
+                </a>
             </div>
         </div>
 

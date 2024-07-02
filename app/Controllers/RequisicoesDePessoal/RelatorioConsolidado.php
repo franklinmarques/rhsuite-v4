@@ -3,7 +3,8 @@
 namespace App\Controllers\RequisicoesDePessoal;
 
 use App\Controllers\BaseController;
-use CodeIgniter\HTTP\ResponseInterface;
+use Mpdf\Mpdf;
+use Mpdf\MpdfException;
 
 class RelatorioConsolidado extends BaseController
 {
@@ -138,8 +139,26 @@ class RelatorioConsolidado extends BaseController
         ];
     }
 
-    public function list()
+    /**
+     * @throws MpdfException
+     */
+    public function pdf(): void
     {
+        $mpdf = new Mpdf(['orientation' => 'P']);
 
+        $stylesheet = '#table thead tr th { border-top: 4px solid #ddd; padding-top: 8px; } ';
+        $stylesheet .= 'table.consolidado {  border: 1px solid #333; margin-bottom: 0px; } ';
+        $stylesheet .= 'table.consolidado thead tr th { font-size: 14px; padding: 4px; background-color: #f5f5f5; border: 1px solid #333;  } ';
+        $stylesheet .= 'table.consolidado tbody tr td { font-size: 13px; padding: 4px; vertical-align: top; border: 1px solid #333;  } ';
+
+        $view = view('requisicoes_de_pessoal/pdf_consolidado', $this->getFiltros(true));
+        $mpdf->setTopMargin(80);
+        $mpdf->AddPage('P');
+        $mpdf->writeHTML($stylesheet, 1);
+        $mpdf->writeHTML($view);
+
+        $nome = 'Relatório Consolidado de Requisição de Pessoal';
+
+        $mpdf->Output($nome . '.pdf', 'D');
     }
 }
