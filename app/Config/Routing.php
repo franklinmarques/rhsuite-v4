@@ -37,6 +37,7 @@ class Routing extends BaseRouting
 //        APPPATH . 'Routes/ClienteEad.php',
 //        APPPATH . 'Routes/Funcionario.php',
 //        APPPATH . 'Routes/Recrutamento.php',
+        APPPATH . 'Routes/Error.php',
     ];
 
     /**

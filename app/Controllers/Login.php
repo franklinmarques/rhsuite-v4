@@ -9,7 +9,8 @@ class Login extends BaseController
 {
     public function index(): string
     {
-        return view('login');
+        parse_str(current_url(true)->getQuery(), $url);
+        return view('login', ['redirectUrl' => $url['returnTo'] ?? '/']);
     }
 
     /**
@@ -23,7 +24,7 @@ class Login extends BaseController
         }
         return $this->response->setJSON([
             'message' => 'Login efetuado com sucesso! Carregando...',
-            'redirect' => url_to('/'),
+            'redirect' => base_url(urldecode($this->request->getPost('url'))),
         ]);
     }
 }

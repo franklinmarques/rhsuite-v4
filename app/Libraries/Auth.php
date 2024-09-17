@@ -157,13 +157,18 @@ class Auth
     /**
      * @throws ReflectionException
      */
-    public function logout(): RedirectResponse
+    public function logout(bool $returnToCurrentUri = false): RedirectResponse
     {
         $url = session()->get('url');
+        $return_to = '';
+        $httpReferer = $_SERVER['HTTP_REFERER'] ?? current_url();
+        if ($returnToCurrentUri and str_contains($httpReferer, current_url())) {
+            $return_to = '?returnTo=' . urlencode('/' . str_replace(base_url(), '', $httpReferer));
+        }
         $this->finalizeLog();
         $this->clearTempFiles();
         $this->destroySession();
-        return redirect()->to(url_to('login'));
+        return redirect()->to(url_to('login') . $return_to);
     }
 
     public function errors(): string

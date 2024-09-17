@@ -1,4 +1,4 @@
-import Inputmask from "inputmask/dist/inputmask.es6.js";
+import Inputmask from "inputmask";
 
 Inputmask.extendDefaults({jitMasking: true});
 window.Inputmask = Inputmask;

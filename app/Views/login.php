@@ -1,3 +1,10 @@
+<?php
+
+/**
+ * @var string $redirectUrl
+ */
+?>
+
 <?= $this->extend('layout/guest') ?>
 
 <?= $this->section('styles') ?>
@@ -94,7 +101,7 @@
             url: form.action,
             type: 'POST',
             dataType: 'json',
-            data: $(form).serialize(),
+            data: $(form).serialize() + '&url=' + '<?= $redirectUrl ?>',
             beforeSend: (jqXHR, settings) => {
                 $('html, body').animate({scrollTop: 0}, 1500);
                 aviso.slideDown();

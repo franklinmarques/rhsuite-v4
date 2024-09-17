@@ -26,6 +26,6 @@ class Home extends BaseController
      */
     public function desconectar(): RedirectResponse
     {
-        return (new Auth)->logout();
+        return (new Auth)->logout(true);
     }
 }

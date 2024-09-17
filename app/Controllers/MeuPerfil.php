@@ -26,7 +26,7 @@ class MeuPerfil extends BaseController
     {
         $auth = new Auth;
         if (empty($this->user = $auth->user)) {
-            $auth->logout();
+            $auth->logout(true);
         }
     }
 

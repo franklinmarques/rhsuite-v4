@@ -6,6 +6,10 @@
     color: var(--bs-body-bg);
 }
 
+.breadcrumb {
+    --bs-breadcrumb-margin-bottom: .5rem;
+}
+
 #backdrop {
     position: absolute;
     top: 0;
@@ -155,7 +159,7 @@ ul.sidebar-menu li ul.sub li a.active {
     background: rgba(255, 255, 255, 0.85);
     color: var(--bs-default);
     border-radius: .375rem;
-    margin: 0 6px;
+    margin: 0 14px 0 6px;
 }
 
 ul.sidebar-menu li:not(.sub-menu) > a.active:hover,
@@ -173,7 +177,7 @@ ul.sidebar-menu li ul.sub li a.active:hover {
     outline: none;
     width: 240px;
     height: 100%;
-    padding-bottom: 20px;
+    padding: 5px 0 10px;
     scroll-behavior: smooth;
 }
 

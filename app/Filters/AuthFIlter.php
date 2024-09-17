@@ -2,9 +2,11 @@
 
 namespace App\Filters;
 
+use App\Libraries\Auth;
 use CodeIgniter\Filters\FilterInterface;
 use CodeIgniter\HTTP\RequestInterface;
 use CodeIgniter\HTTP\ResponseInterface;
+use ReflectionException;
 
 class AuthFIlter implements FilterInterface
 {
@@ -22,6 +24,7 @@ class AuthFIlter implements FilterInterface
      * @param null $arguments
      *
      * @return ResponseInterface|void
+     * @throws ReflectionException
      */
     public function before(RequestInterface $request, $arguments = null)
     {
@@ -29,7 +32,7 @@ class AuthFIlter implements FilterInterface
             if (request()->isAJAX()) {
                 return response()->setStatusCode(401);
             }
-            return redirect()->route('login');
+            return (new Auth)->logout(true);
         }
     }
 
