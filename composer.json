@@ -17,8 +17,7 @@
         "codeigniter4/translations": "^4.4",
         "mihatori/codeignitervite": "^1.1",
         "mpdf/mpdf": "^8.2",
-        "ext-curl": "*",
-        "ext-http": "*"
+        "ext-curl": "*"
     },
     "require-dev": {
         "fakerphp/faker": "^1.9",
