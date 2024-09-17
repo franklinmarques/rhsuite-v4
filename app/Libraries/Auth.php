@@ -161,9 +161,9 @@ class Auth
     {
         $url = session()->get('url');
         $return_to = '';
-        $httpReferer = $_SERVER['HTTP_REFERER'] ?? current_url();
-        if ($returnToCurrentUri and str_contains($httpReferer, current_url())) {
-            $return_to = '?returnTo=' . urlencode('/' . str_replace(base_url(), '', $httpReferer));
+        $url = implode('?', [uri_string(), current_url(true)->getQuery()]);
+        if ($returnToCurrentUri and strlen($url) > 0) {
+            $return_to = '?returnTo=' . urlencode('/' . $url);
         }
         $this->finalizeLog();
         $this->clearTempFiles();

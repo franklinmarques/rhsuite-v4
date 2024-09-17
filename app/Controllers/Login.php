@@ -22,9 +22,11 @@ class Login extends BaseController
         if (!$auth->login()) {
             return $this->response->setStatusCode(401)->setJSON(['error' => $auth->errors()]);
         }
+        $redirectUrl = base_url(urldecode($this->request->getPost('url')));
+        $isValidUrl = get_headers($redirectUrl, true)[1] ?? null;
         return $this->response->setJSON([
             'message' => 'Login efetuado com sucesso! Carregando...',
-            'redirect' => base_url(urldecode($this->request->getPost('url'))),
+            'redirect' => $isValidUrl ? $redirectUrl : '/',
         ]);
     }
 }

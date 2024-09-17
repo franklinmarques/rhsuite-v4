@@ -2,14 +2,13 @@
 
 namespace App\Controllers;
 
-use App\Entities\AuthEntityInterface;
 use App\Enums\UsuarioEmpresaStatusEnum;
 use App\Enums\UsuarioTipoContaBancariaEnum;
 use App\Enums\UsuarioTipoPessoaEnum;
 use App\Enums\UsuarioTipoTelaInicialEnum;
 use App\Libraries\Auth;
-use App\Models\AuthModel;
 use CodeIgniter\API\ResponseTrait;
+use CodeIgniter\HTTP\RedirectResponse;
 use CodeIgniter\HTTP\ResponseInterface;
 use ReflectionException;
 
@@ -17,23 +16,17 @@ class MeuPerfil extends BaseController
 {
     use ResponseTrait;
 
-    private AuthEntityInterface|null $user;
-
     /**
      * @throws ReflectionException
      */
-    public function __construct()
+    public function index(): string|RedirectResponse
     {
         $auth = new Auth;
-        if (empty($this->user = $auth->user)) {
-            $auth->logout(true);
+        if (empty($auth->user)) {
+            return $auth->logout(true);
         }
-    }
-
-    public function index(): string
-    {
         $data = [
-            'auth' => $this->user,
+            'auth' => $auth->user,
             'empresasStatus' => UsuarioEmpresaStatusEnum::labels(),
             'tiposTelaInicial' => UsuarioTipoTelaInicialEnum::dropdown(),
             'tiposContaBancaria' => UsuarioTipoContaBancariaEnum::dropdown(),
