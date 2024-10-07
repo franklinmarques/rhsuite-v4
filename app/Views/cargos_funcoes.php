@@ -236,10 +236,10 @@
             dataType: 'json',
             beforeSend: () => {
                 clearErrors('#form_cargo');
-                $('#btnSaveCargo').text('Salvando...').attr('disabled', true);
+                $('#btnSaveCargo').text('Salvando...');
             },
             success: json => {
-                toastSuccess(json.message);
+                toastSuccess(json?.message);
                 modalCargo.hide();
                 tableCargosFuncoes.draw();
             },
@@ -247,7 +247,7 @@
                 showErrors('#form_cargo', event);
             },
             complete: () => {
-                $('#btnSaveCargo').text('Salvar').attr('disabled', false);
+                $('#btnSaveCargo').text('Salvar');
             }
         });
     };
@@ -268,10 +268,10 @@
             dataType: 'json',
             beforeSend: () => {
                 clearErrors('#form_funcao');
-                $('#btnSaveFuncao').text('Salvando...').attr('disabled', true);
+                $('#btnSaveFuncao').text('Salvando...');
             },
             success: json => {
-                toastSuccess(json.message);
+                toastSuccess(json?.message);
                 modalFuncao.hide();
                 tableCargosFuncoes.draw();
             },
@@ -279,7 +279,7 @@
                 showErrors('#form_funcao', event);
             },
             complete: () => {
-                $('#btnSaveFuncao').text('Salvar').attr('disabled', false);
+                $('#btnSaveFuncao').text('Salvar');
             }
         });
     };
@@ -291,7 +291,7 @@
                 type: 'DELETE',
                 dataType: 'json',
                 success: json => {
-                    toastSuccess(json.message);
+                    toastSuccess(json?.message);
                     tableCargosFuncoes.draw();
                 }
             });
@@ -305,7 +305,7 @@
                 type: 'DELETE',
                 dataType: 'json',
                 success: json => {
-                    toastSuccess(json.message);
+                    toastSuccess(json?.message);
                     tableCargosFuncoes.draw();
                 }
             });

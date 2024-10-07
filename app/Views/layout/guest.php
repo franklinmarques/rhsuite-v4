@@ -64,13 +64,7 @@
         <div id="toast-container" class="toast-container position-fixed top-0 end-0 p-3">
         </div>
     </div>
-    <div id="backdrop">
-        <div class="text-center loading">
-            <div class="spinner-border" role="status">
-                <span class="sr-only">Loading...</span>
-            </div>
-        </div>
-    </div>
+    <?= $this->include('layout/loading') ?>
 </div>
 <div id="toolbarContainer"></div>
 <?= \Mihatori\CodeigniterVite\Vite::tags()['js'] ?>

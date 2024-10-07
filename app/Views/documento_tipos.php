@@ -176,10 +176,10 @@
             dataType: 'json',
             beforeSend: () => {
                 clearErrors('#form_documento_tipo');
-                $('#btnSaveDocumentoTipo').text('Salvando...').attr('disabled', true);
+                $('#btnSaveDocumentoTipo').text('Salvando...');
             },
             success: json => {
-                toastSuccess(json.message);
+                toastSuccess(json?.message);
                 modalDocumentoTipo.hide();
                 tableDocumentoTipo.draw();
             },
@@ -187,7 +187,7 @@
                 showErrors('#form_documento_tipo', event);
             },
             complete: () => {
-                $('#btnSaveDocumentoTipo').text('Salvar').attr('disabled', false);
+                $('#btnSaveDocumentoTipo').text('Salvar');
             }
         });
     };
@@ -199,7 +199,7 @@
                 type: 'DELETE',
                 dataType: 'json',
                 success: json => {
-                    toastSuccess(json.message);
+                    toastSuccess(json?.message);
                     tableDocumentoTipo.draw();
                 }
             });

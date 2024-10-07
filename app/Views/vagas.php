@@ -271,7 +271,6 @@
                     $('#alert_cpf').removeClass('text-danger').html('');
                     return false;
                 }
-                $('#cpf').prop('disabled', true);
             },
             success: function (json) {
                 $('#email').val(json.email);
@@ -280,9 +279,6 @@
             error: function (jqXHR, textStatus, errorThrown) {
                 $('#email').val('');
                 $('#alert_cpf').addClass('text-danger').html(jqXHR.responseJSON.error);
-            },
-            complete: function () {
-                $('#cpf').prop('disabled', false);
             }
         });
     });
@@ -309,7 +305,6 @@
             data: $('#form_recuperacao_senha').serialize(),
             beforeSend: () => {
                 clearErrors('#form_recuperacao_senha');
-                $('#btnSolicitarAjuda').prop('disabled', true);
             },
             success: (json) => {
                 bootbox.alert('Um e-mail foi enviado a cada selecionador.');
@@ -317,9 +312,6 @@
             },
             error: (jqXHR, textStatus, errorThrown) => {
                 showErrors('#form_recuperacao_senha', jqXHR)
-            },
-            complete: () => {
-                $('#btnSolicitarAjuda').prop('disabled', false);
             }
         });
     }
@@ -332,7 +324,7 @@
             data: $('#form_recuperacao_senha').serialize(),
             beforeSend: () => {
                 clearErrors('#form_recuperacao_senha');
-                $('#btnRecuperarSenha').text('Enviando...').prop('disabled', true);
+                $('#btnRecuperarSenha').text('Enviando...');
             },
             success: (json) => {
                 modalCandidaturaVaga.hide();
@@ -342,7 +334,7 @@
                 showErrors('#form_recuperacao_senha', jqXHR)
             },
             complete: () => {
-                $('#btnRecuperarSenha').text('Enviar').prop('disabled', false);
+                $('#btnRecuperarSenha').text('Enviar');
             }
         });
     }

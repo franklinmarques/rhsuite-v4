@@ -240,7 +240,7 @@
             dataType: 'json',
             beforeSend: () => {
                 clearErrors('#form_usuario');
-                $('#btnSaveUsuario').text('Salvando...').attr('disabled', true);
+                $('#btnSaveUsuario').text('Salvando...');
             },
             success: () => {
                 modalUsuario.hide();
@@ -250,7 +250,7 @@
                 showErrors('#form_usuario', event);
             },
             complete: () => {
-                $('#btnSaveUsuario').text('Salvar').attr('disabled', false);
+                $('#btnSaveUsuario').text('Salvar');
             }
         });
     };

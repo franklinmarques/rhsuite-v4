@@ -39,6 +39,7 @@
         </div>
     </div>
 </section>
+
 <?= $this->endSection() ?>
 
 <?= $this->section('modal') ?>
@@ -298,10 +299,10 @@
             dataType: 'json',
             beforeSend: () => {
                 clearErrors('#form_departamento');
-                $('#btnSaveDepartamento').text('Salvando...').attr('disabled', true);
+                $('#btnSaveDepartamento').text('Salvando...');
             },
             success: json => {
-                toastSuccess(json.message);
+                toastSuccess(json?.message);
                 modalDepartamento.hide();
                 tableDepartamentosAreasSetores.draw();
             },
@@ -309,7 +310,7 @@
                 showErrors('#form_departamento', event);
             },
             complete: () => {
-                $('#btnSaveDepartamento').text('Salvar').attr('disabled', false);
+                $('#btnSaveDepartamento').text('Salvar');
             }
         });
     };
@@ -330,10 +331,10 @@
             dataType: 'json',
             beforeSend: () => {
                 clearErrors('#form_area');
-                $('#btnSaveArea').text('Salvando...').attr('disabled', true);
+                $('#btnSaveArea').text('Salvando...');
             },
             success: json => {
-                toastSuccess(json.message);
+                toastSuccess(json?.message);
                 modalArea.hide();
                 tableDepartamentosAreasSetores.draw();
             },
@@ -341,7 +342,7 @@
                 showErrors('#form_area', event);
             },
             complete: () => {
-                $('#btnSaveArea').text('Salvar').attr('disabled', false);
+                $('#btnSaveArea').text('Salvar');
             }
         });
     };
@@ -362,10 +363,10 @@
             dataType: 'json',
             beforeSend: () => {
                 clearErrors('#form_setor');
-                $('#btnSaveSetor').text('Salvando...').attr('disabled', true);
+                $('#btnSaveSetor').text('Salvando...');
             },
             success: json => {
-                toastSuccess(json.message);
+                toastSuccess(json?.message);
                 modalSetor.hide();
                 tableDepartamentosAreasSetores.draw();
             },
@@ -373,7 +374,7 @@
                 showErrors('#form_setor', event);
             },
             complete: () => {
-                $('#btnSaveSetor').text('Salvar').attr('disabled', false);
+                $('#btnSaveSetor').text('Salvar');
             }
         });
     };
@@ -385,7 +386,7 @@
                 type: 'DELETE',
                 dataType: 'json',
                 success: json => {
-                    toastSuccess(json.message);
+                    toastSuccess(json?.message);
                     tableCargosFuncoes.draw();
                 }
             });
@@ -399,7 +400,7 @@
                 type: 'DELETE',
                 dataType: 'json',
                 success: json => {
-                    toastSuccess(json.message);
+                    toastSuccess(json?.message);
                     tableCargosFuncoes.draw();
                 }
             });
@@ -413,7 +414,7 @@
                 type: 'DELETE',
                 dataType: 'json',
                 success: json => {
-                    toastSuccess(json.message);
+                    toastSuccess(json?.message);
                     tableCargosFuncoes.draw();
                 }
             });

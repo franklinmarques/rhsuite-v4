@@ -304,7 +304,7 @@
 <?= $this->endSection() ?>
 
 <?= $this->section('content') ?>
-<?= view_cell('BreadcrumbCell',) ?>
+<?= view_cell('BreadcrumbCell') ?>
 <div id="alert"></div>
 <section class="card border-secondary">
     <header class="card-header text-bg-default d-flex align-items-center">
@@ -514,9 +514,6 @@
             url: '<?= url_to('agenda.filtrar_usuario') ?>',
             type: 'GET',
             dataType: 'json',
-            beforeSend: function () {
-                $('select.filtro, #id_usuario_referenciado').prop('disabled', true);
-            },
             data: {
                 depto: depto,
                 area: area,
@@ -525,9 +522,6 @@
             success: json => {
                 $('#area').html($(json.areas).html());
                 $('#id_usuario_referenciado').html($(json.usuarios).html());
-            },
-            complete: () => {
-                $('select.filtro, #id_usuario_referenciado').prop('disabled', false);
             }
         });
     };
@@ -540,10 +534,10 @@
             data: $('#form_evento_calendario').serialize(),
             beforeSend: () => {
                 clearErrors('#form_evento_calendario');
-                $('#btnSaveEventoCalendario').text('Salvando...').attr('disabled', true);
+                $('#btnSaveEventoCalendario').text('Salvando...');
             },
             success: json => {
-                toastSuccess(json.message);
+                toastSuccess(json?.message);
                 modalEventoCalendario.hide();
                 reloadCalendar();
             },
@@ -551,7 +545,7 @@
                 showErrors('#form_evento_calendario', event);
             },
             complete: () => {
-                $('#btnSaveEventoCalendario').text('Salvar').attr('disabled', false);
+                $('#btnSaveEventoCalendario').text('Salvar');
             }
         });
     };
@@ -563,7 +557,7 @@
             type: 'POST',
             dataType: 'json',
             success: json => {
-                toastSuccess(json.message);
+                toastSuccess(json?.message);
                 reloadCalendar();
             }
         });
@@ -576,7 +570,7 @@
                 type: 'POST',
                 dataType: 'json',
                 success: json => {
-                    toastSuccess(json.message);
+                    toastSuccess(json?.message);
                     reloadCalendar();
                 }
             });

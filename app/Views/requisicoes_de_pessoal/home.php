@@ -13,6 +13,7 @@
  * @var array $estagios
  */
 
+use App\Cells\BreadcrumbCell;
 use App\Enums\UsuarioNivelAcessoEnum;
 use App\Enums\UsuarioTipoEnum;
 
@@ -20,7 +21,7 @@ use App\Enums\UsuarioTipoEnum;
 <?= $this->extend('layout/default') ?>
 
 <?= $this->section('content') ?>
-<?= view_cell('BreadcrumbCell', ['active' => 'Requisições de pessoal']) ?>
+<?= view_cell(BreadcrumbCell::class, ['active' => 'Requisições de pessoal']) ?>
 <div id="alert"></div>
 <section class="card border-secondary">
     <header class="card-header text-bg-default d-flex align-items-center">
@@ -1081,10 +1082,10 @@ use App\Enums\UsuarioTipoEnum;
             dataType: 'json',
             beforeSend: () => {
                 clearErrors('#form_requisicao_de_pessoal');
-                $('#btnSaveRequisicaoDePessoal').text('Salvando...').attr('disabled', true);
+                $('#btnSaveRequisicaoDePessoal').text('Salvando...');
             },
             success: json => {
-                toastSuccess(json.message);
+                toastSuccess(json?.message);
                 modalRequisicaoDePessoal.hide();
                 tableRequisicoesDePessoal.draw();
             },
@@ -1092,7 +1093,7 @@ use App\Enums\UsuarioTipoEnum;
                 showErrors('#form_requisicao_de_pessoal', event);
             },
             complete: () => {
-                $('#btnSaveRequisicaoDePessoal').text('Salvar').attr('disabled', false);
+                $('#btnSaveRequisicaoDePessoal').text('Salvar');
             }
         });
     };
@@ -1105,13 +1106,13 @@ use App\Enums\UsuarioTipoEnum;
             dataType: 'json',
             beforeSend: () => {
                 clearErrors('#form_status');
-                $('#btnSaveStatus').text('Salvando...').attr('disabled', true);
+                $('#btnSaveStatus').text('Salvando...');
             },
             success: (json, textStatus) => {
                 if (textStatus === 'nocontent') {
                     toastInfo('Não há alterações a serem salvas.');
                 } else {
-                    toastSuccess(json.message);
+                    toastSuccess(json?.message);
                     modalStatus.hide();
                 }
             },
@@ -1119,7 +1120,7 @@ use App\Enums\UsuarioTipoEnum;
                 showErrors('#form_status', event);
             },
             complete: () => {
-                $('#btnSaveStatus').text('Salvar').attr('disabled', false);
+                $('#btnSaveStatus').text('Salvar');
             }
         });
     };
@@ -1131,7 +1132,7 @@ use App\Enums\UsuarioTipoEnum;
                 type: 'DELETE',
                 dataType: 'json',
                 success: json => {
-                    toastSuccess(json.message);
+                    toastSuccess(json?.message);
                     tableRequisicoesDePessoal.draw();
                 }
             });
@@ -1144,7 +1145,7 @@ use App\Enums\UsuarioTipoEnum;
             type: 'POST',
             dataType: 'json',
             success: json => {
-                toastSuccess(json.message);
+                toastSuccess(json?.message);
             },
             error: event => {
                 toastDanger(event);

@@ -124,7 +124,7 @@
                 type: 'DELETE',
                 dataType: 'json',
                 success: json => {
-                    toastSuccess(json.message);
+                    toastSuccess(json?.message);
                     tableAtividades.draw();
                 }
             });

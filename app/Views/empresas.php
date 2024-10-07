@@ -98,7 +98,7 @@ use App\Enums\UsuarioEmpresaStatusEnum;
                 type: 'DELETE',
                 dataType: 'json',
                 success: json => {
-                    toastSuccess(json.message);
+                    toastSuccess(json?.message);
                     tableEmpresas.draw();
                 }
             });

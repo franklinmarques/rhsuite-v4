@@ -460,17 +460,17 @@ use Config\Services;
                                 dataType: 'json',
                                 beforeSend: () => {
                                     clearErrors('#form_senha');
-                                    $('#btnSaveSenha').text('Salvando...').attr('disabled', true);
+                                    $('#btnSaveSenha').text('Salvando...');
                                 },
                                 success: json => {
-                                    toastSuccess(json.message);
+                                    toastSuccess(json?.message);
                                     modalSenha.hide();
                                 },
                                 error: event => {
                                     showErrors('#form_senha', event);
                                 },
                                 complete: () => {
-                                    $('#btnSaveSenha').text('Salvar').attr('disabled', false);
+                                    $('#btnSaveSenha').text('Salvar');
                                 }
                             });
                         }
@@ -491,20 +491,20 @@ use Config\Services;
                 dataType: 'json',
                 beforeSend: () => {
                     clearErrors('#form');
-                    $('#btnSave').text('Salvando...').attr('disabled', true);
+                    $('#btnSave').text('Salvando...');
                 },
                 success: (json, textStatus) => {
                     if (textStatus === 'nocontent') {
                         toastInfo('Não há alterações a serem salvas.');
                     } else {
-                        toastSuccess(json.message);
+                        toastSuccess(json?.message);
                     }
                 },
                 error: event => {
                     showErrors('#form', event);
                 },
                 complete: () => {
-                    $('#btnSave').text('Salvar').attr('disabled', false);
+                    $('#btnSave').text('Salvar');
                 }
             });
         });

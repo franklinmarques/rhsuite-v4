@@ -63,6 +63,17 @@ abstract class BaseController extends Controller
         // E.g.: $this->session = \Config\Services::session();
     }
 
+    protected function getQueryParams(): array
+    {
+        parse_str(urldecode($this->request->getUri()->getQuery()), $data);
+        return $data;
+    }
+
+    protected function getFilters($data, $filters): array
+    {
+        return array_merge(array_combine($filters, array_pad([], count($filters), '')), $data);
+    }
+
     protected function baseEdit(Model $model, int|string $id, string $erro = 'Recurso não encontrado.'): ResponseInterface
     {
         if ($data = $model->find($id)) {

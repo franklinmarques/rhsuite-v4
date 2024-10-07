@@ -29,11 +29,11 @@ class Home extends BaseController
 {
     public function index(): string
     {
-        $queryStr = $this->request->getUri()->getQuery();
-        parse_str(urldecode($queryStr), $data);
+        $data = $this->getQueryParams();
         $totalFilters = count($data);
         $filters = ['status', 'estagio', 'municipio', 'cargo', 'funcao', 'inicio', 'termino'];
         $data = array_merge(array_combine($filters, array_pad([], count($filters), '')), $data);
+        $data = $this->getFilters($data, $filters);
         $data['totalFilters'] = $totalFilters;
         $data['statusSelect'] = RequisicaoDePessoalStatusEnum::enums();
         $data['estagios'] = RequisicaoDePessoalEstagioEnum::enums();

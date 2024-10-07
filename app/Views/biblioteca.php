@@ -230,10 +230,10 @@
             dataType: 'json',
             beforeSend: () => {
                 clearErrors('#form_biblioteca');
-                $('#btnSaveBiblioteca').text('Salvando...').attr('disabled', true);
+                $('#btnSaveBiblioteca').text('Salvando...');
             },
             success: json => {
-                toastSuccess(json.message);
+                toastSuccess(json?.message);
                 modalBiblioteca.hide();
                 tableBiblioteca.draw();
             },
@@ -241,7 +241,7 @@
                 showErrors('#form_biblioteca', event);
             },
             complete: () => {
-                $('#btnSaveBiblioteca').text('Salvar').attr('disabled', false);
+                $('#btnSaveBiblioteca').text('Salvar');
             }
         });
     };
@@ -253,7 +253,7 @@
                 type: 'DELETE',
                 dataType: 'json',
                 success: json => {
-                    toastSuccess(json.message);
+                    toastSuccess(json?.message);
                     tableBiblioteca.draw();
                 }
             });

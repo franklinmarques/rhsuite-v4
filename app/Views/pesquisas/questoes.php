@@ -350,13 +350,13 @@ use App\Entities\PesquisaModeloEntity;
             dataType: 'json',
             beforeSend: () => {
                 clearErrors('#form_categoria');
-                $('#btnSaveCategoria').text('Salvando...').attr('disabled', true);
+                $('#btnSaveCategoria').text('Salvando...');
             },
             success: (json, textStatus) => {
                 if (textStatus === 'nocontent') {
                     toastInfo('Não há alterações a serem salvas.');
                 } else {
-                    toastSuccess(json.message);
+                    toastSuccess(json?.message);
                     modalCategoria.hide();
                     tableQuestoes.draw();
                 }
@@ -365,7 +365,7 @@ use App\Entities\PesquisaModeloEntity;
                 showErrors('#form_categoria', event);
             },
             complete: () => {
-                $('#btnSaveCategoria').text('Salvar').attr('disabled', false);
+                $('#btnSaveCategoria').text('Salvar');
             }
         });
     };
@@ -386,13 +386,13 @@ use App\Entities\PesquisaModeloEntity;
             dataType: 'json',
             beforeSend: () => {
                 clearErrors('#form_pergunta');
-                $('#btnSavePergunta').text('Salvando...').attr('disabled', true);
+                $('#btnSavePergunta').text('Salvando...');
             },
             success: (json, textStatus) => {
                 if (textStatus === 'nocontent') {
                     toastInfo('Não há alterações a serem salvas.');
                 } else {
-                    toastSuccess(json.message);
+                    toastSuccess(json?.message);
                     modalPergunta.hide();
                     tableQuestoes.draw();
                 }
@@ -401,7 +401,7 @@ use App\Entities\PesquisaModeloEntity;
                 showErrors('#form_pergunta', event);
             },
             complete: () => {
-                $('#btnSavePergunta').text('Salvar').attr('disabled', false);
+                $('#btnSavePergunta').text('Salvar');
             }
         });
     };
@@ -414,14 +414,14 @@ use App\Entities\PesquisaModeloEntity;
             dataType: 'json',
             beforeSend: () => {
                 clearErrors('#form_respostas');
-                $('#btnLimparRespostas').text('Limpar tudo').attr('disabled', true);
-                $('#btnSaveRespostas').text('Salvando...').attr('disabled', true);
+                $('#btnLimparRespostas').text('Limpar tudo');
+                $('#btnSaveRespostas').text('Salvando...');
             },
             success: (json, textStatus) => {
                 if (textStatus === 'nocontent') {
                     toastInfo('Não há alterações a serem salvas.');
                 } else {
-                    toastSuccess(json.message);
+                    toastSuccess(json?.message);
                     modalRespostas.hide();
                     tableRespostas.draw();
                 }
@@ -430,8 +430,8 @@ use App\Entities\PesquisaModeloEntity;
                 showErrors('#form_respostas', event);
             },
             complete: () => {
-                $('#btnLimparRespostas').text('Limpar tudo').attr('disabled', false);
-                $('#btnSaveRespostas').text('Salvar').attr('disabled', false);
+                $('#btnLimparRespostas').text('Limpar tudo');
+                $('#btnSaveRespostas').text('Salvar');
             }
         });
     };
@@ -443,7 +443,7 @@ use App\Entities\PesquisaModeloEntity;
                 type: 'DELETE',
                 dataType: 'json',
                 success: json => {
-                    toastSuccess(json.message);
+                    toastSuccess(json?.message);
                     tableModelos.draw();
                 }
             });

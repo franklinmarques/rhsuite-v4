@@ -119,20 +119,20 @@ use App\Entities\PesquisaModeloEntity;
             dataType: 'json',
             beforeSend: () => {
                 clearErrors('#form');
-                $('#btnSave').html('<i class="fa fa-save"></i> Salvando...').attr('disabled', true);
+                $('#btnSave').html('<i class="fa fa-save"></i> Salvando...');
             },
             success: (json, textStatus) => {
                 if (textStatus === 'nocontent') {
                     toastInfo('Não há alterações a serem salvas.');
                 } else {
-                    toastSuccess(json.message);
+                    toastSuccess(json?.message);
                 }
             },
             error: event => {
                 showErrors('#form', event);
             },
             complete: () => {
-                $('#btnSave').html('<i class="fa fa-save"></i> Salvar').attr('disabled', false);
+                $('#btnSave').html('<i class="fa fa-save"></i> Salvar');
             }
         });
     });

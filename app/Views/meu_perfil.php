@@ -423,13 +423,13 @@ use App\Enums\UsuarioTipoEnum;
                                 dataType: 'json',
                                 beforeSend: () => {
                                     clearErrors('#form_senha');
-                                    $('#btnSaveSenha').text('Salvando...').attr('disabled', true);
+                                    $('#btnSaveSenha').text('Salvando...');
                                 },
                                 success: (json, textStatus) => {
                                     if (textStatus === 'nocontent') {
                                         toastInfo('Não há alterações a serem salvas.');
                                     } else {
-                                        toastSuccess(json.message);
+                                        toastSuccess(json?.message);
                                         modalSenha.hide();
                                     }
                                 },
@@ -437,7 +437,7 @@ use App\Enums\UsuarioTipoEnum;
                                     showErrors('#form_senha', event);
                                 },
                                 complete: () => {
-                                    $('#btnSaveSenha').text('Salvar').attr('disabled', false);
+                                    $('#btnSaveSenha').text('Salvar');
                                 }
                             });
                         }
@@ -468,20 +468,20 @@ use App\Enums\UsuarioTipoEnum;
                 dataType: 'json',
                 beforeSend: () => {
                     clearErrors('#form');
-                    $('#btnSave').text('<i class="fa fa-save"></i> Salvando...').attr('disabled', true);
+                    $('#btnSave').text('<i class="fa fa-save"></i> Salvando...');
                 },
                 success: (json, textStatus) => {
                     if (textStatus === 'nocontent') {
                         toastInfo('Não há alterações a serem salvas.');
                     } else {
-                        toastSuccess(json.message);
+                        toastSuccess(json?.message);
                     }
                 },
                 error: event => {
                     showErrors('#form', event);
                 },
                 complete: () => {
-                    $('#btnSave').text('<i class="fa fa-save"></i> Salvar').attr('disabled', false);
+                    $('#btnSave').text('<i class="fa fa-save"></i> Salvar');
                 }
             });
         });
