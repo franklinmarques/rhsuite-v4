@@ -96,6 +96,12 @@ if (document.documentElement.scrollTop < 80) {
 
 let guardedAjaxRequest;
 
+$(document).on("ajaxSend", function () {
+    $("#loading").show();
+}).on("ajaxComplete", function () {
+    $("#loading").hide();
+});
+
 window.confirmDeletion = (message, callback) => {
     bootbox.dialog({
         closeButton: false,
