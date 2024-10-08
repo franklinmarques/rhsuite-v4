@@ -145,23 +145,26 @@ ul.sidebar-menu li > a {
     transition: all 0.3s ease;
     text-decoration: none;
     display: block;
-    padding: 6px 0 6px 18px;
+    padding: 2px 0 2px 18px;
     font-size: 13px;
     outline: none;
 }
 
-ul.sidebar-menu li > a:hover {
+ul.sidebar-menu li:not(.sub-menu):has(a:hover) {
     background: rgba(255, 255, 255, 0.1);
+}
+
+ul.sidebar-menu li ul.sub li:not(a:hover) {
+    background: rgba(255, 255, 255, 0.3);
+}
+
+ul.sidebar-menu li ul.sub li:has(a:hover) {
+    background: rgba(255, 255, 255, 0.4);
 }
 
 ul.sidebar-menu li ul.sub li a {
     font-size: 12px;
-    padding: 5px 0 5px 30px;
-    background: rgba(255, 255, 255, 0.3);
-}
-
-ul.sidebar-menu li ul.sub li a:hover {
-    background: rgba(255, 255, 255, 0.4);
+    padding: 3px 0 3px 30px;
 }
 
 ul.sidebar-menu li:not(.sub-menu) > a.active,
@@ -237,6 +240,15 @@ ul, .list-unstyled {
 ul.sidebar-menu li {
     color: inherit;
     background-color: inherit;
+    padding: 3px 0;
+}
+
+ul.sidebar-menu ul.sub li:has(a.active) {
+    background: rgba(255, 255, 255, 0.3);
+}
+
+ul.sidebar-menu ul.sub li:has(a.active:hover) {
+    background: rgba(255, 255, 255, 0.4);
 }
 
 ul.sidebar-menu .accordion-button {
