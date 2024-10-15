@@ -22,7 +22,7 @@ class Backups extends BaseController
         $sql = (new Abcbr304ProcessoModel)
             ->builder()
             ->select('id, url_pagina, orientacoes_gerais')
-            ->where('id_empresa', session('empresa'))
+            ->where('id_empresa', session('id_empresa'))
             ->getCompiledSelect();
         $output = (new DataTables)->query($sql);
         $data = [];

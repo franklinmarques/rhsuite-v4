@@ -99,7 +99,7 @@ class Home extends BaseController
             ->join('empresa_setores f', 'f.id = a.id_setor', 'left')
             ->join('usuarios g', 'g.id = a.requisitante_interno', 'left')
             ->join('empresa_departamentos h', 'h.id = g.id_depto OR h.nome = g.depto', 'left')
-            ->where('a.id_empresa', session('empresa'));
+            ->where('a.id_empresa', session('id_empresa'));
         if (session('tipo') == UsuarioTipoEnum::FUNCIONARIO->value) {
             if (in_array($nivelUsuario, [NIVEL_ACESSO_COORDENADOR, NIVEL_ACESSO_SUPERVISOR])) {
                 $qb->where('a.id_depto', (new UsuarioModel)->select('id_depto')->where('id', $representante));
@@ -297,12 +297,12 @@ class Home extends BaseController
 //            'aprovadores' => RequisicaoDePessoalJustificativaContratacaoEnum::dropdown(),
         ];
         $departamentos = (new EmpresaDepartamentoModel)
-            ->where(['id_empresa' => session('empresa')])
+            ->where(['id_empresa' => session('id_empresa')])
             ->orderBy('nome')
             ->findAll();
         $data['departamentos'] = ['' => 'selecione...'] + array_column($departamentos, 'nome', 'id');
         $cargos = (new EmpresaCargoModel)
-            ->where(['id_empresa' => session('empresa')])
+            ->where(['id_empresa' => session('id_empresa')])
             ->orderBy('nome')
             ->findAll();
         $data['cargos'] = ['' => 'selecione...'] + array_column($cargos, 'nome', 'id');
@@ -334,12 +334,12 @@ class Home extends BaseController
 //            'aprovadores' => RequisicaoDePessoalJustificativaContratacaoEnum::dropdown(),
         ];
         $departamentos = (new EmpresaDepartamentoModel)
-            ->where(['id_empresa' => session('empresa')])
+            ->where(['id_empresa' => session('id_empresa')])
             ->orderBy('nome')
             ->findAll();
         $dropdown['departamentos'] = ['' => 'selecione...'] + array_column($departamentos, 'nome', 'id');
         $cargos = (new EmpresaCargoModel)
-            ->where(['id_empresa' => session('empresa')])
+            ->where(['id_empresa' => session('id_empresa')])
             ->orderBy('nome')
             ->findAll();
         $dropdown['cargos'] = ['' => 'selecione...'] + array_column($cargos, 'nome', 'id');
@@ -366,7 +366,7 @@ class Home extends BaseController
     private function getModelos(int $idModelo = null): string
     {
         $modelos = (new RequisicaoDePessoalModel)
-            ->where(['id_empresa' => session('empresa')])
+            ->where(['id_empresa' => session('id_empresa')])
             ->orderBy('nome')
             ->findAll();
         $dropdown = ['' => 'selecione...'] + array_column($modelos, 'nome', 'id');

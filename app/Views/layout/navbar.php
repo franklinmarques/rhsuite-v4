@@ -1,8 +1,8 @@
 <nav class="header navbar fixed-top navbar-expand bg-default clearfix bd-navbar">
     <div class="container-fluid">
             <span class="navbar-brand">
-                <img src="<?= base_url('images/' . session('logomarca')) ?>" title="<?= session('empresa') ?>"
-                     alt="<?= session('empresa') ?>">
+                <img src="<?= 'imagens/usuarios/' . session('logomarca') ?>" title="<?= session('nome_empresa') ?>"
+                     alt="<?= session('nome_empresa') ?>">
             </span>
 
         <div class="collapse navbar-collapse" id="navbarNav">
@@ -15,7 +15,7 @@
                 <li class="nav-item mx-2 dropdown">
                     <a href="#" class="d-flex align-items-center text-white text-decoration-none dropdown-toggle"
                        data-bs-toggle="dropdown" aria-expanded="false" title="<?= session('nome') ?? 'Usuário' ?>">
-                        <img src="<?= 'https://github.com/mdo.png'//base_url('images/' . session('foto'))                       ?>"
+                        <img src="<?= 'https://github.com/mdo.png'//base_url('images/' . session('foto'))                          ?>"
                              alt="" width="32" height="32" class="rounded-circle me-2">
                         <span class="text-truncate"><?= session('nome') ?? 'Usuário' ?></span>
                     </a>

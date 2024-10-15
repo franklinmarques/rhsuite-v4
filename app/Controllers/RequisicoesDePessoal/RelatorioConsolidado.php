@@ -18,7 +18,7 @@ class RelatorioConsolidado extends BaseController
         $db = db_connect();
         $usuario = $db->table('usuarios')
             ->select('foto, foto_descricao')
-            ->where('id', session('empresa'))
+            ->where('id', session('id_empresa'))
             ->get()
             ->getRow();
 
@@ -116,7 +116,7 @@ class RelatorioConsolidado extends BaseController
             ->join('empresa_departamentos b', 'b.id = a.id_depto', 'left')
             ->join('empresa_cargos c', 'c.id = a.id_cargo', 'left')
             ->join('empresa_funcoes d', 'd.id = a.id_funcao AND d.id_cargo = c.id', 'left')
-            ->where('a.id_empresa', session('empresa'));
+            ->where('a.id_empresa', session('id_empresa'));
         $deptos = $db->newQuery()
             ->select('s.id_depto, s.depto FROM')
             ->fromSubquery($subquery, 's')

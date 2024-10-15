@@ -46,7 +46,7 @@ class Agenda extends BaseController
         $departamentos = db_connect()
             ->table('usuarios')
             ->select('DISTINCT(depto) AS nome, id_depto', false)
-            ->where('id_empresa', session('empresa'))
+            ->where('id_empresa', session('id_empresa'))
             ->where('CHAR_LENGTH(depto) >', 0)
             ->orderBy('depto', 'asc')
             ->get()
@@ -57,7 +57,7 @@ class Agenda extends BaseController
 
     public function filtrarUsuario(): ResponseInterface
     {
-        $empresa = session('empresa');
+        $idEmpresa = session('id_empresa');
         $idDepto = $this->request->getGet('depto');
         $idArea = $this->request->getGet('area');
         $idUsuarioReferenciado = $this->request->getGet('id_usuario_referenciado');
@@ -66,8 +66,8 @@ class Agenda extends BaseController
             ->table('empresa_areas a')
             ->select('a.id, a.nome')
             ->join('empresa_departamentos b', 'b.id = a.id_departamento');
-        if ($empresa) {
-            $qb->where('b.id_empresa', $empresa);
+        if ($idEmpresa) {
+            $qb->where('b.id_empresa', $idEmpresa);
         }
         $areas = $qb
             ->where('b.id', $idDepto)
@@ -80,7 +80,7 @@ class Agenda extends BaseController
             ->table('usuarios')
             ->select('id, nome');
         if (session('tipo') != UsuarioTipoEnum::ADMINISTRADOR->value) {
-            $qb->where('id_empresa', $empresa);
+            $qb->where('id_empresa', $idEmpresa);
         }
         $usuarios = $qb
             ->whereIn('tipo', [UsuarioTipoEnum::FUNCIONARIO->value, UsuarioTipoEnum::SELECIONADOR->value])

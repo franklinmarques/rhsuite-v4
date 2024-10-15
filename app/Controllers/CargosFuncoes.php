@@ -26,7 +26,7 @@ class CargosFuncoes extends BaseController
             ->select('a.nome AS cargo, a.familia_cbo, a.id', false)
             ->select('b.nome AS funcao, b.ocupacao_cbo, b.id AS id_funcao', false)
             ->join('empresa_funcoes b', 'b.id_cargo = a.id', 'left')
-            ->where('a.id_empresa', session('empresa'))
+            ->where('a.id_empresa', session('id_empresa'))
             ->groupBy('a.id, b.id')
             ->getCompiledSelect();
         $output = (new DataTables)->query($sql);

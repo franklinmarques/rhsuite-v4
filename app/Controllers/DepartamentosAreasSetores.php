@@ -30,7 +30,7 @@ class DepartamentosAreasSetores extends BaseController
             ->select('c.nome AS setor, c.id AS id_setor', false)
             ->join('empresa_areas b', 'b.id_departamento = a.id', 'left')
             ->join('empresa_setores c', 'c.id_area = b.id', 'left')
-            ->where('a.id_empresa', session('empresa'))
+            ->where('a.id_empresa', session('id_empresa'))
             ->groupBy('a.id, b.id, c.id')
             ->getCompiledSelect();
         $output = (new DataTables)->query($sql);

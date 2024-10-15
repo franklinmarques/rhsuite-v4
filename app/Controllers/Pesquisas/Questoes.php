@@ -116,7 +116,7 @@ class Questoes extends BaseController
             ->select('a.id, a.categoria')
             ->join('pesquisa_modelos b', "b.id = a.id_modelo AND b.tipo = '$tipo'")
             ->where('b.id', $idModelo)
-            ->where('b.id_empresa', session('empresa'))
+            ->where('b.id_empresa', session('id_empresa'))
             ->get()
             ->getResultArray();
         $data = ['' => 'selecione...'];
@@ -136,7 +136,7 @@ class Questoes extends BaseController
             ->select('a.id, a.alternativa, a.peso')
             ->join('pesquisa_modelos b', 'b.id = a.id_modelo')
             ->where('b.id', $idModelo)
-            ->where('b.id_empresa', session('empresa'))
+            ->where('b.id_empresa', session('id_empresa'))
             ->get(6)
             ->getResult();
         return $this->response->setJSON($data);

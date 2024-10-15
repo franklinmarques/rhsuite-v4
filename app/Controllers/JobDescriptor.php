@@ -22,7 +22,7 @@ class JobDescriptor extends BaseController
             ->select('c.id, , c.versao, c.data, a.id AS id_cargo, b.id AS id_funcao', false)
             ->join('empresa_funcoes b', 'b.id_cargo = a.id')
             ->join('job_descriptor c', 'c.id_cargo = a.id AND c.id_funcao = b.id', 'left')
-            ->where('a.id_empresa', session('empresa'));
+            ->where('a.id_empresa', session('id_empresa'));
         if (!empty($busca['cargo'])) {
             $qb->where('a.nome', $busca['cargo']);
         }

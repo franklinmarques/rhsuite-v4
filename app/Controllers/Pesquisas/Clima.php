@@ -29,7 +29,7 @@ class Clima extends Home
             ->join('pesquisa_modelos b', 'b.id = a.id_modelo')
             ->join('pesquisa_avaliadores c', "ON c.id_pesquisa = a.id AND b.tipo = 'E'", 'left')
             ->join('usuarios d', 'd.id = c.id_avaliador', 'left')
-            ->where('b.id_empresa', session('empresa'))
+            ->where('b.id_empresa', session('id_empresa'))
             ->where('b.tipo', PesquisaTipoEnum::CLIMA->value)
             ->getCompiledSelect();
         $output = (new DataTables)->query($sql);
