@@ -159,9 +159,8 @@ class Auth
      */
     public function logout(bool $returnToCurrentUri = false): RedirectResponse
     {
-        $url = session()->get('url');
         $return_to = '';
-        $url = implode('?', [uri_string(), current_url(true)->getQuery()]);
+        $url = implode('?', array_filter([uri_string(), current_url(true)->getQuery()]));
         if ($returnToCurrentUri and strlen($url) > 0) {
             $return_to = '?returnTo=' . urlencode('/' . $url);
         }

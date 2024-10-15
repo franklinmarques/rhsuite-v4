@@ -30,7 +30,7 @@
                 <th scope="col" class="text-center">Ações</th>
             </tr>
             </thead>
-            <tbody class="table-group-divider"></tbody>
+            <tbody class="table-group-divider align-top"></tbody>
         </table>
     </div>
 </section>
