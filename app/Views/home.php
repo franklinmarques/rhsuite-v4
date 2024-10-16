@@ -366,7 +366,7 @@
                                 <p id="new" data-toggle="modal" onclick="novoEvento()">Novo evento</p>
                                 <p id="count">0 Eventos</p>
                             </div>
-                            <div id="events" class="overflow-y-scroll">
+                            <div id="events" data-simplebar class="overflow-y-scroll">
                                 <ul class="list-group"></ul>
                             </div>
                         </div>
