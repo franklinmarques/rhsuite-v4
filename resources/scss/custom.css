@@ -194,7 +194,7 @@ ul.sidebar-menu li ul.sub li a.active:hover {
 }
 
 .leftside-navigation {
-    overflow-y: scroll;
+    overflow-y: auto;
     outline: none;
     width: 240px;
     height: 100%;
