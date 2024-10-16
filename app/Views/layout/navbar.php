@@ -1,18 +1,18 @@
-<nav class="header navbar fixed-top navbar-expand bg-default clearfix bd-navbar">
+<nav class="header navbar fixed-top navbar-expand bg-dark-subtle clearfix bd-navbar">
     <div class="container-fluid">
             <span class="navbar-brand">
                 <img src="<?= base_url('imagens/usuarios/' . session('logomarca')) ?>" title="<?= session('nome_empresa') ?>"
                      alt="<?= session('nome_empresa') ?>">
             </span>
 
-        <div class="collapse navbar-collapse" id="navbarNav">
-            <ul class="navbar-nav w-100">
-                <li class="nav-item mx-2">
+        <div class="collapse navbar-collapse bg-default" id="navbarNav">
+            <ul class="navbar-nav w-100 align-items-center">
+                <li class="nav-item mx-3">
                     <button id="btn_sidebar" data-toggle="dropdown"
                             class="sidebar-toggle-box btn btn-sm btn-light rounded-circle" title="Mostrar/ocultar menu">
                         <i class="fa fa-bars"></i></button>
                 </li>
-                <li class="nav-item mx-2 dropdown">
+                <li class="nav-item mx-1 dropdown">
                     <a href="#" class="d-flex align-items-center text-white text-decoration-none dropdown-toggle"
                        data-bs-toggle="dropdown" aria-expanded="false" title="<?= session('nome') ?? 'Usuário' ?>">
                         <!--                        <img src="-->
