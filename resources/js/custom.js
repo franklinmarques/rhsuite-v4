@@ -1,15 +1,5 @@
 // SIDEBAR
 
-let sidebar = localStorage.getItem('rhsuite_sidebar');
-if (sidebar === null) {
-    sidebar = $('#sidebar').hasClass('hide-left-bar') ? 'hidden' : 'visible';
-    localStorage.setItem('rhsuite_sidebar', sidebar);
-}
-if (sidebar === 'hidden') {
-    $('#sidebar').addClass('hide-left-bar');
-    $('#main-content').addClass('merge-left');
-}
-
 $('.sidebar-toggle-box:has(.fa-bars)').on('click', () => {
     const sidebarToggle = localStorage.getItem('rhsuite_sidebar');
     $('#sidebar').toggleClass('hide-left-bar');

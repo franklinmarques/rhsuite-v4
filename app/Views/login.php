@@ -102,20 +102,21 @@
             type: 'POST',
             dataType: 'json',
             data: $(form).serialize() + '&url=' + '<?= $redirectUrl ?>',
-            beforeSend: (jqXHR, settings) => {
+            global: false,
+            beforeSend: () => {
                 $('html, body').animate({scrollTop: 0}, 1500);
                 aviso.slideDown();
                 params.onSubmit = true;
                 params.error = params.logged = null;
             },
-            success: (data, textStatus, jqXHR) => {
+            success: data => {
                 params.logged = data.message;
-                aviso.fadeIn('slow', function () {
+                aviso.fadeIn('slow', () => {
                     window.location = data.redirect;
                 });
             },
-            error: (jqXHR, textStatus, errorThrown) => {
-                aviso.fadeIn('slow', function () {
+            error: jqXHR => {
+                aviso.fadeIn('slow', () => {
                     params.error = jqXHR.responseJSON.error;
                     params.onSubmit = false;
                 });

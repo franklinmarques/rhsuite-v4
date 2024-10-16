@@ -116,6 +116,7 @@ class Auth
             return false;
         }
         if ($this->user->id_empresa) {
+            $this->user->nome_empresa = $this->company->nome;
             $this->user->cabecalho = $this->company->cabecalho;
             $this->user->logomarca = $this->company->foto;
             $this->user->url = $this->company->url;
@@ -127,8 +128,10 @@ class Auth
         } else {
             if ($this->user->tipo === 'administrador') {
                 $this->user->id_empresa = $this->system->id;
+                $this->user->nome_empresa = $this->system->nome;
             } else {
                 $this->user->id_empresa = $this->company->id;
+                $this->user->nome_empresa = $this->company->nome;
             }
             $this->user->logomarca = $this->user->foto;
         }
@@ -181,14 +184,14 @@ class Auth
             'id' => $this->user->id,
             'id_empresa' => $this->user->id_empresa,
             'nome' => $this->user->nome,
-            'nome_empresa' => $this->user->tipo === 'administrador' ? $this->system->nome : $this->company->nome,
+            'nome_empresa' => $this->user->nome_empresa,
             'tipo' => $this->user->tipo,
             'url' => $this->user->url,
             'nivel' => $this->user->nivel_acesso,
             'email' => $this->user->email,
             'cabecalho' => $this->user->cabecalho,
             'logomarca' => $this->user->logomarca?->getFilename(),
-            'foto' => $this->user->foto?->getUrl(),
+            'foto' => $this->user->foto?->getFilename(),
             'foto_descricao' => $this->user?->foto_descricao?->getFilename(),
             'depto' => $this->user?->id_depto,
             'area' => $this->user?->id_area,

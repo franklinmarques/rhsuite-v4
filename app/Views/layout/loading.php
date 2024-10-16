@@ -2,7 +2,7 @@
     <div class="text-center">
         <strong role="status">Carregando...</strong>
         <div class="spinner-border" role="status">
-            <span class="sr-only">Carregando...</span>
+            <span class="visually-hidden">Carregando...</span>
         </div>
     </div>
 </div>

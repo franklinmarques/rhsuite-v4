@@ -1,3 +1,8 @@
+<?php
+
+use Mihatori\CodeigniterVite\Vite;
+
+?>
 <!DOCTYPE html>
 <html lang="pt-BR" data-bs-theme="">
 <head>
@@ -8,7 +13,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <?= csrf_meta(); ?>
     <link rel="icon" href="<?= base_url('favicon.ico') ?>"/>
-    <?= \Mihatori\CodeigniterVite\Vite::tags()['css'] ?>
+    <?= Vite::tags()['css'] ?>
     <?= $this->renderSection('styles') ?>
     <script>
         let theme = localStorage.getItem('rhsuite_theme');
@@ -38,7 +43,18 @@
     <?= $this->include('layout/loading') ?>
 </div>
 <div id="toolbarContainer"></div>
-<?= \Mihatori\CodeigniterVite\Vite::tags()['js'] ?>
+<script>
+    let sidebar = localStorage.getItem('rhsuite_sidebar');
+    if (sidebar === null) {
+        sidebar = document.getElementById('sidebar').classList.contains('hide-left-bar') ? 'hidden' : 'visible';
+        localStorage.setItem('rhsuite_sidebar', sidebar);
+    }
+    if (sidebar === 'hidden') {
+        document.getElementById('sidebar').classList.add('hide-left-bar');
+        document.getElementById('main-content').classList.add('merge-left');
+    }
+</script>
+<?= Vite::tags()['js'] ?>
 <?= $this->renderSection('scripts') ?>
 </body>
 </html>
