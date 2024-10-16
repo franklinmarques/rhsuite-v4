@@ -51,6 +51,8 @@
         "inputmask": "^5.0.8",
         "jasny-bootstrap": "^4.0.0",
         "jquery": "^3.7.1",
-        "js-cookie": "^3.0.5"
+        "js-cookie": "^3.0.5",
+        "resize-observer-polyfill": "^1.5.1",
+        "simplebar": "^6.2.7"
     }
 }

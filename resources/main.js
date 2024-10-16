@@ -17,4 +17,5 @@ import './js/bootbox';
 import './js/inputmask';
 import './js/jasny-bootstrap';
 import './js/tagify';
+import './js/simplebar';
 import './js/custom';

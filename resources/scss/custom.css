@@ -186,12 +186,15 @@ ul.sidebar-menu li ul.sub li a.active:hover {
 }
 
 .simplebar-scrollbar::before {
-    background-color: #757575;
+    background-color: #8B8B8B !important;
+}
+
+.simplebar-scrollbar.simplebar-visible::before {
+    opacity: .75 !important;
 }
 
 .leftside-navigation {
-    overflow-x: scroll;
-    overflow-y: inherit;
+    overflow-y: scroll;
     outline: none;
     width: 240px;
     height: 100%;

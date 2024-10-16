@@ -8,7 +8,7 @@ use Config\Services;
 
         <!-- sidebar menu start-->
 
-        <div data-simplebar class="leftside-navigation" tabindex="5000">
+        <div data-simplebar data-simplebar-auto-hide="false" class="leftside-navigation" tabindex="5000">
             <ul class="sidebar-menu" id="nav-accordion">
                 <?= Services::menu() ?>
             </ul>
