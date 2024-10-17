@@ -40,7 +40,7 @@
     },
     "config": {
         "platform": {
-            "php": "8.2.18"
+            "php": "8.3.11"
         },
         "optimize-autoloader": true,
         "preferred-install": "dist",
