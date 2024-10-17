@@ -13,6 +13,7 @@ use App\Models\UsuarioModel;
 use CodeIgniter\HTTP\RedirectResponse;
 use Config\Services;
 use ReflectionException;
+use SensitiveParameter;
 
 class Auth
 {
@@ -43,7 +44,7 @@ class Auth
         }
     }
 
-    public static function encryptPassword($humanPassword = ''): ?string
+    public static function encryptPassword(#[SensitiveParameter] string $humanPassword = ''): ?string
     {
         return strlen($humanPassword) > 0 ? md5(self::$salt . $humanPassword) : null;
     }
@@ -73,7 +74,7 @@ class Auth
         return $this->user?->id;
     }
 
-    public function validate(?string $email = null, ?string $password = null): bool
+    public function validate(?string $email = null, #[SensitiveParameter] ?string $password = null): bool
     {
         return true;
     }
