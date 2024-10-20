@@ -2,20 +2,20 @@
 /**
  * @var string $type
  * @var string $name
- * @var string $url
+ * @var string $path
  * @var string $value
  * @var string $accept
  */
 ?>
 <div>
     <?php if ($type === 'imagem'): ?>
-        <div class="fileinput fileinput-<?= strlen($url) > 0 ? 'exists' : 'new' ?>"
+        <div class="fileinput fileinput-<?= strlen($path) > 0 ? 'exists' : 'new' ?>"
              data-provides="fileinput">
             <div class="fileinput-new img-thumbnail" style="width: 200px; height: 150px;">
             </div>
             <div class="fileinput-exists img-thumbnail"
                  style="max-width: 200px; max-height: 150px;">
-                <img data-src="" alt="Sem imagem" src="<?= $url ?>">
+                <img data-src="" alt="Sem imagem" src="<?= $path ?>">
             </div>
             <div>
                 <div class="btn btn-outline-secondary btn-file">
@@ -31,7 +31,7 @@
             </div>
         </div>
     <?php else: ?>
-        <div class="fileinput fileinput-<?= strlen($url) > 0 ? 'exists' : 'new' ?> input-group"
+        <div class="fileinput fileinput-<?= strlen($path) > 0 ? 'exists' : 'new' ?> input-group"
              data-provides="fileinput">
             <div class="input-group-append">
                 <div class="input-group-text fileinput-exists" data-reset="fileinput">

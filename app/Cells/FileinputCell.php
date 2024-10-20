@@ -7,8 +7,8 @@ use CodeIgniter\View\Cells\Cell;
 class FileinputCell extends Cell
 {
     protected string $name = '';
-    protected array $file = [];
     protected ?string $type = '';
+    protected ?string $path = '';
     protected ?string $url = '';
     protected ?string $value = '';
     protected ?string $accept = '';
@@ -28,14 +28,14 @@ class FileinputCell extends Cell
         };
     }
 
-    public function getUrlProperty(): ?string
+    public function getPathProperty(): ?string
     {
-        return $this->file['url'] ?? null;
+        return $this->path ?? null;
     }
 
     public function getValueProperty(): ?string
     {
-        return $this->file['value'] ?? null;
+        return pathinfo($this->path)['basename'] ?? null;
     }
 
     public function getAcceptProperty(): ?string

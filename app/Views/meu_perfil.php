@@ -68,7 +68,7 @@ use App\Enums\UsuarioTipoEnum;
         <div class="mb-3 row">
             <label for="foto" class="col-sm-2 col-form-label d-flex justify-content-end">Logo</label>
             <div class="col-sm-10">
-                <?= view_cell(FileinputCell::class, ['name' => 'foto', 'type' => 'image', 'file' => $auth->foto?->toArray()]); ?>
+                <?= view_cell(FileinputCell::class, ['name' => 'foto', 'type' => 'image', 'path' => $auth->foto?->getClientPath()]); ?>
                 <div class="invalid-feedback"></div>
             </div>
         </div>
@@ -83,7 +83,7 @@ use App\Enums\UsuarioTipoEnum;
             <label for="foto_descricao" class="col-sm-2 col-form-label d-flex justify-content-end">Cabeçalho
                 relatórios</label>
             <div class="col-sm-10">
-                <?= view_cell(FileinputCell::class, ['name' => 'foto_descricao', 'type' => 'image', 'file' => $auth->foto_descricao?->toArray()]); ?>
+                <?= view_cell(FileinputCell::class, ['name' => 'foto_descricao', 'type' => 'image', 'path' => $auth->foto_descricao?->getClientPath()]); ?>
                 <div class="invalid-feedback"></div>
             </div>
         </div>
@@ -188,7 +188,7 @@ use App\Enums\UsuarioTipoEnum;
                 <label for="imagem_fundo" class="col-sm-2 col-form-label d-flex justify-content-end">Imagem
                     fundo</label>
                 <div class="col-sm-10">
-                    <?= view_cell(FileinputCell::class, ['name' => 'imagem_fundo', 'type' => 'image', 'file' => $auth->imagem_fundo?->toArray()]); ?>
+                    <?= view_cell(FileinputCell::class, ['name' => 'imagem_fundo', 'type' => 'image', 'path' => $auth->imagem_fundo?->getClientPath()]); ?>
                     <div class="invalid-feedback"></div>
                 </div>
             </div>
@@ -196,7 +196,7 @@ use App\Enums\UsuarioTipoEnum;
                 <label for="video_fundo" class="col-sm-2 col-form-label d-flex justify-content-end">Vídeo de
                     fundo (.mp4)</label>
                 <div class="col-sm-10">
-                    <?= view_cell(FileinputCell::class, ['name' => 'video_fundo', 'type' => 'video', 'accept' => '.mp4', 'file' => $auth->video_fundo?->toArray()]); ?>
+                    <?= view_cell(FileinputCell::class, ['name' => 'video_fundo', 'type' => 'video', 'accept' => '.mp4', 'path' => $auth->video_fundo?->getClientPath()]); ?>
                     <div class="invalid-feedback"></div>
                 </div>
             </div>
@@ -204,7 +204,7 @@ use App\Enums\UsuarioTipoEnum;
                 <label for="assinatura_digital" class="col-sm-2 col-form-label d-flex justify-content-end">Assinatura
                     digital (certificado de treinamento)</label>
                 <div class="col-sm-10">
-                    <?= view_cell(FileinputCell::class, ['name' => 'assinatura_digital', 'type' => 'image', 'file' => $auth->assinatura_digital?->toArray()]); ?>
+                    <?= view_cell(FileinputCell::class, ['name' => 'assinatura_digital', 'type' => 'image', 'path' => $auth->assinatura_digital?->getClientPath()]); ?>
                     <div class="invalid-feedback"></div>
                 </div>
             </div>
