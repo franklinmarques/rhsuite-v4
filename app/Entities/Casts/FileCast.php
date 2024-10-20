@@ -2,23 +2,28 @@
 
 namespace App\Entities\Casts;
 
-use App\Libraries\File;
 use CodeIgniter\Entity\Cast\BaseCast;
+use CodeIgniter\HTTP\Files\UploadedFile;
+use InvalidArgumentException;
 
 class FileCast extends BaseCast
 {
     /**
-     * @param null|string $value
-     * @param array $params
-     * @return File|null
+     * @param $value
+     * @param array $params Ex.: file[db_table_as_folder.db_column_as_subfolder]
+     * @return UploadedFile
      */
-    public static function get($value, array $params = []): ?File
+    public static function get($value, array $params = []): UploadedFile
     {
-        if (empty($value)) {
-            return null;
+        if (is_null($path = $params[0] ?? null)) {
+            throw new InvalidArgumentException('Parâmetro de caminho inexistente.');
         }
         $ds = DIRECTORY_SEPARATOR;
-        $path = str_replace('.', $ds, $params[0] ?? '');
-        return new File(WRITEPATH . 'uploads' . $ds . 'ame' . $ds . $path . $ds . $value, $value);
+        $path = str_replace('.', $ds, $path);
+        $clientPath = 'uploads' . $ds . session('nome_empresa') . $ds . $path;
+        if (!is_dir($realPath = WRITEPATH . $clientPath)) {
+            throw new InvalidArgumentException('Caminho de diretório inválido.');
+        }
+        return new UploadedFile(path: $realPath . $ds . $value, originalName: $value, clientPath: $clientPath);
     }
 }

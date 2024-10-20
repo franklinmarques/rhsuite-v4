@@ -3,6 +3,7 @@
 namespace App\Libraries;
 
 use App\Entities\Casts\FileCast;
+use App\Entities\Casts\FileOldCast;
 use CodeIgniter\Entity\Entity as BaseEntity;
 use Exception;
 
@@ -10,6 +11,7 @@ class Entity extends BaseEntity
 {
     protected $castHandlers = [
         'file' => FileCast::class,
+        'file-old' => FileOldCast::class,
     ];
 
     /**
@@ -43,14 +45,23 @@ class Entity extends BaseEntity
      */
     public function getUploadPath(string $key): ?string
     {
-        if (array_key_exists($key, $this->casts) and str_contains($this->casts[$key], 'file')) {
-            if (preg_match('/^(.+)\[(.+)]$/', $this->casts[$key], $matches)) {
-                $ds = DIRECTORY_SEPARATOR;
-                $params = array_map('trim', explode(',', $matches[2]));
-                $path = str_replace('.', $ds, $params[0] ?? '');
-                return WRITEPATH . 'uploads' . $ds . 'ame' . $ds . $path . $ds;
-            }
+        preg_match('/^(\?file\[)|(\?file-old\[)(.+)]$/', $this->casts[$key] ?? null, $matches);
+        if (empty($matches[2])) {
+            return null;
         }
-        return null;
+        $ds = DIRECTORY_SEPARATOR;
+        if (str_contains($matches[1], 'file-old')) {
+            $paths = explode('.', $matches[2]);
+            if (is_link(FCPATH . $paths[0])) {
+                $paths[0] = readlink(FCPATH . $paths[0]);
+            } else {
+                $paths = [];
+            }
+            $realPath = implode($ds, $paths);
+        } else {
+            $path = str_replace('.', $ds, $matches[2]);
+            $realPath = WRITEPATH . 'uploads' . $ds . session('nome_empresa') . $ds . $path;
+        }
+        return is_dir($realPath) ? $realPath . $ds : null;
     }
 }
