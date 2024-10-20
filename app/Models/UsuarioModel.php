@@ -143,7 +143,7 @@ class UsuarioModel extends AuthModel implements AuthModelInterface
         'id_setor' => ['is_natural_no_zero', 'max_length[11]'],
         'id_cargo' => ['is_natural_no_zero', 'max_length[11]'],
         'id_funcao' => ['is_natural_no_zero', 'max_length[11]'],
-//        'foto' => ['ext_in[foto,jpeg,jpg,png]'],
+        'foto' => ['ext_in[foto,jpeg,jpg,png]'],
         'foto_descricao' => ['max_length[255]', 'is_image[foto_descricao]', 'ext_in[foto_descricao,jpeg,jpg,png]'],
         'cabecalho' => [],
         'imagem_inicial' => ['required'],

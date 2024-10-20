@@ -4,6 +4,7 @@ namespace App\Entities;
 
 use App\Models\IcomRecursoApoioComunicadoSubcategoriaModel;
 use App\Libraries\Entity;
+use CodeIgniter\HTTP\Files\UploadedFile;
 use CodeIgniter\I18n\Time;
 
 /**
@@ -14,7 +15,7 @@ use CodeIgniter\I18n\Time;
  * @property null|string $tipo
  * @property string $titulo
  * @property string $conteudo
- * @property null|string $arquivo
+ * @property UploadedFile|null $arquivo
  * @property null|string $palavras_chave
  * @property int|null $ativo
  * @property Time|null $created_at
@@ -33,7 +34,7 @@ class IcomRecursoApoioComunicadoEntity extends Entity
         'tipo' => '?string',
         'titulo' => 'string',
         'conteudo' => 'string',
-        'arquivo' => '?string',
+        'arquivo' => '?file-old[arquivos.icom.videos]',
         'palavras_chave' => '?string',
         'ativo' => '?int-bool',
     ];

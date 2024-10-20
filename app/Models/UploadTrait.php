@@ -6,7 +6,7 @@ use App\Libraries\Entity;
 
 trait UploadTrait
 {
-    protected array $tempUnnecessaryFiles = [];
+    protected array $tempGarbageFiles = [];
 
     protected function initialize(): void
     {
@@ -17,28 +17,31 @@ trait UploadTrait
             $this->afterInsertBatch[] = 'uploadFiles';
         }
         if (property_exists($this, 'beforeUpdate')) {
-            $this->beforeUpdate[] = 'getUnnecessaryFiles';
+            $this->beforeUpdate[] = 'setGarbageFiles';
         }
         if (property_exists($this, 'afterUpdate')) {
             $this->afterUpdate[] = 'uploadFiles';
             $this->afterUpdate[] = 'deleteFiles';
         }
         if (property_exists($this, 'beforeUpdateBatch')) {
-            $this->beforeUpdateBatch[] = 'getUnnecessaryFiles';
+            $this->beforeUpdateBatch[] = 'setGarbageFiles';
         }
         if (property_exists($this, 'afterUpdateBatch')) {
             $this->afterUpdateBatch[] = 'uploadFiles';
             $this->afterUpdateBatch[] = 'deleteFiles';
         }
         if (property_exists($this, 'beforeDelete')) {
-            $this->beforeDelete[] = 'getUnnecessaryFiles';
+            $this->beforeDelete[] = 'setGarbageFiles';
         }
         if (property_exists($this, 'afterDelete')) {
             $this->afterDelete[] = 'deleteFiles';
         }
+        if (method_exists(static::class, 'initialize')) {
+            parent::initialize();
+        }
     }
 
-    public function getUnnecessaryFiles($eventData): array
+    protected function setGarbageFiles($eventData): array
     {
         if (!empty($eventData['id']) or !empty($eventData['data'])) {
             return $eventData;
@@ -58,14 +61,14 @@ trait UploadTrait
                     continue;
                 }
                 if (is_file($uploadPath . $value)) {
-                    $this->tempUnnecessaryFiles[$key] = $uploadPath . $value;
+                    $this->tempGarbageFiles[$key] = $uploadPath . $value;
                 }
             }
         }
         return $eventData;
     }
 
-    public function uploadFiles($eventData)
+    protected function uploadFiles($eventData)
     {
         if (!empty($eventData['result']) or !empty($eventData['data'])) {
             return $eventData;
@@ -88,12 +91,12 @@ trait UploadTrait
         return $eventData;
     }
 
-    public function deleteFiles($eventData)
+    protected function deleteFiles($eventData)
     {
         if (!empty($eventData['result']) or !empty($eventData['data'])) {
             return $eventData;
         }
-        foreach ($this->tempUnnecessaryFiles as $key => $file) {
+        foreach ($this->tempGarbageFiles as $key => $file) {
             if (!is_file($file)) {
                 continue;
             }
@@ -104,7 +107,7 @@ trait UploadTrait
                 continue;
             }
             unlink($file);
-            unset($this->tempUnnecessaryFiles[$key]);
+            unset($this->tempGarbageFiles[$key]);
         }
         return $eventData;
     }

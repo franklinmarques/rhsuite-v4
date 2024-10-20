@@ -12,6 +12,8 @@ use CodeIgniter\Model;
  */
 class RequisicaoDePessoalDocumentoModel extends Model
 {
+    use UploadTrait;
+
     protected $table            = 'requisicoes_pessoal_documentos';
     protected $primaryKey       = 'id';
     protected $useAutoIncrement = true;

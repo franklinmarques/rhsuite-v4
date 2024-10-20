@@ -4,6 +4,7 @@ namespace App\Entities;
 
 use App\Entities\Relations\UsuarioEmpresaTrait;
 use App\Libraries\Entity;
+use CodeIgniter\HTTP\Files\UploadedFile;
 use CodeIgniter\I18n\Time;
 
 /**
@@ -11,7 +12,7 @@ use CodeIgniter\I18n\Time;
  * @property int $id_empresa
  * @property string $nome
  * @property int $tipo
- * @property string $arquivo
+ * @property UploadedFile $arquivo
  * @property Time|null $created_at
  * @property Time|null $updated_at
  */
@@ -26,6 +27,6 @@ class DocumentoTermoEntity extends Entity
         'id_empresa' => 'int',
         'nome' => 'string',
         'tipo' => 'int',
-        'arquivo' => 'string',
+        'arquivo' => 'file-old[arquivos.documentos.termos]',
     ];
 }

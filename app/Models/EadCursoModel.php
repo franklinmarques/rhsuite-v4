@@ -12,6 +12,8 @@ use CodeIgniter\Model;
  */
 class EadCursoModel extends Model
 {
+    use UploadTrait;
+
     protected $table            = 'ead_cursos';
     protected $primaryKey       = 'id';
     protected $useAutoIncrement = true;

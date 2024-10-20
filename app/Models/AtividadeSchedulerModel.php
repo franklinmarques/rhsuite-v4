@@ -12,6 +12,8 @@ use CodeIgniter\Model;
  */
 class AtividadeSchedulerModel extends Model
 {
+    use UploadTrait;
+
     protected $table            = 'atividades_scheduler';
     protected $primaryKey       = 'id';
     protected $useAutoIncrement = true;

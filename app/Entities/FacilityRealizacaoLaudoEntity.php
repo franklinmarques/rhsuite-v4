@@ -5,18 +5,19 @@ namespace App\Entities;
 use App\Entities\Relations\FacilityItemTrait;
 use App\Entities\Relations\FacilityRealizacaoTrait;
 use App\Libraries\Entity;
+use CodeIgniter\HTTP\Files\UploadedFile;
 use CodeIgniter\I18n\Time;
 
 /**
  * @property int $id
  * @property int $id_realizacao
  * @property int $id_item
- * @property string $arquivo
+ * @property UploadedFile $arquivo
  * @property string $tipo_mime
  * @property Time $data_cadastro
  * @property null|string $local_armazem
  * @property null|string $sala_box
- * @property null|string $arquivo_fisico
+ * @property UploadedFile|null $arquivo_fisico
  * @property null|string $pasta_caixa
  * @property null|string $codigo_localizador
  * @property Time|null $created_at
@@ -32,7 +33,7 @@ class FacilityRealizacaoLaudoEntity extends Entity
         'id' => 'int',
         'id_realizacao' => 'int',
         'id_item' => 'int',
-        'arquivo' => 'string',
+        'arquivo' => 'file-old[arquivos.laudos]',
         'tipo_mime' => 'string',
         'data_cadastro' => 'datetime',
         'local_armazem' => '?string',

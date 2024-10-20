@@ -4,6 +4,7 @@ namespace App\Entities;
 
 use App\Models\IcomRecursoApoioScriptTipoModel;
 use App\Libraries\Entity;
+use CodeIgniter\HTTP\Files\UploadedFile;
 use CodeIgniter\I18n\Time;
 
 /**
@@ -14,8 +15,8 @@ use CodeIgniter\I18n\Time;
  * @property null|string $formato
  * @property string $titulo
  * @property null|string $conteudo
- * @property null|string $arquivo_video
- * @property null|string $arquivo_pdf
+ * @property UploadedFile|null $arquivo_video
+ * @property UploadedFile|null $arquivo_pdf
  * @property null|string $palavras_chave
  * @property int|null $ativo
  * @property Time|null $created_at
@@ -33,8 +34,8 @@ class IcomRecursoApoioScriptEntity extends Entity
         'formato' => '?string',
         'titulo' => 'string',
         'conteudo' => '?string',
-        'arquivo_video' => '?string',
-        'arquivo_pdf' => '?string',
+        'arquivo_video' => '?file-old[arquivos.icom.videos]',
+        'arquivo_pdf' => '?file-old[arquivos.icom.pdf]',
         'palavras_chave' => '?string',
         'ativo' => '?int-bool',
     ];

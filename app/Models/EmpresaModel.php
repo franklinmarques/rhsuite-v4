@@ -12,6 +12,8 @@ use CodeIgniter\Model;
  */
 class EmpresaModel extends Model
 {
+    use UploadTrait;
+
     protected $table            = 'empresas';
     protected $primaryKey       = 'id';
     protected $useAutoIncrement = true;

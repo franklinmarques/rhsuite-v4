@@ -4,6 +4,7 @@ namespace App\Entities;
 
 use App\Entities\Relations\UsuarioEmpresaTrait;
 use App\Libraries\Entity;
+use CodeIgniter\HTTP\Files\UploadedFile;
 use CodeIgniter\I18n\Time;
 
 /**
@@ -16,7 +17,7 @@ use CodeIgniter\I18n\Time;
  * @property int $mes
  * @property int $ano
  * @property null|string $descricao
- * @property string $arquivo
+ * @property UploadedFile $arquivo
  * @property int $privado
  * @property Time|null $created_at
  * @property Time|null $updated_at
@@ -37,7 +38,7 @@ class IcomRecursoApoioItemEntity extends Entity
         'mes' => 'int',
         'ano' => 'int',
         'descricao' => '?string',
-        'arquivo' => 'string',
+        'arquivo' => 'file-old[arquivos.icom.pdf]',
         'privado' => 'int-bool',
     ];
 }

@@ -6,6 +6,7 @@ use App\Entities\Relations\UsuarioEmpresaTrait;
 use App\Libraries\Auth;
 use App\Libraries\Entity;
 use App\Models\RecrutamentoUsuarioModel;
+use CodeIgniter\HTTP\Files\UploadedFile;
 use CodeIgniter\I18n\Time;
 
 /**
@@ -31,7 +32,7 @@ use CodeIgniter\I18n\Time;
  * @property null|string $cep
  * @property int|null $escolaridade
  * @property int|null $deficiencia
- * @property null|string $foto
+ * @property UploadedFile|null $foto
  * @property string $telefone
  * @property null|string $email
  * @property null|string $senha
@@ -44,8 +45,8 @@ use CodeIgniter\I18n\Time;
  * @property Time|null $data_edicao
  * @property string $nivel_acesso
  * @property null|string $observacoes
- * @property null|string $arquivo_curriculo
- * @property null|string $arquivo_laudo_medico
+ * @property UploadedFile|null $arquivo_curriculo
+ * @property UploadedFile|null $arquivo_laudo_medico
  * @property string $status
  * @property int|null $status_aceite
  * @property Time|null $data_hora_aceite
@@ -83,7 +84,7 @@ class RecrutamentoUsuarioEntity extends Entity implements AuthEntityInterface
         'cep' => '?string',
         'escolaridade' => '?int',
         'deficiencia' => '?int',
-        'foto' => '?string',
+        'foto' => '?file-old[imagens.usuarios]',
         'telefone' => 'string',
         'email' => '?string',
         'senha' => '?string',
@@ -96,8 +97,8 @@ class RecrutamentoUsuarioEntity extends Entity implements AuthEntityInterface
         'data_edicao' => '?datetime',
         'nivel_acesso' => 'string',
         'observacoes' => '?string',
-        'arquivo_curriculo' => '?string',
-        'arquivo_laudo_medico' => '?string',
+        'arquivo_curriculo' => '?file-old[imagens.usuarios]',
+        'arquivo_laudo_medico' => '?file-old[imagens.usuarios]',
         'status' => 'string',
         'status_aceite' => '?int-bool',
         'data_hora_aceite' => '?datetime',

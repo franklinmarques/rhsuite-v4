@@ -12,6 +12,8 @@ use CodeIgniter\Model;
  */
 class FacilityOrdemServicoModel extends Model
 {
+    use UploadTrait;
+
     protected $table            = 'facilities_ordens_servico';
     protected $primaryKey       = 'numero_os';
     protected $useAutoIncrement = true;

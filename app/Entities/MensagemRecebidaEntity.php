@@ -3,6 +3,7 @@
 namespace App\Entities;
 
 use App\Libraries\Entity;
+use CodeIgniter\HTTP\Files\UploadedFile;
 use CodeIgniter\I18n\Time;
 
 /**
@@ -11,7 +12,7 @@ use CodeIgniter\I18n\Time;
  * @property int $id_destinatario
  * @property null|string $titulo
  * @property string $mensagem
- * @property null|string $anexo
+ * @property UploadedFile|null $anexo
  * @property Time $data_cadastro
  * @property int $status
  */
@@ -25,7 +26,7 @@ class MensagemRecebidaEntity extends Entity
         'id_destinatario' => 'int',
         'titulo' => '?string',
         'mensagem' => 'string',
-        'anexo' => '?string',
+        'anexo' => '?file-old[arquivos.temp]',
         'data_cadastro' => 'datetime',
         'status' => 'int',
     ];

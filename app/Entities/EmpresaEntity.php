@@ -3,20 +3,21 @@
 namespace App\Entities;
 
 use App\Libraries\Entity;
+use CodeIgniter\HTTP\Files\UploadedFile;
 use CodeIgniter\I18n\Time;
 
 /**
  * @property int $id_usuario
  * @property string $nome
  * @property string $url
- * @property string $foto
- * @property null|string $foto_descricao
+ * @property UploadedFile $foto
+ * @property UploadedFile|null $foto_descricao
  * @property null|string $cabecalho
- * @property string $imagem_inicial
+ * @property UploadedFile $imagem_inicial
  * @property int $tipo_tela_inicial
- * @property null|string $imagem_fundo
- * @property null|string $video_fundo
- * @property null|string $assinatura_digital
+ * @property UploadedFile|null $imagem_fundo
+ * @property UploadedFile|null $video_fundo
+ * @property UploadedFile|null $assinatura_digital
  * @property null|string $hash_acesso
  * @property int|null $max_colaboradores
  * @property int|null $visualizacao_pilula_conhecimento
@@ -33,14 +34,14 @@ class EmpresaEntity extends Entity
         'id_usuario' => 'int',
         'nome' => 'string',
         'url' => 'string',
-        'foto' => 'string',
-        'foto_descricao' => '?string',
+        'foto' => 'file-old[imagens.usuarios]',
+        'foto_descricao' => '?file-old[imagens.usuarios]',
         'cabecalho' => '?string',
-        'imagem_inicial' => 'string',
+        'imagem_inicial' => 'file-old[imagens.usuarios]',
         'tipo_tela_inicial' => 'int-bool',
-        'imagem_fundo' => '?string',
-        'video_fundo' => '?string',
-        'assinatura_digital' => '?string',
+        'imagem_fundo' => '?file-old[imagens.usuarios]',
+        'video_fundo' => '?file-old[imagens.usuarios]',
+        'assinatura_digital' => '?file-old[imagens.usuarios]',
         'hash_acesso' => '?string',
         'max_colaboradores' => '?int',
         'visualizacao_pilula_conhecimento' => '?int-bool',

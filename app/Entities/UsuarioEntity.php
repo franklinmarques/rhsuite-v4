@@ -4,7 +4,6 @@ namespace App\Entities;
 
 use App\Entities\Relations\UsuarioEmpresaTrait;
 use App\Libraries\Auth;
-use App\Libraries\File;
 use App\Models\EmpresaAreaModel;
 use App\Models\EmpresaCargoModel;
 use App\Models\EmpresaDepartamentoModel;
@@ -12,6 +11,7 @@ use App\Models\EmpresaFuncaoModel;
 use App\Models\EmpresaSetorModel;
 use App\Libraries\Entity;
 use App\Models\UsuarioModel;
+use CodeIgniter\HTTP\Files\UploadedFile;
 use CodeIgniter\I18n\Time;
 
 /**
@@ -38,16 +38,16 @@ use CodeIgniter\I18n\Time;
  * @property int|null $id_setor
  * @property int|null $id_cargo
  * @property int|null $id_funcao
- * @property File $foto
- * @property File|null $foto_descricao
+ * @property UploadedFile $foto
+ * @property UploadedFile|null $foto_descricao
  * @property null|string $cabecalho
- * @property File $imagem_inicial
+ * @property UploadedFile $imagem_inicial
  * @property int $tipo_tela_inicial
  * @property null|string $pagina_inicial
  * @property int|null $recolher_menu
- * @property File|null $imagem_fundo
- * @property File|null $video_fundo
- * @property File|null $assinatura_digital
+ * @property UploadedFile|null $imagem_fundo
+ * @property UploadedFile|null $video_fundo
+ * @property UploadedFile|null $assinatura_digital
  * @property int|null $tipo_vinculo
  * @property null|string $rg
  * @property null|string $cpf
@@ -151,16 +151,16 @@ class UsuarioEntity extends Entity implements AuthEntityInterface
         'id_setor' => '?int',
         'id_cargo' => '?int',
         'id_funcao' => '?int',
-        'foto' => 'file[images.usuarios]',
-        'foto_descricao' => '?file[images.usuarios]',
+        'foto' => 'file-old[imagens.usuarios]',
+        'foto_descricao' => '?file-old[imagens.usuarios]',
         'cabecalho' => '?string',
-        'imagem_inicial' => 'file[images.usuarios]',
+        'imagem_inicial' => 'file-old[imagens.usuarios]',
         'tipo_tela_inicial' => 'int',
         'pagina_inicial' => '?string',
         'recolher_menu' => '?int-bool',
-        'imagem_fundo' => '?file[images.usuarios]',
-        'video_fundo' => '?file[videos.usuarios]',
-        'assinatura_digital' => '?file[images.usuarios]',
+        'imagem_fundo' => '?file-old[imagens.usuarios]',
+        'video_fundo' => '?file-old[imagens.usuarios]',
+        'assinatura_digital' => '?file-old[imagens.usuarios]',
         'tipo_vinculo' => '?int',
         'rg' => '?string',
         'cpf' => '?string',

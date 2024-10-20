@@ -6,6 +6,7 @@ use App\Entities\Relations\UsuarioEmpresaTrait;
 use App\Libraries\Auth;
 use App\Libraries\Entity;
 use App\Models\EadClienteModel;
+use CodeIgniter\HTTP\Files\UploadedFile;
 use CodeIgniter\I18n\Time;
 
 /**
@@ -16,7 +17,7 @@ use CodeIgniter\I18n\Time;
  * @property string $email
  * @property string $senha
  * @property string $token
- * @property null|string $foto
+ * @property UploadedFile|null $foto
  * @property Time $data_cadastro
  * @property Time|null $data_edicao
  * @property int $status
@@ -37,7 +38,7 @@ class EadClienteEntity extends Entity implements AuthEntityInterface
         'email' => 'string',
         'senha' => 'string',
         'token' => 'string',
-        'foto' => '?string',
+        'foto' => '?file-old[imagens.usuarios]',
         'data_cadastro' => 'datetime',
         'data_edicao' => '?datetime',
         'status' => 'int',

@@ -5,6 +5,7 @@ namespace App\Entities;
 use App\Entities\Relations\EducacaoInclusivaAlocadoTrait;
 use App\Models\EducacaoInclusivaCoordenadorAprovacaoModel;
 use App\Libraries\Entity;
+use CodeIgniter\HTTP\Files\UploadedFile;
 use CodeIgniter\I18n\Time;
 
 /**
@@ -23,8 +24,8 @@ use CodeIgniter\I18n\Time;
  * @property int|null $status_aprovacao_cps
  * @property null|string $observacoes_cps
  * @property null|string $tipo_arquivo
- * @property null|string $assinatura_digital
- * @property null|string $arquivo_medicao
+ * @property UploadedFile|null $assinatura_digital
+ * @property UploadedFile|null $arquivo_medicao
  * @property int|null $id_aprovacao_coordenador
  * @property Time|null $created_at
  * @property Time|null $updated_at
@@ -52,8 +53,8 @@ class EducacaoInclusivaAlocadoAprovacaoEntity extends Entity
         'status_aprovacao_cps' => '?int-bool',
         'observacoes_cps' => '?string',
         'tipo_arquivo' => '?string',
-        'assinatura_digital' => '?string',
-        'arquivo_medicao' => '?string',
+        'assinatura_digital' => '?file-old[arquivos.ei.assinatura_digital]',
+        'arquivo_medicao' => '?file-old[arquivos.ei.pdf]',
         'id_aprovacao_coordenador' => '?int',
     ];
 

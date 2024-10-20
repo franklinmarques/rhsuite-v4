@@ -6,6 +6,7 @@ use App\Entities\Relations\UsuarioEmpresaTrait;
 use App\Libraries\Auth;
 use App\Libraries\Entity;
 use App\Models\CandidatoModel;
+use CodeIgniter\HTTP\Files\UploadedFile;
 use CodeIgniter\I18n\Time;
 
 /**
@@ -29,7 +30,7 @@ use CodeIgniter\I18n\Time;
  * @property null|string $cep
  * @property int|null $escolaridade
  * @property int|null $deficiencia
- * @property null|string $foto
+ * @property UploadedFile|null $foto
  * @property string $telefone
  * @property string $email
  * @property string $senha
@@ -39,7 +40,7 @@ use CodeIgniter\I18n\Time;
  * @property Time|null $data_edicao
  * @property string $nivel_acesso
  * @property null|string $url
- * @property null|string $arquivo_curriculo
+ * @property UploadedFile|null $arquivo_curriculo
  * @property string $status
  * @property Time|null $created_at
  * @property Time|null $updated_at
@@ -71,7 +72,7 @@ class CandidatoEntity extends Entity implements AuthEntityInterface
         'cep' => '?string',
         'escolaridade' => '?int',
         'deficiencia' => '?int',
-        'foto' => '?string',
+        'foto' => '?file-old[imagens.usuarios]',
         'telefone' => 'string',
         'email' => 'string',
         'senha' => 'string',
@@ -81,7 +82,7 @@ class CandidatoEntity extends Entity implements AuthEntityInterface
         'data_edicao' => '?datetime',
         'nivel_acesso' => 'string',
         'url' => '?string',
-        'arquivo_curriculo' => '?string',
+        'arquivo_curriculo' => '?file-old[imagens.usuarios]',
         'status' => 'string',
     ];
 

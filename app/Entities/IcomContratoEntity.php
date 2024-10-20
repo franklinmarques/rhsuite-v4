@@ -5,6 +5,7 @@ namespace App\Entities;
 use App\Entities\Relations\UsuarioEmpresaTrait;
 use App\Models\IcomPropostaModel;
 use App\Libraries\Entity;
+use CodeIgniter\HTTP\Files\UploadedFile;
 use CodeIgniter\I18n\Time;
 
 /**
@@ -16,7 +17,7 @@ use CodeIgniter\I18n\Time;
  * @property null|string $condicoes_pagamento
  * @property Time $data_vencimento
  * @property int $status_ativo
- * @property null|string $arquivo
+ * @property UploadedFile|null $arquivo
  * @property Time|null $created_at
  * @property Time|null $updated_at
  * @property-read IcomPropostaEntity|array|null $proposta
@@ -36,7 +37,7 @@ class IcomContratoEntity extends Entity
         'condicoes_pagamento' => '?string',
         'data_vencimento' => 'datetime',
         'status_ativo' => 'int-bool',
-        'arquivo' => '?string',
+        'arquivo' => '?file-old[arquivos.icom.contratos]',
     ];
 
     public function getProposta(): IcomPropostaEntity|array|null

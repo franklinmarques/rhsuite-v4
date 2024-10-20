@@ -12,6 +12,8 @@ use CodeIgniter\Model;
  */
 class FuncionarioModel extends Model
 {
+    use UploadTrait;
+
     protected $table            = 'funcionarios';
     protected $primaryKey       = 'id';
     protected $useAutoIncrement = true;

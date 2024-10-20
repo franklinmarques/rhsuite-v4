@@ -7,6 +7,7 @@ use App\Entities\Relations\IcomClienteTrait;
 use App\Entities\Relations\IcomProdutoTrait;
 use App\Models\IcomModeloPropostaModel;
 use App\Libraries\Entity;
+use CodeIgniter\HTTP\Files\UploadedFile;
 use CodeIgniter\I18n\Time;
 
 /**
@@ -35,7 +36,7 @@ use CodeIgniter\I18n\Time;
  * @property float|null $margem_liquida
  * @property int|null $margem_liquida_percentual
  * @property null|string $detalhes
- * @property null|string $arquivo
+ * @property UploadedFile|null $arquivo
  * @property Time|null $created_at
  * @property Time|null $updated_at
  * @property-read IcomModeloPropostaEntity|array|null $modelo_proposta
@@ -72,7 +73,7 @@ class IcomPropostaEntity extends Entity
         'margem_liquida' => '?float',
         'margem_liquida_percentual' => '?int',
         'detalhes' => '?string',
-        'arquivo' => '?string',
+        'arquivo' => '?file-old[arquivos.icom.propostas]',
     ];
 
     public function getModeloProposta(): IcomModeloPropostaEntity|array|null

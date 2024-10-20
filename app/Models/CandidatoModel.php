@@ -14,6 +14,8 @@ use JetBrains\PhpStorm\ExpectedValues;
  */
 class CandidatoModel extends AuthModel implements AuthModelInterface
 {
+    use UploadTrait;
+
     protected $table            = 'candidatos';
     protected $primaryKey       = 'id';
     protected $useAutoIncrement = true;

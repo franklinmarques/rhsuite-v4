@@ -5,6 +5,7 @@ namespace App\Entities;
 use App\Entities\Relations\UsuarioCoordenadorTrait;
 use App\Entities\Relations\UsuarioEmpresaTrait;
 use App\Libraries\Entity;
+use CodeIgniter\HTTP\Files\UploadedFile;
 use CodeIgniter\I18n\Time;
 
 /**
@@ -25,7 +26,7 @@ use CodeIgniter\I18n\Time;
  * @property null|string $depto_cliente
  * @property null|string $cargo_coordenador
  * @property null|string $cargo_supervisor
- * @property null|string $assinatura_digital_coordenador
+ * @property UploadedFile|null $assinatura_digital_coordenador
  * @property null|string $senha_exclusao
  * @property Time|null $created_at
  * @property Time|null $updated_at
@@ -54,7 +55,7 @@ class EducacaoInclusivaDiretoriaEntity extends Entity
         'depto_cliente' => '?string',
         'cargo_coordenador' => '?string',
         'cargo_supervisor' => '?string',
-        'assinatura_digital_coordenador' => '?string',
+        'assinatura_digital_coordenador' => '?file-old[arquivos.ei.assinatura_digital]',
         'senha_exclusao' => '?string',
     ];
 }

@@ -12,6 +12,8 @@ use CodeIgniter\Model;
  */
 class FacilityRealizacaoLaudoModel extends Model
 {
+    use UploadTrait;
+
     protected $table            = 'facilities_realizacoes_laudos';
     protected $primaryKey       = 'id';
     protected $useAutoIncrement = true;

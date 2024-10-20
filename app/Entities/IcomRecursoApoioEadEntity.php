@@ -4,6 +4,7 @@ namespace App\Entities;
 
 use App\Entities\Relations\UsuarioEmpresaTrait;
 use App\Libraries\Entity;
+use CodeIgniter\HTTP\Files\UploadedFile;
 use CodeIgniter\I18n\Time;
 
 /**
@@ -12,8 +13,8 @@ use CodeIgniter\I18n\Time;
  * @property string $titulo
  * @property null|string $descricao
  * @property string $tipo_arquivo
- * @property null|string $arquivo_pdf
- * @property null|string $arquivo_video
+ * @property UploadedFile|null $arquivo_pdf
+ * @property UploadedFile|null $arquivo_video
  * @property Time|null $created_at
  * @property Time|null $updated_at
  */
@@ -29,7 +30,7 @@ class IcomRecursoApoioEadEntity extends Entity
         'titulo' => 'string',
         'descricao' => '?string',
         'tipo_arquivo' => 'string',
-        'arquivo_pdf' => '?string',
-        'arquivo_video' => '?string',
+        'arquivo_pdf' => '?file-old[arquivos.icom.pdf]',
+        'arquivo_video' => '?file-old[arquivos.icom.videos]',
     ];
 }

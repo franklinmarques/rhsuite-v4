@@ -4,6 +4,7 @@ namespace App\Entities;
 
 use App\Entities\Relations\UsuarioTrait;
 use App\Libraries\Entity;
+use CodeIgniter\HTTP\Files\UploadedFile;
 use CodeIgniter\I18n\Time;
 
 /**
@@ -11,7 +12,7 @@ use CodeIgniter\I18n\Time;
  * @property int $id_usuario
  * @property int $tipo
  * @property string $nome
- * @property null|string $arquivo
+ * @property UploadedFile|null $arquivo
  * @property Time|null $data_inicio
  * @property Time|null $data_termino
  * @property float|null $valor_hora_periodo
@@ -33,7 +34,7 @@ class UsuarioDocumentoEntity extends Entity
         'id_usuario' => 'int',
         'tipo' => 'int-bool',
         'nome' => 'string',
-        'arquivo' => '?string',
+        'arquivo' => '?file-old[arquivos.documentos.colaborador]',
         'data_inicio' => '?datetime',
         'data_termino' => '?datetime',
         'valor_hora_periodo' => '?float',

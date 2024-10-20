@@ -12,6 +12,8 @@ use CodeIgniter\Model;
  */
 class Abcbr304ProcessoModel extends Model
 {
+    use UploadTrait;
+
     protected $table            = 'abcbr304_processos';
     protected $primaryKey       = 'id';
     protected $useAutoIncrement = true;

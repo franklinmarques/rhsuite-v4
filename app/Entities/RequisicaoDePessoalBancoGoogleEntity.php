@@ -18,7 +18,7 @@ use CodeIgniter\I18n\Time;
  * @property int|null $fonte_contratacao
  * @property Time|null $data_captacao
  * @property Time|null $data_entrevista_rh
- * @property int|null $resultado-entrevista_rh
+ * @property int|null $resultado_entrevista_rh
  * @property Time|null $data_entrevista_cliente
  * @property int|null $resultado_entrevista_cliente
  * @property int|null $status
@@ -44,7 +44,7 @@ class RequisicaoDePessoalBancoGoogleEntity extends Entity
         'fonte_contratacao' => '?int',
         'data_captacao' => '?datetime',
         'data_entrevista_rh' => '?datetime',
-        'resultado-entrevista_rh' => '?int',
+        'resultado_entrevista_rh' => '?int',
         'data_entrevista_cliente' => '?datetime',
         'resultado_entrevista_cliente' => '?int',
         'status' => '?int',

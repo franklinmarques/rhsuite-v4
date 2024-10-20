@@ -12,6 +12,8 @@ use CodeIgniter\Model;
  */
 class RecrutamentoDocumentacaoModel extends Model
 {
+    use UploadTrait;
+
     protected $table            = 'recrutamento_documentacoes';
     protected $primaryKey       = 'id';
     protected $useAutoIncrement = true;

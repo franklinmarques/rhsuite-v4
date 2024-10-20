@@ -7,6 +7,7 @@ use App\Entities\Relations\EmpresaDepartamentoTrait;
 use App\Entities\Relations\EmpresaSetorTrait;
 use App\Entities\Relations\UsuarioRequisitanteTrait;
 use App\Libraries\Entity;
+use CodeIgniter\HTTP\Files\UploadedFile;
 use CodeIgniter\I18n\Time;
 
 /**
@@ -26,7 +27,7 @@ use CodeIgniter\I18n\Time;
  * @property null|string $descricao_solicitacao
  * @property null|string $complemento
  * @property null|string $observacoes
- * @property null|string $arquivo
+ * @property UploadedFile|null $arquivo
  * @property null|string $resolucao_satisfatoria
  * @property null|string $observacoes_positivas
  * @property null|string $observacoes_negativas
@@ -56,7 +57,7 @@ class FacilityOrdemServicoEntity extends Entity
         'descricao_solicitacao' => '?string',
         'complemento' => '?string',
         'observacoes' => '?string',
-        'arquivo' => '?string',
+        'arquivo' => '?file-old[arquivos.pdf]',
         'resolucao_satisfatoria' => '?string',
         'observacoes_positivas' => '?string',
         'observacoes_negativas' => '?string',

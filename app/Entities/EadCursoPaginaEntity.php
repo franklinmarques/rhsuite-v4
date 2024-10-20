@@ -5,6 +5,7 @@ namespace App\Entities;
 use App\Entities\Relations\EadCursoTrait;
 use App\Models\EadCursoPaginaModel;
 use App\Libraries\Entity;
+use CodeIgniter\HTTP\Files\UploadedFile;
 use CodeIgniter\I18n\Time;
 
 /**
@@ -14,15 +15,15 @@ use CodeIgniter\I18n\Time;
  * @property string $modulo
  * @property string $titulo
  * @property null|string $conteudo
- * @property null|string $pdf
+ * @property UploadedFile|null $pdf
  * @property null|string $url
- * @property null|string $arquivo_video
+ * @property UploadedFile|null $arquivo_video
  * @property int|null $categoria_biblioteca
  * @property null|string $titulo_biblioteca
  * @property null|string $tags_biblioteca
  * @property int|null $biblioteca
- * @property null|string $audio
- * @property null|string $video
+ * @property UploadedFile|null $audio
+ * @property UploadedFile|null $video
  * @property int $autoplay
  * @property int|null $nota_corte
  * @property int|null $id_pagina_aprovacao
@@ -50,15 +51,15 @@ class EadCursoPaginaEntity extends Entity
         'modulo' => 'string',
         'titulo' => 'string',
         'conteudo' => '?string',
-        'pdf' => '?string',
+        'pdf' => '?file-old[arquivos.pdf]',
         'url' => '?string',
-        'arquivo_video' => '?string',
+        'arquivo_video' => '?file-old[arquivos.videos]',
         'categoria_biblioteca' => '?int',
         'titulo_biblioteca' => '?string',
         'tags_biblioteca' => '?string',
         'biblioteca' => '?int',
-        'audio' => '?string',
-        'video' => '?string',
+        'audio' => '?file-old[arquivos.media]',
+        'video' => '?file-old[arquivos.media]',
         'autoplay' => 'int',
         'nota_corte' => '?int',
         'id_pagina_aprovacao' => '?int',

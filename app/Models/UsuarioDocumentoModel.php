@@ -12,6 +12,8 @@ use CodeIgniter\Model;
  */
 class UsuarioDocumentoModel extends Model
 {
+    use UploadTrait;
+
     protected $table            = 'usuarios_documentos';
     protected $primaryKey       = 'id';
     protected $useAutoIncrement = true;

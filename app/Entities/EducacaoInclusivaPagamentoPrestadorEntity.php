@@ -6,6 +6,7 @@ use App\Entities\Relations\EducacaoInclusivaAlocacaoTrait;
 use App\Entities\Relations\UsuarioCuidadorTrait;
 use App\Models\EducacaoInclusivaPagamentoPrestadorModel;
 use App\Libraries\Entity;
+use CodeIgniter\HTTP\Files\UploadedFile;
 use CodeIgniter\I18n\Time;
 
 /**
@@ -174,14 +175,14 @@ use CodeIgniter\I18n\Time;
  * @property int|null $status_mes6
  * @property int|null $status_mes7
  * @property int|null $status_sub
- * @property null|string $arquivo_nota_fiscal_mes1
- * @property null|string $arquivo_nota_fiscal_mes2
- * @property null|string $arquivo_nota_fiscal_mes3
- * @property null|string $arquivo_nota_fiscal_mes4
- * @property null|string $arquivo_nota_fiscal_mes5
- * @property null|string $arquivo_nota_fiscal_mes6
- * @property null|string $arquivo_nota_fiscal_mes7
- * @property null|string $arquivo_nota_fiscal_sub
+ * @property UploadedFile|null $arquivo_nota_fiscal_mes1
+ * @property UploadedFile|null $arquivo_nota_fiscal_mes2
+ * @property UploadedFile|null $arquivo_nota_fiscal_mes3
+ * @property UploadedFile|null $arquivo_nota_fiscal_mes4
+ * @property UploadedFile|null $arquivo_nota_fiscal_mes5
+ * @property UploadedFile|null $arquivo_nota_fiscal_mes6
+ * @property UploadedFile|null $arquivo_nota_fiscal_mes7
+ * @property UploadedFile|null $arquivo_nota_fiscal_sub
  * @property int|null $validacao_nota_fiscal_mes1
  * @property int|null $validacao_nota_fiscal_mes2
  * @property int|null $validacao_nota_fiscal_mes3
@@ -399,14 +400,14 @@ class EducacaoInclusivaPagamentoPrestadorEntity extends Entity
         'status_mes6' => '?int-bool',
         'status_mes7' => '?int-bool',
         'status_sub' => '?int-bool',
-        'arquivo_nota_fiscal_mes1' => '?string',
-        'arquivo_nota_fiscal_mes2' => '?string',
-        'arquivo_nota_fiscal_mes3' => '?string',
-        'arquivo_nota_fiscal_mes4' => '?string',
-        'arquivo_nota_fiscal_mes5' => '?string',
-        'arquivo_nota_fiscal_mes6' => '?string',
-        'arquivo_nota_fiscal_mes7' => '?string',
-        'arquivo_nota_fiscal_sub' => '?string',
+        'arquivo_nota_fiscal_mes1' => '?file-old[arquivos.ei.notas_fiscais]',
+        'arquivo_nota_fiscal_mes2' => '?file-old[arquivos.ei.notas_fiscais]',
+        'arquivo_nota_fiscal_mes3' => '?file-old[arquivos.ei.notas_fiscais]',
+        'arquivo_nota_fiscal_mes4' => '?file-old[arquivos.ei.notas_fiscais]',
+        'arquivo_nota_fiscal_mes5' => '?file-old[arquivos.ei.notas_fiscais]',
+        'arquivo_nota_fiscal_mes6' => '?file-old[arquivos.ei.notas_fiscais]',
+        'arquivo_nota_fiscal_mes7' => '?file-old[arquivos.ei.notas_fiscais]',
+        'arquivo_nota_fiscal_sub' => '?file-old[arquivos.ei.notas_fiscais]',
         'validacao_nota_fiscal_mes1' => '?int-bool',
         'validacao_nota_fiscal_mes2' => '?int-bool',
         'validacao_nota_fiscal_mes3' => '?int-bool',

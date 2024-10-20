@@ -5,6 +5,7 @@ namespace App\Entities;
 use App\Entities\Relations\UsuarioEmpresaTrait;
 use App\Models\UsuarioModel;
 use App\Libraries\Entity;
+use CodeIgniter\HTTP\Files\UploadedFile;
 use CodeIgniter\I18n\Time;
 
 /**
@@ -18,7 +19,7 @@ use CodeIgniter\I18n\Time;
  * @property null|string $depto_aprovacao
  * @property null|string $cargo_aprovacao
  * @property Time $data_liberacao
- * @property null|string $arquivo_assinatura_aprovacao
+ * @property UploadedFile|null $arquivo_assinatura_aprovacao
  * @property Time|null $created_at
  * @property Time|null $updated_at
  * @property-read UsuarioEntity|array|null $aprovador
@@ -40,7 +41,7 @@ class EducacaoInclusivaCoordenadorAprovacaoEntity extends Entity
         'depto_aprovacao' => '?string',
         'cargo_aprovacao' => '?string',
         'data_liberacao' => 'datetime',
-        'arquivo_assinatura_aprovacao' => '?string',
+        'arquivo_assinatura_aprovacao' => '?file-old[arquivos.ei.assinatura_digital]',
     ];
 
     public function getAprovador(): UsuarioEntity|array|null

@@ -7,6 +7,7 @@ use App\Models\EadAreaConhecimentoModel;
 use App\Models\EadCategoriaModel;
 use App\Models\EadCursoModel;
 use App\Libraries\Entity;
+use CodeIgniter\HTTP\Files\UploadedFile;
 use CodeIgniter\I18n\Time;
 
 /**
@@ -28,9 +29,9 @@ use CodeIgniter\I18n\Time;
  * @property null|string $area_conhecimento
  * @property int|null $id_area
  * @property null|string $consultor
- * @property null|string $foto_consultor
+ * @property UploadedFile|null $foto_consultor
  * @property null|string $curriculo
- * @property null|string $foto_treinamento
+ * @property UploadedFile|null $foto_treinamento
  * @property null|string $pre_requisitos
  * @property int $progressao_linear
  * @property int $status
@@ -66,9 +67,9 @@ class EadCursoEntity extends Entity
         'area_conhecimento' => '?string',
         'id_area' => '?int',
         'consultor' => '?string',
-        'foto_consultor' => '?string',
+        'foto_consultor' => '?file-old[imagens.usuarios]',
         'curriculo' => '?string',
-        'foto_treinamento' => '?string',
+        'foto_treinamento' => '?file-old[imagens.usuarios]',
         'pre_requisitos' => '?string',
         'progressao_linear' => 'int',
         'status' => 'int',

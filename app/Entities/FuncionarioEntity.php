@@ -3,6 +3,7 @@
 namespace App\Entities;
 
 use App\Libraries\Entity;
+use CodeIgniter\HTTP\Files\UploadedFile;
 use CodeIgniter\I18n\Time;
 
 /**
@@ -10,8 +11,8 @@ use CodeIgniter\I18n\Time;
  * @property string $nome
  * @property Time|null $data_nascimento
  * @property null|string $sexo
- * @property string $foto
- * @property null|string $assinatura_digital
+ * @property UploadedFile $foto
+ * @property UploadedFile|null $assinatura_digital
  * @property null|string $nome_mae
  * @property null|string $nome_pai
  * @property null|string $endereco
@@ -79,8 +80,8 @@ class FuncionarioEntity extends Entity
         'nome' => 'string',
         'data_nascimento' => '?datetime',
         'sexo' => '?string',
-        'foto' => 'string',
-        'assinatura_digital' => '?string',
+        'foto' => 'file-old[imagens.usuarios]',
+        'assinatura_digital' => '?file-old[imagens.usuarios]',
         'nome_mae' => '?string',
         'nome_pai' => '?string',
         'endereco' => '?string',
