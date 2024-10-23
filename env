@@ -28,7 +28,8 @@
 
  app.mail.system=sistema@rhsuite.com.br
  app.mail.admin=mhffortes@hotmail.com
- app.mail.contact=contato@peoplenetcorp.com.br
+ app.mail.contact=contato@rhsuite.com.br
+# app.mail.contact=contato@peoplenetcorp.com.br
 
 #--------------------------------------------------------------------
 # DATABASE

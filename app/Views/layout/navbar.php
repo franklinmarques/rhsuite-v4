@@ -25,7 +25,8 @@
                     <ul class="dropdown-menu text-small text-light shadow" style="">
                         <li><a class="dropdown-item" href="<?= url_to('meu_perfil') ?>"><i
                                         class="fa fa-circle-user"></i> Meu perfil</a></li>
-                        <li><a class="dropdown-item" href="javascript:void"><i class="fa fa-envelope"></i> Fale conosco</a>
+                        <li><a class="dropdown-item" href="javascript:void" role="button" data-bs-toggle="modal"
+                               data-bs-target="#modal_contato"><i class="fa fa-envelope"></i> Fale conosco</a>
                         </li>
                         <li>
                             <hr class="dropdown-divider">
@@ -75,3 +76,22 @@
         </div>
     </div>
 </nav>
+
+<?= $this->section('modal') ?>
+<div class="modal fade" id="modal_contato" tabindex="-1">
+    <div class="modal-dialog modal-sm">
+        <div class="modal-content">
+            <div class="modal-header justify-content-center">
+                <img src="<?= base_url('assets/img/logorhsuite.jpg') ?>" alt="Logo">
+            </div>
+            <div class="modal-body">
+                <p>Para contatar o administrador da plataforma, por gentileza enviar e-mail para <a
+                            href="mailto:<?= env('app.mail.contact') ?>"><?= env('app.mail.contact') ?></a>.</p>
+            </div>
+            <div class="modal-footer justify-content-center">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Ok</button>
+            </div>
+        </div>
+    </div>
+</div>
+<?= $this->endSection() ?>
