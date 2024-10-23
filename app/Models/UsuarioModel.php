@@ -222,14 +222,6 @@ class UsuarioModel extends AuthModel implements AuthModelInterface
 
     // Callbacks
     protected $allowCallbacks = true;
-    protected $beforeInsert = [];
-    protected $afterInsert = [];
-    protected $beforeUpdate = [];
-    protected $afterUpdate = [];
-    protected $beforeFind = [];
-    protected $afterFind = [];
-    protected $beforeDelete = [];
-    protected $afterDelete = [];
 
     public function getByCredentials(?string $email = null, ?string $password = null): UsuarioEntity|array|null
     {

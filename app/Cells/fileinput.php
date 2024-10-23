@@ -13,7 +13,7 @@
              data-provides="fileinput">
             <div class="fileinput-new img-thumbnail" style="width: 200px; height: 150px;">
             </div>
-            <div class="fileinput-exists img-thumbnail"
+            <div class="ffileinput-exists fileinput-preview img-thumbnail"
                  style="max-width: 200px; max-height: 150px;">
                 <img data-src="" alt="Sem imagem" src="<?= $path ?>">
             </div>

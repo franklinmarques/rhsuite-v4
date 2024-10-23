@@ -116,6 +116,15 @@ class Auth
             }
             return false;
         }
+        $this->createSession();
+        $ultimoLog = $this->getLastLog($this->user);
+        $this->createLog($ultimoLog);
+        $this->clearTempFiles();
+        return true;
+    }
+
+    private function setSessionData(): void
+    {
         if ($this->user->id_empresa) {
             $this->user->nome_empresa = $this->company->nome;
             $this->user->cabecalho = $this->company->cabecalho;
@@ -136,11 +145,6 @@ class Auth
             }
             $this->user->logomarca = $this->user->foto;
         }
-        $ultimoLog = $this->getLastLog($this->user);
-        $this->createSession();
-        $this->createLog($ultimoLog);
-        $this->clearTempFiles();
-        return true;
     }
 
     public function loginUsingId($id, $remember = false)
@@ -181,6 +185,7 @@ class Auth
 
     private function createSession(): void
     {
+        $this->setSessionData();
         session()->set([
             'id' => $this->user->id,
             'id_empresa' => $this->user->id_empresa,
@@ -215,24 +220,26 @@ class Auth
         session()->setFlashdata('pagina_inicial', $this->user?->pagina_inicial);
     }
 
-    public function updateSession($data): void
+    public function updateSession(): void
     {
         if (session()->has('logado')) {
+            $this->setSessionData();
             session()->set([
-                'nome' => $data->nome,
-                'tipo' => $data->tipo,
-                'nivel' => $data->nivel_acesso,
-                'email' => $data->email,
-                'cabecalho' => $data->cabecalho,
-                'logomarca' => $data->logomarca,
-                'foto' => $data->foto,
-                'foto_descricao' => $data?->foto_descricao,
-                'depto' => $data?->id_depto,
-                'area' => $data?->id_area,
-                'setor' => $data?->id_setor,
-                'cargo' => $data?->id_cargo,
-                'funcao' => $data?->id_funcao,
-                'hash_acesso' => json_decode($data->hash_acesso ?? '', true),
+                'nome' => $this->user->nome,
+                'nome_empresa' => $this->user->nome_empresa,
+                'tipo' => $this->user->tipo,
+                'nivel' => $this->user->nivel_acesso,
+                'email' => $this->user->email,
+                'cabecalho' => $this->user->cabecalho,
+                'logomarca' => $this->user->logomarca?->getClientPath(),
+                'foto' => $this->user->foto?->getClientPath(),
+                'foto_descricao' => $this->user?->foto_descricao?->getClientPath(),
+                'depto' => $this->user?->id_depto,
+                'area' => $this->user?->id_area,
+                'setor' => $this->user?->id_setor,
+                'cargo' => $this->user?->id_cargo,
+                'funcao' => $this->user?->id_funcao,
+                'hash_acesso' => $this->user->hash_acesso ?: [],
             ]);
         }
     }

@@ -45,7 +45,7 @@ class Entity extends BaseEntity
      */
     public function getUploadPath(string $key): ?string
     {
-        preg_match('/^(\?file\[)|(\?file-old\[)(.+)]$/', $this->casts[$key] ?? null, $matches);
+        preg_match('/^(\?file\[|\?file-old\[)(.+)]$/', $this->casts[$key] ?? null, $matches);
         if (empty($matches[2])) {
             return null;
         }

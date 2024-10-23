@@ -28,8 +28,8 @@ class AuthModel extends Model
     ])] array $data = []): array
     {
         $auth = new Auth;
-        if (is_a($auth->user, static::class) and $data['id'] == $auth->user->id) {
-            $auth->updateSession($data['data']);
+        if (is_a($auth->user, $this->tempReturnType) and $data['id'] == [$auth->user->id]) {
+            $auth->updateSession();
         }
         return $data;
     }

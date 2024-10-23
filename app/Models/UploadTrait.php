@@ -43,7 +43,7 @@ trait UploadTrait
 
     protected function setGarbageFiles($eventData): array
     {
-        if (!empty($eventData['id']) or !empty($eventData['data'])) {
+        if (empty($eventData['id']) or empty($eventData['data'])) {
             return $eventData;
         }
         if (!method_exists($this, 'find')) {
@@ -70,10 +70,13 @@ trait UploadTrait
 
     protected function uploadFiles($eventData)
     {
-        if (!empty($eventData['result']) or !empty($eventData['data'])) {
+        if (empty($eventData['result']) or empty($eventData['data'])) {
             return $eventData;
         }
-        if (!(property_exists($this, 'tempReturnType') and class_exists($this->tempReturnType))) {
+        if (!property_exists($this, 'tempReturnType')) {
+            return $eventData;
+        }
+        if (!class_exists($this->tempReturnType)) {
             return $eventData;
         }
         $entity = new $this->tempReturnType;
@@ -93,7 +96,7 @@ trait UploadTrait
 
     protected function deleteFiles($eventData)
     {
-        if (!empty($eventData['result']) or !empty($eventData['data'])) {
+        if (empty($eventData['result']) or empty($eventData['data'])) {
             return $eventData;
         }
         foreach ($this->tempGarbageFiles as $key => $file) {

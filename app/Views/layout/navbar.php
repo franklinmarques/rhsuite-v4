@@ -1,7 +1,7 @@
 <nav class="header navbar fixed-top navbar-expand bg-dark-subtle clearfix bd-navbar">
     <div class="container-fluid">
             <span class="navbar-brand">
-                <img src="<?= base_url('imagens/usuarios/' . session('logomarca')) ?>" title="<?= session('nome_empresa') ?>"
+                <img src="<?= base_url(session('logomarca') ?? '') ?>" title="<?= session('nome_empresa') ?>"
                      alt="<?= session('nome_empresa') ?>">
             </span>
 
@@ -18,7 +18,7 @@
                         <!--                        <img src="-->
                         <?php //= 'https://github.com/mdo.png'//base_url('images/' . session('foto'))                           ?><!--"-->
                         <!--                             alt="" width="32" height="32" class="rounded-circle me-2">-->
-                        <img src="<?= base_url('imagens/usuarios/' . session('foto')) ?>" width="32" height="32"
+                        <img src="<?= base_url(session('foto') ?? '') ?>" width="32" height="32"
                              class="rounded-circle me-2" alt="">
                         <span class="text-truncate"><?= session('nome') ?? 'Usuário' ?></span>
                     </a>

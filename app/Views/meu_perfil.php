@@ -20,9 +20,7 @@ use App\Enums\UsuarioTipoEnum;
 <?= $this->section('styles') ?>
 <style>
     #form_senha input.new-password {
-        text-security: disc;
         -webkit-text-security: disc;
-        -moz-text-security: disc;
     }
 </style>
 <?= $this->endSection() ?>
@@ -375,6 +373,7 @@ use App\Enums\UsuarioTipoEnum;
                     toastInfo('Não há alterações a serem salvas.');
                 } else {
                     toastSuccess(json?.message);
+                    window.location.reload();
                 }
             },
             error: event => {

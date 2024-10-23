@@ -3,6 +3,7 @@
 namespace App\Controllers;
 
 use CodeIgniter\Controller;
+use CodeIgniter\Database\Exceptions\DataException;
 use CodeIgniter\Entity\Entity;
 use CodeIgniter\Exceptions\PageNotFoundException;
 use CodeIgniter\HTTP\CLIRequest;
@@ -103,13 +104,14 @@ abstract class BaseController extends Controller
             throw new PageNotFoundException($error);
         }
         $data->syncOriginal()->fill($this->request->getFiles() ? $this->request->getPost() : $this->request->getRawInput());
-        if (!$data->hasChanged()) {
+        try {
+            if ($model->update($id, $data)) {
+                return $this->response->setStatusCode(200)->setJSON(['message' => $message]);
+            }
+            return $this->response->setStatusCode(422)->setJSON($model->errors());
+        } catch (DataException) {
             return $this->response->setStatusCode(204);
         }
-        if ($model->update($id, $data)) {
-            return $this->response->setStatusCode(200)->setJSON(['message' => $message]);
-        }
-        return $this->response->setStatusCode(422)->setJSON($model->errors());
     }
 
     protected function baseDelete(Model $model, int|string $id, string $message = 'Recurso excluído com sucesso!'): ResponseInterface
