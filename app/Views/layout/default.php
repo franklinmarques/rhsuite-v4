@@ -37,7 +37,6 @@ use Mihatori\CodeigniterVite\Vite;
                     <?= $this->include('layout/scrollspy') ?>
             </section>
         </section>
-        <?= $this->include('layout/modal_login') ?>
         <?= $this->renderSection('modal') ?>
     </section>
     <?= $this->include('layout/loading') ?>

@@ -88,6 +88,31 @@ let guardedAjaxRequest;
 
 $(document).on("ajaxSend", function () {
     $("#loading").show();
+}).on("ajaxError", function (event, request) {
+    if (request.status === 401) {
+        bootbox.dialog({
+            title: '<i class="text-warning fa fa-triangle-exclamation"></i> Aviso',
+            animate: false,
+            closeButton: false,
+            size: 'small',
+            centerVertical: true,
+            message: 'Sua sessão expirou!<br>Clique no botão abaixo e conecte-se novamente para retornar a esta página.',
+            onShow: e => {
+                const modalFooter = e.currentTarget.querySelector('.modal-footer');
+                modalFooter.style.justifyContent = 'center';
+            },
+            buttons: {
+                confirm: {
+                    label: 'Ir para a tela de login', className: 'btn-default', callback: e => {
+                        e.currentTarget.innerHTML = '<span class="spinner-border spinner-border-sm" aria-hidden="true"></span>\n' + '  <span role="status">Carregando tela de login...</span>\n';
+                        e.currentTarget.disabled = true;
+                        window.location.reload();
+                        return false;
+                    }
+                }
+            }
+        });
+    }
 }).on("ajaxComplete", function () {
     $("#loading").hide();
 });
@@ -162,58 +187,6 @@ window.showErrors = (form, event) => {
             const label = $(form).find('label[for="' + id + '"]');
             $(label).parent().find('div.invalid-feedback').show().text(message.replace(field, '').replace('O campo', 'Este campo').replace(' *', ''));
         });
-    }
-};
-
-window.ajaxError = (event, jqxhr, settings) => {
-    if (jqxhr.status === 401) {
-        bootbox.dialog({
-            title: 'Sua sessão expirou!',
-            closeButton: false,
-            message: '<div class="mb-3 row">\n' + '                        <label for="inputEmail" class="col-sm-2 col-form-label d-flex justify-content-end">E-mail</label>\n' + '                        <div class="col-sm-10">\n' + '                            <input type="email" class="form-control" id="inputEmail" name="email" value="">\n' + '                            <div class="invalid-feedback"></div>\n' + '                        </div>\n' + '                    </div>\n' + '                    <div class="mb-3 row">\n' + '                        <label for="inputPassword" class="col-sm-2 col-form-label d-flex justify-content-end">Senha</label>\n' + '                        <div class="col-sm-10">\n' + '                            <input type="password" name="password" class="form-control" id="inputPassword">\n' + '                            <div class="invalid-feedback"></div>\n' + '                        </div>\n' + '                    </div>',
-            buttons: {
-                cancel: {
-                    label: 'Desconectar', className: 'btn-secondary', callback: function () {
-                        window.location = 'home/desconectar';
-                    }
-                }, confirm: {
-                    label: 'Restaurar sessão e prosseguir', className: 'btn-success', callback: function () {
-
-                    }
-                }
-            }
-        });
-        guardedAjaxRequest = settings;
-    } else if ([400, 404].includes(jqxhr.status)) {
-        let msg = jqxhr.responseJSON?.message;
-        if (msg === null || msg === undefined) {
-            msg = (jqxhr.status === 400 ? 'Recurso inválido ou expirado.' : 'Registro removido ou inválido.') + '<br>Por favor, atualize a página.';
-        }
-        const callback = jqxhr.responseJSON?.callback;
-        const buttons = {
-            confirm: {
-                label: 'Atualizar', className: 'btn-primary', visible: false, callback: () => {
-                    const fn = new Function(callback);
-                    fn();
-                }
-            }, cancel: {
-                label: 'Fechar', className: 'btn-secondary'
-            }
-        };
-        if (callback === null || callback === undefined) {
-            delete buttons.confirm;
-        }
-        bootbox.dialog({
-            title: jqxhr.status + ' - ' + jqxhr.statusText,
-            size: 'small',
-            animate: false,
-            backdrop: true,
-            centerVertical: true,
-            message: msg,
-            buttons: buttons
-        });
-    } else if (jqxhr.status === 500) {
-        bootbox.alert('Erro interno do servidor.')
     }
 };
 
