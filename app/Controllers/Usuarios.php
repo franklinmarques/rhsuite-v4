@@ -4,7 +4,7 @@ namespace App\Controllers;
 
 use App\Cells\ActionCell;
 use App\Entities\UsuarioEntity;
-use App\Enums\UsuarioStatusEnum;
+use App\Enums\Usuario\StatusEnum;
 use App\Libraries\DataTables;
 use App\Models\UsuarioModel;
 use CodeIgniter\Exceptions\PageNotFoundException;
@@ -26,7 +26,7 @@ class Usuarios extends BaseController
             ->getCompiledSelect();
         $output = (new DataTables)->query($sql);
         $data = [];
-        $status = UsuarioStatusEnum::labels();
+        $status = StatusEnum::labels();
         foreach ($output->data as $row) {
             $data[] = [
                 $row->id,

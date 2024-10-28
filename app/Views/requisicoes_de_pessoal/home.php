@@ -14,8 +14,8 @@
  */
 
 use App\Cells\BreadcrumbCell;
-use App\Enums\UsuarioNivelAcessoEnum;
-use App\Enums\UsuarioTipoEnum;
+use App\Enums\Usuario\NivelAcessoEnum;
+use App\Enums\Usuario\TipoEnum;
 
 ?>
 <?= $this->extend('layout/default') ?>
@@ -33,14 +33,16 @@ use App\Enums\UsuarioTipoEnum;
     <div class="card-body">
         <div class="tab-pane show active" id="nav_office" role="tabpanel" aria-labelledby="nav_office-tab"
              tabindex="0">
-            <div class="row-cols-auto mb-5">
+            <div class="row-cols-auto mb-3">
                 <div class="row justify-content-between">
                     <div class="col">
                         <button id="addRequisicaoDePessoal" class="btn btn-sm btn-primary"
                                 onclick="addRequisicaoDePessoal()" title="Adicionar requisição de pessoal">
                             <i class="fa fa-plus"></i><span class="d-none d-sm-inline"> Requisição de pessoal</span>
                         </button>
-                        <a class="btn btn-sm btn-default" href="<?= url_to('requisicoes_de_pessoal.relatorio_consolidado') ?>" title="Relatório consolidado">
+                        <a class="btn btn-sm btn-default"
+                           href="<?= url_to('requisicoes_de_pessoal.relatorio_consolidado') ?>"
+                           title="Relatório consolidado">
                             <i class="fa fa-print"></i><span class="d-none d-sm-inline"> Relatório consolidado</span>
                         </a>
                     </div>
@@ -241,7 +243,7 @@ use App\Enums\UsuarioTipoEnum;
                             </div>
                         </div>
                     </div>
-                    <?php if ($tipo != UsuarioTipoEnum::FUNCIONARIO->value): ?>
+                    <?php if ($tipo != TipoEnum::FUNCIONARIO->value): ?>
                         <div class="row">
                             <div class="col-auto mb-3">
                                 <label for="status" class="form-label">Status <i class="text-danger">*</i></label>
@@ -259,7 +261,7 @@ use App\Enums\UsuarioTipoEnum;
                             </div>
                         </div>
                     <?php endif; ?>
-                    <?php if ($departamento === 'Gestão de Pessoas' or $tipo === UsuarioTipoEnum::EMPRESA->value): ?>
+                    <?php if ($departamento === 'Gestão de Pessoas' or $tipo === TipoEnum::EMPRESA->value): ?>
                         <div class="row gestao_pessoas">
                             <div class="col-3 mb-3">
                                 <label for="data_fechamento" class="form-label">Data fechamento RP</label>
@@ -572,7 +574,7 @@ use App\Enums\UsuarioTipoEnum;
                                     <div class="input-group">
                                         <span class="input-group-text">R$</span>
                                         <input name="valor_vale_transporte" id="valor_vale_transporte" type="text"
-                                               class="form-control">
+                                               class="form-control valor_beneficio">
                                     </div>
                                 </div>
                                 <div class="col-6 mb-3">
@@ -580,7 +582,7 @@ use App\Enums\UsuarioTipoEnum;
                                     <div class="input-group">
                                         <span class="input-group-text">R$</span>
                                         <input name="valor_assistencia_medica" id="valor_assistencia_medica" type="text"
-                                               class="form-control">
+                                               class="form-control valor_beneficio">
                                     </div>
                                 </div>
                                 <div class="col-6 mb-3">
@@ -588,7 +590,7 @@ use App\Enums\UsuarioTipoEnum;
                                     <div class="input-group">
                                         <span class="input-group-text">R$</span>
                                         <input name="valor_vale_alimentacao" id="valor_vale_alimentacao" type="text"
-                                               class="form-control">
+                                               class="form-control valor_beneficio">
                                     </div>
                                 </div>
                                 <div class="col-6 mb-3">
@@ -596,7 +598,7 @@ use App\Enums\UsuarioTipoEnum;
                                     <div class="input-group">
                                         <span class="input-group-text">R$</span>
                                         <input name="valor_plano_odontologico" id="valor_plano_odontologico" type="text"
-                                               class="form-control">
+                                               class="form-control valor_beneficio">
                                     </div>
                                 </div>
                                 <div class="col-6 mb-3">
@@ -604,7 +606,7 @@ use App\Enums\UsuarioTipoEnum;
                                     <div class="input-group">
                                         <span class="input-group-text">R$</span>
                                         <input name="valor_vale_refeicao" id="valor_vale_refeicao" type="text"
-                                               class="form-control">
+                                               class="form-control valor_beneficio">
                                     </div>
                                 </div>
                                 <div class="col-6 mb-3">
@@ -612,7 +614,7 @@ use App\Enums\UsuarioTipoEnum;
                                     <div class="input-group">
                                         <span class="input-group-text">R$</span>
                                         <input name="valor_participacao_resultados" id="valor_participacao_resultados"
-                                               type="text" class="form-control">
+                                               type="text" class="form-control valor_beneficio">
                                     </div>
                                 </div>
                                 <div class="col-6 mb-3">
@@ -620,7 +622,7 @@ use App\Enums\UsuarioTipoEnum;
                                     <div class="input-group">
                                         <span class="input-group-text">R$</span>
                                         <input name="valor_cesta_basica" id="valor_cesta_basica" type="text"
-                                               class="form-control">
+                                               class="form-control valor_beneficio">
                                     </div>
                                 </div>
                             </div>
@@ -721,7 +723,7 @@ use App\Enums\UsuarioTipoEnum;
                         <label for="observacoes_selecionador" class="form-label">Para uso exclusivo do(a)
                             selecionador(a)</label>
                         <textarea cols="2" class="form-control" name="observacoes_selecionador"
-                                  id="observacoes_selecionador" <?= $nivel == UsuarioNivelAcessoEnum::SELECIONADOR->value ? '' : 'disabled'; ?>></textarea>
+                                  id="observacoes_selecionador" <?= $nivel == NivelAcessoEnum::SELECIONADOR->value ? '' : 'disabled'; ?>></textarea>
                         <div class="invalid-feedback"></div>
                     </div>
                 </form>
@@ -815,8 +817,8 @@ use App\Enums\UsuarioTipoEnum;
 <?= $this->section('scripts') ?>
 <script type="module">
     let save_method, id_requisicao_de_pessoal = '';
-    const tipo_empresa = <?= session('tipo') == UsuarioTipoEnum::EMPRESA->value ? 'true' : 'false'; ?>;
-    const nivel = <?= session('nivel') == UsuarioNivelAcessoEnum::SELECIONADOR->value ? 'true' : 'false'; ?>;
+    const tipo_empresa = <?= session('tipo') == TipoEnum::EMPRESA->value ? 'true' : 'false'; ?>;
+    const nivel = <?= session('nivel') == NivelAcessoEnum::SELECIONADOR->value ? 'true' : 'false'; ?>;
 
     const modalRequisicaoDePessoal = new bootstrap.Modal('#modal_requisicao_de_pessoal');
     const modalStatus = new bootstrap.Modal('#modal_status');
@@ -830,6 +832,35 @@ use App\Enums\UsuarioTipoEnum;
         static: true,
         // wrap: true,
     });
+
+    Inputmask('#99.999.999-ZZ', {
+        'reverse': true,
+        'translation': {
+            '#': {
+                'pattern': /[0-9]/, 'optional': true
+            },
+            'Z': {
+                'pattern': /[0-9A-Za-z]/, 'optional': true
+            }
+        }
+    }).mask(document.getElementsByClassName('rg'));
+    Inputmask('999.999.999-99').mask(document.getElementsByClassName('cpf'));
+    Inputmask('99.999.999.999').mask(document.getElementsByClassName('pis'));
+    Inputmask('99999999999').mask(document.getElementsByClassName('numero'));
+    Inputmask('##.###.##9,99', {reverse: true}).mask(document.getElementsByClassName('valor'));
+    // Inputmask('currency', {digits: 2, max: 9999999999}).mask(document.getElementsByClassName('valor_beneficio'));
+    // Inputmask('99.999,99', {}).mask(document.getElementsByClassName('valor_beneficio'));
+    Inputmask('##.###.##9,99', {
+        // radixPoint:",",
+        // groupSeparator: ".",
+        autoGroup: true,
+        digits: 2,
+        digitsOptional: false,
+        placeholder: '0',
+        // rightAlign: false,
+    }).mask(document.getElementsByClassName('valor_beneficio'));
+    // Inputmask('##.##9,99').mask(document.getElementsByClassName('valor_beneficio'));
+
 
     const tableRequisicoesDePessoal = new DataTable('#table_requisicoes_de_pessoal', {
         dom: "<'row'<'col-sm-4'l><'#dt_filtro.col-sm-4'><'col-sm-4'f>>" +

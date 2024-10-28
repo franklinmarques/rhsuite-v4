@@ -4,7 +4,7 @@ namespace App\Controllers\Pesquisas;
 
 use App\Cells\ActionCell;
 use App\Controllers\BaseController;
-use App\Enums\PesquisaTipoEnum;
+use App\Enums\PesquisaModelo\TipoEnum;
 use App\Libraries\DataTables;
 use App\Models\PesquisaCategoriaModel;
 use App\Models\PesquisaModeloModel;
@@ -110,7 +110,7 @@ class Questoes extends BaseController
 
     private function getCategorias(int $idModelo, int $idCategoria = null): string
     {
-        $tipo = PesquisaTipoEnum::CLIMA->value;
+        $tipo = TipoEnum::CLIMA->value;
         $categorias = db_connect()
             ->table('pesquisa_categorias a')
             ->select('a.id, a.categoria')

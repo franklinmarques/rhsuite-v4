@@ -15,11 +15,11 @@
                 <p style="font-size: 1.4rem; margin-bottom: 4rem;">
                     Este módulo se encontra desabilitado.<br/>
                     Para mais informações sobre o mesmo, utilize o
-                    <a role="button" href="#" data-bs-toggle="modal" data-bs-target="#fale_conosco">
+                    <a role="button" href="#" data-bs-toggle="modal" data-bs-target="#modal_contato">
                         Fale Conosco
                     </a>
                     ou envie uma mensagem para
-                    <a href="mailto:<?= env('app.mail.contact') ?>">contato@rhsuite.com.br</a>
+                    <a href="mailto:<?= env('app.mail.contact') ?>"><?= env('app.mail.contact') ?></a>
                 </p>
             </div>
         </div>

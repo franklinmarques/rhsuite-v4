@@ -11,7 +11,7 @@
 use App\Cells\BreadcrumbCell;
 use App\Cells\FileinputCell;
 use App\Entities\AuthEntityInterface;
-use App\Enums\UsuarioTipoEnum;
+use App\Enums\Usuario\TipoEnum;
 
 ?>
 
@@ -95,7 +95,7 @@ use App\Enums\UsuarioTipoEnum;
         <!--            </div>-->
 
 
-        <?php if ($auth->tipo == UsuarioTipoEnum::FUNCIONARIO->value): ?>
+        <?php if ($auth->tipo == TipoEnum::FUNCIONARIO->value): ?>
             <div class="mb-3 row">
                 <label for="nome_banco" class="col-sm-2 col-form-label d-flex justify-content-end">Nome
                     banco</label>

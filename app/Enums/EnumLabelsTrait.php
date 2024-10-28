@@ -2,6 +2,8 @@
 
 namespace App\Enums;
 
+use ReflectionEnum;
+
 trait EnumLabelsTrait
 {
     public function label($gender = ''): string
@@ -52,5 +54,19 @@ trait EnumLabelsTrait
             }
         }
         return null;
+    }
+
+    public static function dbCase(string $field, string $alias = ''): string
+    {
+        $rEnum = new ReflectionEnum(static::class);
+        $rBackingTypeIsInt = (string)$rEnum->getBackingType() === 'int';
+        $cases = ["CASE `$field`"];
+        foreach (self::cases() as $enum) {
+            $value = $rBackingTypeIsInt ? $enum->value : "'$enum->value'";
+            $label = is_numeric($label = $enum->label()) ? $label : "'$label'";
+            $cases[] = "WHEN $value THEN $label";
+        }
+        $cases[] = 'ELSE NULL END AS `' . (strlen($alias) > 0 ? $alias : $field) . '`';
+        return implode(' ', $cases);
     }
 }

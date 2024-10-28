@@ -4,15 +4,14 @@ namespace App\Controllers\Pesquisas;
 
 use App\Cells\ActionCell;
 use App\Entities\PesquisaEntity;
-use App\Enums\PesquisaTipoEnum;
+use App\Enums\PesquisaModelo\TipoEnum;
 use App\Libraries\DataTables;
 use App\Models\PesquisaModel;
-use CodeIgniter\HTTP\ResponseInterface;
 use ReflectionException;
 
 class Clima extends Home
 {
-    protected string $tipo = PesquisaTipoEnum::CLIMA->value;
+    protected string $tipo = TipoEnum::CLIMA->value;
 
     public function index(): string
     {
@@ -30,7 +29,7 @@ class Clima extends Home
             ->join('pesquisa_avaliadores c', "ON c.id_pesquisa = a.id AND b.tipo = 'E'", 'left')
             ->join('usuarios d', 'd.id = c.id_avaliador', 'left')
             ->where('b.id_empresa', session('id_empresa'))
-            ->where('b.tipo', PesquisaTipoEnum::CLIMA->value)
+            ->where('b.tipo', TipoEnum::CLIMA->value)
             ->getCompiledSelect();
         $output = (new DataTables)->query($sql);
         $data = [];

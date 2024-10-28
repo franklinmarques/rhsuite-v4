@@ -5,7 +5,7 @@ namespace App\Controllers\Pesquisas;
 use App\Cells\ActionCell;
 use App\Controllers\BaseController;
 use App\Entities\PesquisaModeloEntity;
-use App\Enums\PesquisaTipoEnum;
+use App\Enums\PesquisaModelo\TipoEnum;
 use App\Libraries\DataTables;
 use App\Models\PesquisaModeloModel;
 use CodeIgniter\Exceptions\PageNotFoundException;
@@ -16,7 +16,7 @@ class Modelos extends BaseController
 {
     public function index(): string
     {
-        return view('pesquisas/modelos', ['tipos' => PesquisaTipoEnum::dropdown()]);
+        return view('pesquisas/modelos', ['tipos' => TipoEnum::dropdown()]);
     }
 
     public function list(): ResponseInterface
@@ -27,18 +27,18 @@ class Modelos extends BaseController
             ->getCompiledSelect();
         $output = (new DataTables)->query($sql);
         $data = [];
-        $tipos = PesquisaTipoEnum::labels();
+        $tipos = TipoEnum::labels();
         $urls = [
-            PesquisaTipoEnum::CLIMA->value => 'pesquisas.questoes',
-            PesquisaTipoEnum::ENEAGRAMA->value => 'pesquisas.personalidade',
-            PesquisaTipoEnum::JUNG->value => 'pesquisas.jung',
-            PesquisaTipoEnum::PERFIL->value => 'pesquisas.alternativas',
-            PesquisaTipoEnum::PERFIS->value => 'pesquisas.alternativas',
-            PesquisaTipoEnum::ORIENTACOES->value => 'pesquisas.orientacoes',
+            TipoEnum::CLIMA->value => 'pesquisas.questoes',
+            TipoEnum::ENEAGRAMA->value => 'pesquisas.personalidade',
+            TipoEnum::JUNG->value => 'pesquisas.jung',
+            TipoEnum::PERFIL->value => 'pesquisas.alternativas',
+            TipoEnum::PERFIS->value => 'pesquisas.alternativas',
+            TipoEnum::ORIENTACOES->value => 'pesquisas.orientacoes',
         ];
         $urlsEstilo = [
-            PesquisaTipoEnum::JUNG->value => 'pesquisas.jung.estilos',
-            PesquisaTipoEnum::ORIENTACOES->value => 'pesquisas.lifo.estilos',
+            TipoEnum::JUNG->value => 'pesquisas.jung.estilos',
+            TipoEnum::ORIENTACOES->value => 'pesquisas.lifo.estilos',
         ];
         foreach ($output->data as $row) {
             $urlEstilo = $urlsEstilo[$row->tipo] ?? '/';

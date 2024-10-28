@@ -2,8 +2,8 @@
 
 namespace App\Database\Seeds;
 
-use App\Enums\UsuarioTipoEnum;
-use App\Enums\UsuarioTipoTelaInicialEnum;
+use App\Enums\Usuario\TipoEnum;
+use App\Enums\Usuario\TipoTelaInicialEnum;
 use App\Libraries\Auth;
 use CodeIgniter\Database\Seeder;
 
@@ -15,9 +15,9 @@ class UsuariosSeeder extends Seeder
             [
                 'id' => 1,
                 'nome' => 'Diego Trindade',
-                'tipo' => UsuarioTipoEnum::FUNCIONARIO->value,
+                'tipo' => TipoEnum::FUNCIONARIO->value,
                 'foto' => '2013-01-19_01.38_.19_.jpg',
-                'tipo_tela_inicial' => UsuarioTipoTelaInicialEnum::IMAGEM_PADRAO->value,
+                'tipo_tela_inicial' => TipoTelaInicialEnum::IMAGEM_PADRAO->value,
                 'email' => 'contato@diegotrrindade.com.brbrbrbr',
                 'senha' => '6d3c9558aa138d1f113e8087e43d18b2',
                 'token' => '548dccfcab193',
@@ -25,10 +25,10 @@ class UsuariosSeeder extends Seeder
             [
                 'id' => 2,
                 'nome' => 'PeopleNet',
-                'tipo' => UsuarioTipoEnum::ADMINISTRADOR->value,
+                'tipo' => TipoEnum::ADMINISTRADOR->value,
                 'foto' => 'MultiRh.png',
                 'cabecalho' => 'Academia PeopleNet - We Build Education',
-                'tipo_tela_inicial' => UsuarioTipoTelaInicialEnum::IMAGEM_PADRAO->value,
+                'tipo_tela_inicial' => TipoTelaInicialEnum::IMAGEM_PADRAO->value,
                 'imagem_fundo' => 'fdmrh3.jpg',
                 'email' => 'mhffortes@hotmail.com',
                 'senha' => Auth::encryptPassword('Gy3C9UbErAb@314@030594G6P7y'),
@@ -37,12 +37,12 @@ class UsuariosSeeder extends Seeder
             [
                 'id' => 78,
                 'nome' => 'AME',
-                'tipo' => UsuarioTipoEnum::EMPRESA->value,
+                'tipo' => TipoEnum::EMPRESA->value,
                 'url' => 'ame',
                 'foto' => 'NOVOLOGOAME.png',
                 'foto_descricao' => 'Descricao_AME.png',
                 'cabecalho' => 'Sistema de Gestão Operacional',
-                'tipo_tela_inicial' => UsuarioTipoTelaInicialEnum::IMAGEM_PERSONALIZADA->value,
+                'tipo_tela_inicial' => TipoTelaInicialEnum::IMAGEM_PERSONALIZADA->value,
                 'imagem_fundo' => 'Fundo_SGO_11.jpg',
                 'video_fundo' => 'video_(1).mp4',
                 'assinatura_digital' => 'Assinatura_MHF2_-_PNG.png',
@@ -55,10 +55,10 @@ class UsuariosSeeder extends Seeder
             [
                 'id' => 92,
                 'nome' => 'PeopleNet',
-                'tipo' => UsuarioTipoEnum::ADMINISTRADOR->value,
+                'tipo' => TipoEnum::ADMINISTRADOR->value,
                 'url' => 'luchiodi',
                 'foto' => 'FOTO_LU.jpg',
-                'tipo_tela_inicial' => UsuarioTipoTelaInicialEnum::IMAGEM_PADRAO->value,
+                'tipo_tela_inicial' => TipoTelaInicialEnum::IMAGEM_PADRAO->value,
                 'email' => 'luchiodi@hotmail.com',
                 'senha' => '0dc5a889afc961d850a9652fb7ace61c',
                 'token' => '560871a4e9aff',
@@ -66,10 +66,10 @@ class UsuariosSeeder extends Seeder
             [
                 'id' => 172,
                 'nome' => 'Rafael',
-                'tipo' => UsuarioTipoEnum::ADMINISTRADOR->value,
+                'tipo' => TipoEnum::ADMINISTRADOR->value,
                 'foto' => 'LOGO_PEOPLENETCORP.png',
                 'cabecalho' => 'Academia PeopleNet - We Build Education',
-                'tipo_tela_inicial' => UsuarioTipoTelaInicialEnum::IMAGEM_PADRAO->value,
+                'tipo_tela_inicial' => TipoTelaInicialEnum::IMAGEM_PADRAO->value,
                 'email' => 'rafaelcxxxxxx8869@gmail.commmm',
                 'senha' => '303b54ad1e2cbd447e4d3151ac551ca8',
                 'token' => '55de30e4880dc',
@@ -77,12 +77,12 @@ class UsuariosSeeder extends Seeder
             [
                 'id' => 1606,
                 'nome' => 'Pherfil Soluções e Serviços',
-                'tipo' => UsuarioTipoEnum::EMPRESA->value,
+                'tipo' => TipoEnum::EMPRESA->value,
                 'url' => 'pherfil',
                 'foto' => 'logo2.png',
                 'foto_descricao' => 'cabecalho.jpg',
                 'cabecalho' => 'GESTÃO DE PROCESSOS SELETIVOS',
-                'tipo_tela_inicial' => UsuarioTipoTelaInicialEnum::IMAGEM_PERSONALIZADA->value,
+                'tipo_tela_inicial' => TipoTelaInicialEnum::IMAGEM_PERSONALIZADA->value,
                 'imagem_fundo' => 'fundo2.jpg',
                 'email' => 'giovanabovo@pherfil.com.br',
                 'senha' => '303b54ad1e2cbd447e4d3151ac551ca9',

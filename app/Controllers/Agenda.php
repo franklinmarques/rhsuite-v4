@@ -3,9 +3,9 @@
 namespace App\Controllers;
 
 use App\Entities\EventoEntity;
-use App\Enums\EventoStatusEnum;
-use App\Enums\UsuarioStatusEnum;
-use App\Enums\UsuarioTipoEnum;
+use App\Enums\Evento\StatusEnum as EventoStatusEnum;
+use App\Enums\Usuario\StatusEnum as UsuarioStatusEnum;
+use App\Enums\Usuario\TipoEnum;
 use App\Models\EventoModel;
 use CodeIgniter\Exceptions\PageNotFoundException;
 use CodeIgniter\HTTP\ResponseInterface;
@@ -79,11 +79,11 @@ class Agenda extends BaseController
         $qb = db_connect()
             ->table('usuarios')
             ->select('id, nome');
-        if (session('tipo') != UsuarioTipoEnum::ADMINISTRADOR->value) {
+        if (session('tipo') != TipoEnum::ADMINISTRADOR->value) {
             $qb->where('id_empresa', $idEmpresa);
         }
         $usuarios = $qb
-            ->whereIn('tipo', [UsuarioTipoEnum::FUNCIONARIO->value, UsuarioTipoEnum::SELECIONADOR->value])
+            ->whereIn('tipo', [TipoEnum::FUNCIONARIO->value, TipoEnum::SELECIONADOR->value])
             ->whereIn('status', [UsuarioStatusEnum::ATIVO->value, UsuarioStatusEnum::EM_EXPERIENCIA->value])
             ->where('id_depto', $idDepto)
             ->where('id_area', $idArea)
@@ -151,7 +151,7 @@ class Agenda extends BaseController
     private function getEventoModel(): EventoModel
     {
         $model = new EventoModel;
-        if (session('tipo') != UsuarioTipoEnum::ADMINISTRADOR->value) {
+        if (session('tipo') != TipoEnum::ADMINISTRADOR->value) {
             $idUsuarioLogado = session('id');
             $model->where('id_usuario', $idUsuarioLogado)
                 ->orWhere('id_usuario_referenciado', $idUsuarioLogado);

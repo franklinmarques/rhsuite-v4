@@ -1,6 +1,6 @@
 <?php
 
-use App\Enums\UsuarioEmpresaStatusEnum;
+use App\Enums\Usuario\EmpresaStatusEnum;
 
 ?>
 <?= $this->extend('layout/default') ?>
@@ -66,10 +66,10 @@ use App\Enums\UsuarioEmpresaStatusEnum;
                 width: '20%',
                 className: 'text-center pe-3',
                 render: (td) => {
-                    if (td === '<?= UsuarioEmpresaStatusEnum::ATIVO->value ?>') {
+                    if (td === '<?= EmpresaStatusEnum::ATIVO->value ?>') {
                         return '<i class="fa fa-check text-success"></i>';
                     }
-                    if (td === '<?= UsuarioEmpresaStatusEnum::BLOQUEADO->value ?>') {
+                    if (td === '<?= EmpresaStatusEnum::BLOQUEADO->value ?>') {
                         return '<i class="fa fa-times text-danger"></i>';
                     }
                     return null;

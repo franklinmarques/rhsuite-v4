@@ -4,10 +4,9 @@ namespace App\Controllers;
 
 use App\Cells\ActionCell;
 use App\Entities\DocumentoTipoEntity;
-use App\Enums\DocumentoTipoCategoriaEnum;
+use App\Enums\DocumentoTipo\CategoriaEnum;
 use App\Libraries\DataTables;
 use App\Models\DocumentoTipoModel;
-use CodeIgniter\Exceptions\PageNotFoundException;
 use CodeIgniter\HTTP\ResponseInterface;
 use ReflectionException;
 
@@ -15,22 +14,23 @@ class DocumentosTipos extends BaseController
 {
     public function index(): string
     {
-        return view('documento_tipos', ['categorias' => DocumentoTipoCategoriaEnum::labels()]);
+        return view('documento_tipos', ['categorias' => CategoriaEnum::labels()]);
     }
 
     public function list(): ResponseInterface
     {
         $sql = (new DocumentoTipoModel)
             ->builder()
-            ->select('id, categoria, descricao')
+            ->select('id')
+            ->select(CategoriaEnum::dbCase('categoria'))
+            ->select('descricao')
             ->getCompiledSelect();
         $output = (new DataTables)->query($sql);
         $data = [];
-        $categorias = DocumentoTipoCategoriaEnum::labels();
         foreach ($output->data as $row) {
             $data[] = [
                 $row->id,
-                $categorias[$row->categoria] ?? null,
+                $row->categoria,
                 $row->descricao,
                 ActionCell::edit(
                     onclick: "editDocumentoTipo('" . url_to('documento_tipos.edit', $row->id) . "')",

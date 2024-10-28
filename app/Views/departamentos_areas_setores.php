@@ -11,7 +11,7 @@
             </span>
     </header>
     <div class="card-body">
-        <div class="row-cols-auto mb-5">
+        <div class="row-cols-auto mb-3">
             <button id="new_office" class="btn btn-sm btn-primary" onclick="addDepartamento()"><i
                         class="fa fa-plus" data-bs-toggle="modal" data-bs-target="#modalDepartamento"></i> Departamento
             </button>

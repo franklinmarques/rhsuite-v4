@@ -5,20 +5,18 @@ namespace App\Controllers\RequisicoesDePessoal;
 use App\Cells\ActionCell;
 use App\Controllers\BaseController;
 use App\Entities\RequisicaoDePessoalEntity;
-use App\Enums\GestaoDeVagaTipoVinculoEnum;
-use App\Enums\RequisicaoDePessoalConfidencialEnum;
-use App\Enums\RequisicaoDePessoalEstagioEnum;
-use App\Enums\RequisicaoDePessoalJustificativaContratacaoEnum;
-use App\Enums\RequisicaoDePessoalStatusEnum;
-use App\Enums\RequisicaoDePessoalTipoVagaEnum;
-use App\Enums\UsuarioNivelAcessoEnum;
-use App\Enums\UsuarioTipoEnum;
+use App\Enums\GestaoDeVaga\TipoVinculoEnum;
+use App\Enums\RequisicaoDePessoal\ConfidencialEnum;
+use App\Enums\RequisicaoDePessoal\EstagioEnum;
+use App\Enums\RequisicaoDePessoal\JustificativaContratacaoEnum;
+use App\Enums\RequisicaoDePessoal\StatusEnum;
+use App\Enums\RequisicaoDePessoal\TipoVagaEnum;
+use App\Enums\Usuario\NivelAcessoEnum;
+use App\Enums\Usuario\TipoEnum;
 use App\Libraries\DataTables;
 use App\Models\EmpresaCargoModel;
 use App\Models\EmpresaDepartamentoModel;
-use App\Models\EmpresaFuncaoModel;
 use App\Models\GestaoDeVagaModel;
-use App\Models\MunicipioModel;
 use App\Models\RequisicaoDePessoalModel;
 use App\Models\UsuarioModel;
 use CodeIgniter\Exceptions\PageNotFoundException;
@@ -35,8 +33,8 @@ class Home extends BaseController
         $data = array_merge(array_combine($filters, array_pad([], count($filters), '')), $data);
         $data = $this->getFilters($data, $filters);
         $data['totalFilters'] = $totalFilters;
-        $data['statusSelect'] = RequisicaoDePessoalStatusEnum::enums();
-        $data['estagios'] = RequisicaoDePessoalEstagioEnum::enums();
+        $data['statusSelect'] = StatusEnum::enums();
+        $data['estagios'] = EstagioEnum::enums();
         $data['departamento'] = $this->request->getGet('departamento');
         $data['nivel'] = $this->request->getGet('nivel');
         $data['tipo'] = $this->request->getGet('tipo');
@@ -46,30 +44,30 @@ class Home extends BaseController
     private static function getPermission(): bool
     {
         return !(in_array(session('tipo'), [
-                UsuarioTipoEnum::EMPRESA->value,
-                UsuarioTipoEnum::SELECIONADOR->value,
-                UsuarioTipoEnum::SELECIONADOR_REQUISITANTE->value,
+                TipoEnum::EMPRESA->value,
+                TipoEnum::SELECIONADOR->value,
+                TipoEnum::SELECIONADOR_REQUISITANTE->value,
             ]) or in_array(session('nivel'), [
-                UsuarioNivelAcessoEnum::ADMINISTRADOR->value,
-                UsuarioNivelAcessoEnum::GESTOR->value,
-                UsuarioNivelAcessoEnum::SELECIONADOR->value,
-                UsuarioNivelAcessoEnum::PRESIDENTE->value,
-                UsuarioNivelAcessoEnum::GERENTE->value,
-                UsuarioNivelAcessoEnum::COORDENADOR->value,
-                UsuarioNivelAcessoEnum::SUPERVISOR->value,
-                UsuarioNivelAcessoEnum::DIRETOR->value,
+                NivelAcessoEnum::ADMINISTRADOR->value,
+                NivelAcessoEnum::GESTOR->value,
+                NivelAcessoEnum::SELECIONADOR->value,
+                NivelAcessoEnum::PRESIDENTE->value,
+                NivelAcessoEnum::GERENTE->value,
+                NivelAcessoEnum::COORDENADOR->value,
+                NivelAcessoEnum::SUPERVISOR->value,
+                NivelAcessoEnum::DIRETOR->value,
             ]) or
             session('depto') == 'Gestão de Pessoas');
     }
 
     private static function getPermissionTipo(): bool
     {
-        return session('tipo') != UsuarioTipoEnum::EMPRESA->value;
+        return session('tipo') != TipoEnum::EMPRESA->value;
     }
 
     private static function getPermissionNivel(): bool
     {
-        return session('nivel') != UsuarioNivelAcessoEnum::SELECIONADOR->value;
+        return session('nivel') != NivelAcessoEnum::SELECIONADOR->value;
     }
 
     public function list(): ResponseInterface
@@ -100,7 +98,7 @@ class Home extends BaseController
             ->join('usuarios g', 'g.id = a.requisitante_interno', 'left')
             ->join('empresa_departamentos h', 'h.id = g.id_depto OR h.nome = g.depto', 'left')
             ->where('a.id_empresa', session('id_empresa'));
-        if (session('tipo') == UsuarioTipoEnum::FUNCIONARIO->value) {
+        if (session('tipo') == TipoEnum::FUNCIONARIO->value) {
             if (in_array($nivelUsuario, [NIVEL_ACESSO_COORDENADOR, NIVEL_ACESSO_SUPERVISOR])) {
                 $qb->where('a.id_depto', (new UsuarioModel)->select('id_depto')->where('id', $representante));
             } else {
@@ -114,12 +112,12 @@ class Home extends BaseController
         if (!empty($post['status'])) {
             $statusValues = [];
             foreach (explode(',', $post['status']) as $postStatus) {
-                $statusValues[] = RequisicaoDePessoalStatusEnum::tryLabel($postStatus)?->value;
+                $statusValues[] = StatusEnum::tryLabel($postStatus)?->value;
             }
             $qb->whereIn('a.status', array_filter($statusValues) + ['']);
         }
         if (!empty($post['estagio'])) {
-            $qb->where('a.estagio', RequisicaoDePessoalEstagioEnum::tryLabel($post['estagio'])?->value);
+            $qb->where('a.estagio', EstagioEnum::tryLabel($post['estagio'])?->value);
         }
         if (!empty($post['municipio'])) {
             $qb->where('a.municipio', $post['municipio']);
@@ -142,10 +140,10 @@ class Home extends BaseController
         $output = (new DataTables)->query($sql);
         $data = [];
 
-        $justificativaContratacao = RequisicaoDePessoalJustificativaContratacaoEnum::labels();
-        $estagio = RequisicaoDePessoalEstagioEnum::labels();
-        $status = RequisicaoDePessoalStatusEnum::labels();
-        $statusDeletada = RequisicaoDePessoalStatusEnum::DELETADA->value;
+        $justificativaContratacao = JustificativaContratacaoEnum::labels();
+        $estagio = EstagioEnum::labels();
+        $status = StatusEnum::labels();
+        $statusDeletada = StatusEnum::DELETADA->value;
         $usuarioDiferenteDeEmpresa = self::getPermissionTipo();
         $nivelSelecionador = self::getPermissionNivel();
         $desabilitado = self::getPermission();
@@ -215,8 +213,8 @@ class Home extends BaseController
         }
         $output->data = $data;
         $output->dropdowns = [
-            'status' => form_dropdown('', RequisicaoDePessoalStatusEnum::filter(array_unique(array_column($qSearch, 'status'))), $post['status'] ?? ''),
-            'estagio' => form_dropdown('', RequisicaoDePessoalEstagioEnum::filter(array_unique(array_column($qSearch, 'estagio'))), $post['estagio'] ?? ''),
+            'status' => form_dropdown('', StatusEnum::filter(array_unique(array_column($qSearch, 'status'))), $post['status'] ?? ''),
+            'estagio' => form_dropdown('', EstagioEnum::filter(array_unique(array_column($qSearch, 'estagio'))), $post['estagio'] ?? ''),
             'municipio' => form_dropdown('', ['' => 'Todos'] + array_column($qSearch, 'municipio', 'municipio'), $post['municipio'] ?? ''),
             'cargo' => form_dropdown('', ['' => 'Todos'] + array_column($qSearch, 'cargo', 'cargo'), $post['cargo'] ?? ''),
             'funcao' => form_dropdown('', ['' => 'Todas'] + array_column($qSearch, 'funcao', 'funcao'), $post['funcao'] ?? ''),
@@ -288,13 +286,13 @@ class Home extends BaseController
     {
         $data = [
             'dropdown_vazia' => ['' => 'selecione...'],
-            'requisicoes_confidenciais' => RequisicaoDePessoalConfidencialEnum::dropdown(),
-            'tipos_vaga' => RequisicaoDePessoalTipoVagaEnum::dropdown(),
-            'grupo_status' => RequisicaoDePessoalStatusEnum::dropdown(),
-            'estagios' => RequisicaoDePessoalEstagioEnum::dropdown(),
-            'regimes_contratacao' => GestaoDeVagaTipoVinculoEnum::dropdown(),
-            'justificativas_contratacao' => RequisicaoDePessoalJustificativaContratacaoEnum::dropdown(),
-//            'aprovadores' => RequisicaoDePessoalJustificativaContratacaoEnum::dropdown(),
+            'requisicoes_confidenciais' => ConfidencialEnum::dropdown(),
+            'tipos_vaga' => TipoVagaEnum::dropdown(),
+            'grupo_status' => StatusEnum::dropdown(),
+            'estagios' => EstagioEnum::dropdown(),
+            'regimes_contratacao' => TipoVinculoEnum::dropdown(),
+            'justificativas_contratacao' => JustificativaContratacaoEnum::dropdown(),
+//            'aprovadores' => JustificativaContratacaoEnum::dropdown(),
         ];
         $departamentos = (new EmpresaDepartamentoModel)
             ->where(['id_empresa' => session('id_empresa')])
@@ -320,18 +318,18 @@ class Home extends BaseController
         if (!$data = (new RequisicaoDePessoalModel)->find($id)) {
             throw new PageNotFoundException('Requisição de pessoal não encontrada.');
         }
-        if ($data->status == RequisicaoDePessoalStatusEnum::DELETADA->value && self::getPermissionTipo()) {
+        if ($data->status == StatusEnum::DELETADA->value && self::getPermissionTipo()) {
             return $this->response->setStatusCode(403)->setJSON('Acesso negado para edição.');
         }
         $dropdown = [
             'dropdown_vazia' => ['' => 'selecione...'],
-            'requisicoes_confidenciais' => RequisicaoDePessoalConfidencialEnum::dropdown(),
-            'tipos_vaga' => RequisicaoDePessoalTipoVagaEnum::dropdown(),
-            'grupo_status' => RequisicaoDePessoalStatusEnum::dropdown(),
-            'estagios' => RequisicaoDePessoalEstagioEnum::dropdown(),
-            'regimes_contratacao' => GestaoDeVagaTipoVinculoEnum::dropdown(),
-            'justificativas_contratacao' => RequisicaoDePessoalJustificativaContratacaoEnum::dropdown(),
-//            'aprovadores' => RequisicaoDePessoalJustificativaContratacaoEnum::dropdown(),
+            'requisicoes_confidenciais' => ConfidencialEnum::dropdown(),
+            'tipos_vaga' => TipoVagaEnum::dropdown(),
+            'grupo_status' => StatusEnum::dropdown(),
+            'estagios' => EstagioEnum::dropdown(),
+            'regimes_contratacao' => TipoVinculoEnum::dropdown(),
+            'justificativas_contratacao' => JustificativaContratacaoEnum::dropdown(),
+//            'aprovadores' => JustificativaContratacaoEnum::dropdown(),
         ];
         $departamentos = (new EmpresaDepartamentoModel)
             ->where(['id_empresa' => session('id_empresa')])
@@ -355,7 +353,7 @@ class Home extends BaseController
             return $this->response->setStatusCode(403)->setJSON('Acesso negado para edição de status.');
         }
         if ($data = (new RequisicaoDePessoalModel)->find($id)) {
-            if ($data->status == RequisicaoDePessoalStatusEnum::DELETADA->value) {
+            if ($data->status == StatusEnum::DELETADA->value) {
                 return $this->response->setStatusCode(403)->setJSON('Acesso negado para edição de status.');
             }
             return $this->response->setJSON($data);

@@ -2,10 +2,10 @@
 
 namespace App\Controllers;
 
-use App\Enums\UsuarioEmpresaStatusEnum;
-use App\Enums\UsuarioTipoContaBancariaEnum;
-use App\Enums\UsuarioTipoPessoaEnum;
-use App\Enums\UsuarioTipoTelaInicialEnum;
+use App\Enums\Usuario\EmpresaStatusEnum;
+use App\Enums\Usuario\TipoContaBancariaEnum;
+use App\Enums\Usuario\TipoPessoaEnum;
+use App\Enums\Usuario\TipoTelaInicialEnum;
 use App\Libraries\Auth;
 use CodeIgniter\API\ResponseTrait;
 use CodeIgniter\HTTP\RedirectResponse;
@@ -27,10 +27,10 @@ class MeuPerfil extends BaseController
         }
         $data = [
             'auth' => $auth->user,
-            'empresasStatus' => UsuarioEmpresaStatusEnum::labels(),
-            'tiposTelaInicial' => UsuarioTipoTelaInicialEnum::dropdown(),
-            'tiposContaBancaria' => UsuarioTipoContaBancariaEnum::dropdown(),
-            'tiposPessoa' => UsuarioTipoPessoaEnum::dropdown(),
+            'empresasStatus' => EmpresaStatusEnum::labels(),
+            'tiposTelaInicial' => TipoTelaInicialEnum::dropdown(),
+            'tiposContaBancaria' => TipoContaBancariaEnum::dropdown(),
+            'tiposPessoa' => TipoPessoaEnum::dropdown(),
         ];
         return view('meu_perfil', $data);
     }

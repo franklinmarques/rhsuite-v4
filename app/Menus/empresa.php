@@ -57,11 +57,11 @@ return [
         'children' => [
             [
                 'title' => 'Modelos de Testes Online',
-                'url' => 'modelos-de-testes-online',
+                'url' => 'processos-seletivos/modelos-de-teste',
             ],
             [
                 'title' => 'E-mails de Apoio',
-                'url' => 'emails-de-apoio',
+                'url' => 'processos-seletivos/emails-de-apoio',
             ],
             [
                 'title' => 'Banco de Candidatos',

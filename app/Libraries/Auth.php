@@ -4,7 +4,7 @@ namespace App\Libraries;
 
 use App\Entities\AuthEntityInterface;
 use App\Entities\UsuarioEntity;
-use App\Enums\UsuarioStatusEnum;
+use App\Enums\Usuario\StatusEnum;
 use App\Models\AcessoSistemaModel;
 use App\Models\ArquivoTempModel;
 use App\Models\AuthModel;
@@ -107,7 +107,7 @@ class Auth
             $this->error = 'Empresa não encontrada';
             return false;
         }
-        if ($this->user->status == UsuarioStatusEnum::DESLIGADO->value || $this->company->status == UsuarioStatusEnum::DESLIGADO->value) {
+        if ($this->user->status == StatusEnum::DESLIGADO->value || $this->company->status == StatusEnum::DESLIGADO->value) {
             if ($this->user->id_empresa) {
                 $this->error = 'Acesso inativo temporariamente.<br/>Favor contatar o gestor da plataforma.<br/>E-mail: <a href="' . $this->company->email . '">' . $this->company->email . '</a>';
             } else {

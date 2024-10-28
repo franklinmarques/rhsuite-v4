@@ -62,6 +62,36 @@ $routes->group('', ['filter' => 'empresa'], static function ($routes) {
         });
     });
 
+    $routes->group('processos-seletivos', static function ($routes) {
+        $routes->group('modelos-de-teste', static function ($routes) {
+            $routes->get('/', 'ProcessosSeletivos\ModelosDeTesteOnLine::index', ['as' => 'processos_seletivos.modelos_de_teste.modelos']);
+            $routes->post('listar', 'ProcessosSeletivos\ModelosDeTesteOnLine::list', ['as' => 'processos_seletivos.modelos_de_teste.list']);
+            $routes->post('criar', 'ProcessosSeletivos\ModelosDeTesteOnLine::create', ['as' => 'processos_seletivos.modelos_de_teste.create']);
+            $routes->get('editar/(:num)', 'ProcessosSeletivos\ModelosDeTesteOnLine::edit/$1', ['as' => 'processos_seletivos.modelos_de_teste.edit']);
+            $routes->put('atualizar/(:num)', 'ProcessosSeletivos\ModelosDeTesteOnLine::update/$1', ['as' => 'processos_seletivos.modelos_de_teste.update']);
+            $routes->delete('excluir/(:num)', 'ProcessosSeletivos\ModelosDeTesteOnLine::delete/$1', ['as' => 'processos_seletivos.modelos_de_teste.delete']);
+        });
+        $routes->group('emails-de-apoio', static function ($routes) {
+            $routes->get('/', 'ProcessosSeletivos\EmailsDeApoio::index', ['as' => 'processos_seletivos.emails_de_apoio.modelos']);
+            $routes->post('listar', 'ProcessosSeletivos\EmailsDeApoio::list', ['as' => 'processos_seletivos.emails_de_apoio.list']);
+            $routes->post('criar', 'ProcessosSeletivos\EmailsDeApoio::create', ['as' => 'processos_seletivos.emails_de_apoio.create']);
+            $routes->get('editar/(:num)', 'ProcessosSeletivos\EmailsDeApoio::edit/$1', ['as' => 'processos_seletivos.emails_de_apoio.edit']);
+            $routes->put('atualizar/(:num)', 'ProcessosSeletivos\EmailsDeApoio::update/$1', ['as' => 'processos_seletivos.emails_de_apoio.update']);
+            $routes->delete('excluir/(:num)', 'ProcessosSeletivos\EmailsDeApoio::delete/$1', ['as' => 'processos_seletivos.emails_de_apoio.delete']);
+        });
+        $routes->group('questoes', static function ($routes) {
+            $routes->get('/', 'ProcessosSeletivos\ModelosDeTesteOnLine::index', ['as' => 'recrutamento.questoes']);
+            $routes->post('instrucoes', 'ProcessosSeletivos\ModelosDeTesteOnLine::list', ['as' => 'recrutamento.questoes.instrucoes']);
+            $routes->post('texto', 'ProcessosSeletivos\ModelosDeTesteOnLine::createCargo', ['as' => 'recrutamento.questoes.texto']);
+            $routes->get('eneagrama', 'ProcessosSeletivos\ModelosDeTesteOnLine::editCargo/$1', ['as' => 'recrutamento.questoes.eneagrama']);
+            $routes->get('jung', 'ProcessosSeletivos\ModelosDeTesteOnLine::editCargo/$1', ['as' => 'recrutamento.questoes.jung']);
+            $routes->get('lifo', 'ProcessosSeletivos\ModelosDeTesteOnLine::editCargo/$1', ['as' => 'recrutamento.questoes.lifo']);
+            $routes->get('entrevistas', 'ProcessosSeletivos\ModelosDeTesteOnLine::editCargo/$1', ['as' => 'recrutamento.questoes.entrevistas']);
+            $routes->get('preferencias', 'ProcessosSeletivos\ModelosDeTesteOnLine::editCargo/$1', ['as' => 'recrutamento.questoes.preferencias']);
+            $routes->get('imprimir', 'ProcessosSeletivos\ModelosDeTesteOnLine::editCargo/$1', ['as' => 'recrutamento.questoes.imprimir']);
+        });
+    });
+
     $routes->view('job-descriptor', 'manutencao');
 
     $routes->view('colaboradores', 'manutencao');

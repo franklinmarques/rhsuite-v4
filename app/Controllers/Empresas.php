@@ -4,9 +4,9 @@ namespace App\Controllers;
 
 use App\Cells\ActionCell;
 use App\Entities\UsuarioEntity;
-use App\Enums\UsuarioEmpresaStatusEnum;
-use App\Enums\UsuarioTipoEnum;
-use App\Enums\UsuarioTipoTelaInicialEnum;
+use App\Enums\Usuario\EmpresaStatusEnum;
+use App\Enums\Usuario\TipoEnum;
+use App\Enums\Usuario\TipoTelaInicialEnum;
 use App\Libraries\DataTables;
 use App\Models\UsuarioModel;
 use CodeIgniter\Exceptions\PageNotFoundException;
@@ -62,11 +62,11 @@ class Empresas extends BaseController
     public function new(): string
     {
         $empresa = new UsuarioEntity;
-        $empresa->tipo = UsuarioTipoEnum::EMPRESA->value;
+        $empresa->tipo = TipoEnum::EMPRESA->value;
         $data = [
             'empresa' => $empresa,
-            'status' => UsuarioEmpresaStatusEnum::dropdown(),
-            'tipos_tela_inicial' => UsuarioTipoTelaInicialEnum::dropdown(),
+            'status' => EmpresaStatusEnum::dropdown(),
+            'tipos_tela_inicial' => TipoTelaInicialEnum::dropdown(),
             'max_colaboradores' => (new UsuarioModel)->where('tipo', 'funcionario')->countAllResults(),
         ];
         return view('empresa_cadastro', $data);
@@ -77,8 +77,8 @@ class Empresas extends BaseController
         if ($empresa = (new UsuarioModel)->find($id)) {
             $data = [
                 'empresa' => $empresa,
-                'status' => UsuarioEmpresaStatusEnum::dropdown(),
-                'tipos_tela_inicial' => UsuarioTipoTelaInicialEnum::dropdown(),
+                'status' => EmpresaStatusEnum::dropdown(),
+                'tipos_tela_inicial' => TipoTelaInicialEnum::dropdown(),
                 'max_colaboradores' => (new UsuarioModel)->where('tipo', 'funcionario')->countAllResults(),
             ];
             return view('empresa_cadastro', $data);

@@ -3,7 +3,7 @@
 namespace App\Controllers;
 
 use App\Entities\Abcbr304ProcessoEntity;
-use App\Enums\DocumentoTipoCategoriaEnum;
+use App\Enums\DocumentoTipo\CategoriaEnum;
 use App\Libraries\DataTables;
 use App\Models\Abcbr304ProcessoModel;
 use CodeIgniter\Exceptions\PageNotFoundException;
@@ -26,7 +26,7 @@ class Backups extends BaseController
             ->getCompiledSelect();
         $output = (new DataTables)->query($sql);
         $data = [];
-        $categorias = DocumentoTipoCategoriaEnum::labels();
+        $categorias = CategoriaEnum::labels();
         foreach ($output->data as $row) {
             $data[] = [
                 $row->id,

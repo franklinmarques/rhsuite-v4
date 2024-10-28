@@ -4,7 +4,7 @@ namespace App\Controllers;
 
 use App\Cells\ActionCell;
 use App\Entities\BibliotecaEntity;
-use App\Enums\BibliotecaTipoEnum;
+use App\Enums\Biblioteca\TipoEnum;
 use App\Libraries\DataTables;
 use App\Models\BibliotecaModel;
 use App\Models\CategoriaModel;
@@ -55,7 +55,7 @@ class Biblioteca extends BaseController
     public function new(): string
     {
         return view('biblioteca_novo', [
-            'tipos' => BibliotecaTipoEnum::dropdown(),
+            'tipos' => TipoEnum::dropdown(),
             'categorias' => $this->getCategorias(),
         ]);
     }
@@ -63,7 +63,7 @@ class Biblioteca extends BaseController
     public function edit($id): ResponseInterface
     {
         if ($data = (new BibliotecaModel)->find($id)) {
-            $data->tipos = BibliotecaTipoEnum::dropdown();
+            $data->tipos = TipoEnum::dropdown();
             $data->categorias = $this->getCategorias();
             return $this->response->setJSON($data);
         }
