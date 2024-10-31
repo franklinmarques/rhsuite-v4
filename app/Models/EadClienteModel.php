@@ -12,7 +12,7 @@ use JetBrains\PhpStorm\ExpectedValues;
  * @method EadClienteEntity[]|array findAll(int $limit = 0, int $offset = 0)
  * @method EadClienteEntity|array|null|object first()
  */
-class EadClienteModel extends AuthModel implements AuthModelInterface
+class EadClienteModel extends AuthModel
 {
     use UploadTrait;
 

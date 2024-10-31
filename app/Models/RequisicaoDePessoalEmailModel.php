@@ -39,9 +39,9 @@ class RequisicaoDePessoalEmailModel extends Model
     protected $validationRules      = [
         'id_empresa' => ['is_natural_no_zero', 'max_length[11]'],
         'colaborador' => ['required', 'max_length[255]'],
-        'email' => ['required', 'max_length[255]'],
+        'email' => ['required', 'valid_email', 'max_length[255]'],
         'tipo_usuario' => ['required', 'integer', 'max_length[1]'],
-        'tipo_email' => ['integer', 'max_length[1]'],
+        'tipo_email' => ['permit_empty', 'integer', 'max_length[1]'],
     ];
     protected $validationMessages   = [];
     protected $skipValidation       = false;

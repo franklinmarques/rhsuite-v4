@@ -13,13 +13,15 @@ use JetBrains\PhpStorm\ArrayShape;
 use JetBrains\PhpStorm\ExpectedValues;
 use ReflectionException;
 
-class AuthModel extends Model
+abstract class AuthModel extends Model implements AuthModelInterface
 {
     protected $afterUpdate = ['updateSession'];
-    /**
-     * @var mixed|null
-     */
-    private mixed $errors = null;
+
+    abstract function getByCredentials(?string $email = null, ?string $password = null): object|array|null;
+
+    abstract function getBySession(): object|array|null;
+
+    abstract function getCompany(AuthEntityInterface $authEntity): UsuarioEntity|array|null;
 
     protected function updateSession(#[ArrayShape([
         'id' => 'int',
@@ -46,6 +48,40 @@ class AuthModel extends Model
             return $row;
         }
         if ($row = (new CandidatoModel)->getByCredentials($email, $password)) {
+            return $row;
+        }
+        return null;
+    }
+
+    public static function getUserByEmail(string $email): ?AuthEntityInterface
+    {
+        if ($row = (new UsuarioModel)->where('email', $email)->first()) {
+            return $row;
+        }
+        if ($row = (new RecrutamentoUsuarioModel)->where('email', $email)->first()) {
+            return $row;
+        }
+        if ($row = (new EadClienteModel)->where('email', $email)->first()) {
+            return $row;
+        }
+        if ($row = (new CandidatoModel)->where('email', $email)->first()) {
+            return $row;
+        }
+        return null;
+    }
+
+    public static function getUserByToken(string $token): ?AuthEntityInterface
+    {
+        if ($row = (new UsuarioModel)->where('token', $token)->first()) {
+            return $row;
+        }
+        if ($row = (new RecrutamentoUsuarioModel)->where('token', $token)->first()) {
+            return $row;
+        }
+        if ($row = (new EadClienteModel)->where('token', $token)->first()) {
+            return $row;
+        }
+        if ($row = (new CandidatoModel)->where('token', $token)->first()) {
             return $row;
         }
         return null;
@@ -80,16 +116,6 @@ class AuthModel extends Model
             CandidatoEntity::class => (new CandidatoModel)->getCompany($authEntity),
             default => null,
         };
-    }
-
-    public function getCompany(#[ExpectedValues([
-        CandidatoEntity::class,
-        EadClienteEntity::class,
-        RecrutamentoUsuarioEntity::class,
-        UsuarioEntity::class
-    ])] AuthEntityInterface $authEntity): array|UsuarioEntity|null
-    {
-        return (new UsuarioModel)->find($authEntity->id_empresa);
     }
 
     public function validate(#[ExpectedValues([

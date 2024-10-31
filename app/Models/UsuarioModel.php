@@ -11,7 +11,7 @@ use JetBrains\PhpStorm\ExpectedValues;
  * @method UsuarioEntity[]|array findAll(int $limit = 0, int $offset = 0)
  * @method UsuarioEntity|array|null|object first()
  */
-class UsuarioModel extends AuthModel implements AuthModelInterface
+class UsuarioModel extends AuthModel
 {
     use UploadTrait;
 

@@ -2,9 +2,6 @@
 
 namespace App\Entities;
 
-use App\Entities\Relations\UsuarioEmpresaTrait;
-use App\Libraries\Auth;
-use App\Libraries\Entity;
 use App\Models\RecrutamentoUsuarioModel;
 use CodeIgniter\HTTP\Files\UploadedFile;
 use CodeIgniter\I18n\Time;
@@ -55,10 +52,8 @@ use CodeIgniter\I18n\Time;
  * @property Time|null $created_at
  * @property Time|null $updated_at
  */
-class RecrutamentoUsuarioEntity extends Entity implements AuthEntityInterface
+class RecrutamentoUsuarioEntity extends AuthEntity
 {
-    use UsuarioEmpresaTrait;
-
     protected $datamap = [];
     protected $dates = ['created_at', 'updated_at'];
     protected $casts = [
@@ -109,10 +104,5 @@ class RecrutamentoUsuarioEntity extends Entity implements AuthEntityInterface
     public function model(): RecrutamentoUsuarioModel
     {
         return new RecrutamentoUsuarioModel;
-    }
-
-    public function setSenha(string $value): void
-    {
-        $this->attributes['senha'] = Auth::encryptPassword($value);
     }
 }

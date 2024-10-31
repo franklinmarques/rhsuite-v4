@@ -14,6 +14,7 @@
     }
 </style>
 <?= $this->endSection() ?>
+
 <?= $this->section('content') ?>
 <div style="width: 100%; max-width: 400px; margin: 0 auto;">
     <div style="text-align: center">
@@ -82,7 +83,7 @@
         </div>
         <div class="card-footer">
             <a class="link-underline link-underline-opacity-0 link-underline-opacity-100-hover"
-               href="<?php // url_to('esqueci_minha_senha') ?>">Esqueceu a
+               href="<?= url_to('esqueci_minha_senha') ?>">Esqueceu a
                 senha?</a>
         </div>
     </div>

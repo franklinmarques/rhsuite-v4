@@ -41,13 +41,13 @@ class AcessoSistemaModel extends Model
     // Validation
     protected $validationRules      = [
         'id_usuario' => ['required', 'is_natural_no_zero', 'max_length[11]'],
-        'tipo' => ['max_length[20]'],
+        'tipo' => ['permit_empty', 'max_length[20]'],
         'data_acesso' => ['required', 'valid_date'],
-        'data_atualizacao' => ['valid_date'],
-        'data_saida' => ['valid_date'],
-        'endereco_ip' => ['max_length[45]'],
-        'agente_usuario' => ['max_length[255]'],
-        'id_sessao' => ['max_length[128]'],
+        'data_atualizacao' => ['permit_empty', 'valid_date'],
+        'data_saida' => ['permit_empty', 'valid_date'],
+        'endereco_ip' => ['permit_empty', 'max_length[45]'],
+        'agente_usuario' => ['permit_empty', 'max_length[255]'],
+        'id_sessao' => ['permit_empty', 'max_length[128]'],
     ];
     protected $validationMessages   = [];
     protected $skipValidation       = false;

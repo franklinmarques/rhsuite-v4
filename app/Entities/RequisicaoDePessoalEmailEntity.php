@@ -27,6 +27,6 @@ class RequisicaoDePessoalEmailEntity extends Entity
         'colaborador' => 'string',
         'email' => 'string',
         'tipo_usuario' => 'int',
-        'tipo_email' => '?int',
+//        'tipo_email' => '?int',
     ];
 }

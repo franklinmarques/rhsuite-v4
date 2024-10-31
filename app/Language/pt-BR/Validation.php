@@ -2,6 +2,7 @@
 
 // override core en language system validation or define your own en language validation message
 return [
+    'string' => 'O campo {field} deve ser um texto válido.', // 'The {field} field must be a valid string.',
     'valid_cpf' => 'O campo {field} deve conter um CPF válido.',
     'valid_cnpj' => 'O campo {field} deve conter um CNPJ válido.',
     'valid_pis' => 'O campo {field} deve conter um PIS válido.',

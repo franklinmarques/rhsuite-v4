@@ -2,9 +2,6 @@
 
 namespace App\Entities;
 
-use App\Entities\Relations\UsuarioEmpresaTrait;
-use App\Libraries\Auth;
-use App\Libraries\Entity;
 use App\Models\EadClienteModel;
 use CodeIgniter\HTTP\Files\UploadedFile;
 use CodeIgniter\I18n\Time;
@@ -24,10 +21,8 @@ use CodeIgniter\I18n\Time;
  * @property Time|null $created_at
  * @property Time|null $updated_at
  */
-class EadClienteEntity extends Entity implements AuthEntityInterface
+class EadClienteEntity extends AuthEntity
 {
-    use UsuarioEmpresaTrait;
-
     protected $datamap = [];
     protected $dates = ['created_at', 'updated_at'];
     protected $casts = [
@@ -47,10 +42,5 @@ class EadClienteEntity extends Entity implements AuthEntityInterface
     public function model(): EadClienteModel
     {
         return new EadClienteModel;
-    }
-
-    public function setSenha(string $value): void
-    {
-        $this->attributes['senha'] = Auth::encryptPassword($value);
     }
 }

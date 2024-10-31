@@ -1,45 +1,99 @@
 <?= $this->extend('layout/guest') ?>
 
-<?= $this->section('content') ?>
+<?= $this->section('styles') ?>
+<style>
+    .btn {
+        border: var(--bs-border-width) solid #4d4e72;
+    }
+</style>
+<?= $this->endSection() ?>
 
+<?= $this->section('content') ?>
 <div style="width: 100%; max-width: 400px; margin: 0 auto;">
     <div style="text-align: center">
-        <img src="<?= base_url('images/cs.png') ?>"
+        <img src="<?= base_url('images/NOVOLOGOAME.png') ?>"
              style="width: auto; max-height: 100px; margin-bottom: 3%;" alt="">
-        <h4 style="color: var(--bs-default); text-shadow: 1px 1px 1px rgba(255,255,255,0.5);">
-            <strong>CYBER SECURITY</strong></h4>
+        <h5><strong>Sistema de Gestão Operacional</strong></h5>
     </div>
 </div>
 
-<div class="login-wrapper">
-    <div id="alert" style="margin: 10px auto;"></div>
+<div class="login-wrapper" x-data="{error: null, logged: null, onSubmit: false}">
+    <div id="alert" style="margin: 10px auto;">
+        <div class="alert alert-success" role="alert" x-show="logged">
+            <i class="fa fa-exclamation-circle"></i>
+            <span x-text="logged"></span>
+        </div>
+        <div class="alert alert-danger" role="alert" x-show="error">
+            <i class='fa fa-exclamation-triangle'></i>
+            <span x-text="error"></span>
+        </div>
+    </div>
 
     <div class="card border-secondary">
         <div class="card-header text-bg-default">
-            <h5> Recupere sua senha</h5>
+            <h5> Esqueci minha senha</h5>
         </div>
         <div class="card-body">
-            <form method="post" action="<?= base_url('forgot-password') ?>" autocomplete="off">
-                <div class="input-group input-group-lg mb-3">
-                    <span class="input-group-text" id="email-addon"><i class="fa fa-envelope"></i></span>
-                    <input type="text" name="email" class="form-control" placeholder="E-mail" aria-label="E-mail"
-                           aria-describedby="email-addon">
+            <form id="form" method="post" data-aviso="alert" class="ajax-simple" @submit.prevent="ajaxForm($el, $data)"
+                  action="<?= url_to('solicitar_nova_senha') ?>" autocomplete="off">
+                <div class="input-group mb-3">
+                    <span class="input-group-text" id="email-addon"><i class="fa fa-user"></i></span>
+                    <div class="form-floating">
+                        <input type="text" name="email" id="email" class="form-control" placeholder="E-mail"
+                               aria-label="E-mail" aria-describedby="email-addon" autocomplete="off">
+                        <label for="email">E-mail</label>
+                    </div>
                 </div>
-
                 <div class="form-group">
                     <div class="controls">
-                        <button type="submit" id="btnLogin" class="btn btn-default form-control">Recuperar</button>
+                        <button id="btnLogin" class="btn btn-default form-control" :disabled="onSubmit">
+                            <span class="spinner-border spinner-border-sm" role="status" x-show="onSubmit">
+                                <span class="visually-hidden">Carregando...</span>
+                            </span> Recuperar
+                        </button>
                     </div>
                 </div>
             </form>
-            <!-- END Login Form -->
-            <hr style="margin-top: 10px; margin-bottom: 10px;"/>
-            <p class="clearfix">
-                <a href="<?= base_url('login') ?>" style="color: var(--bs-default);"><i
-                        class="fa fa-arrow-left"></i> Entrar
-                    no portal</a>
-            </p>
+        </div>
+        <div class="card-footer">
+            <a class="link-underline link-underline-opacity-0 link-underline-opacity-100-hover"
+               href="<?= url_to('login') ?>"><i class="fa fa-arrow-left"></i> Entrar no portal</a>
         </div>
     </div>
 </div>
+<?= $this->endSection() ?>
+
+<?= $this->section('scripts') ?>
+<script type="module">
+    let aviso = $('#alert');
+
+    window.ajaxForm = (form, params) => {
+        $.ajax({
+            url: form.action,
+            type: 'POST',
+            dataType: 'json',
+            data: $(form).serialize(),
+            global: false,
+            beforeSend: () => {
+                $('html, body').animate({scrollTop: 0}, 1500);
+                aviso.slideDown();
+                params.onSubmit = true;
+                params.error = params.logged = null;
+            },
+            success: data => {
+                aviso.fadeIn('slow', () => {
+                    params.logged = data.message;
+                });
+            },
+            error: jqXHR => {
+                aviso.fadeIn('slow', () => {
+                    params.error = jqXHR.responseJSON.error;
+                });
+            },
+            complete: () => {
+                params.onSubmit = false;
+            }
+        })
+    }
+</script>
 <?= $this->endSection() ?>

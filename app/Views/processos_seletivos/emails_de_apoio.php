@@ -63,7 +63,7 @@
                         <div class="invalid-feedback"></div>
                     </div>
                     <div class="col-12 mb-3">
-                        <label for="tipo_email" class="form-label">Tipo de e-mail <i class="text-danger">*</i></label>
+                        <label for="tipo_email" class="form-label">Tipo de e-mail</label>
                         <?= form_dropdown('tipo_email', $tiposEmail, '', 'id="tipo_email" class="form-select"') ?>
                         <div class="invalid-feedback"></div>
                     </div>
@@ -169,10 +169,14 @@
                 clearErrors('#form_email_de_apoio');
                 $('#btnSaveEmailDeApoio').text('Salvando...');
             },
-            success: json => {
-                toastSuccess(json?.message);
-                modalEmailDeApoio.hide();
-                tableEmailsDeApoio.draw();
+            success: (json, textStatus) => {
+                if (textStatus === 'nocontent') {
+                    toastInfo('Não há alterações a serem salvas.');
+                } else {
+                    toastSuccess(json?.message);
+                    modalEmailDeApoio.hide();
+                    tableEmailsDeApoio.draw();
+                }
             },
             error: event => {
                 showErrors('#form_email_de_apoio', event);

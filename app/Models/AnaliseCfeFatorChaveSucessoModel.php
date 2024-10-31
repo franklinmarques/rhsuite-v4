@@ -38,10 +38,10 @@ class AnaliseCfeFatorChaveSucessoModel extends Model
     // Validation
     protected $validationRules      = [
         'id_analise' => ['required', 'is_natural_no_zero', 'max_length[11]'],
-        'fator_chave' => ['required'],
-        'peso' => ['integer', 'max_length[3]'],
-        'impacto' => ['integer', 'max_length[1]'],
-        'resultado' => ['integer', 'max_length[3]'],
+        'fator_chave' => ['required', 'string'],
+        'peso' => ['permit_empty', 'integer', 'max_length[3]'],
+        'impacto' => ['permit_empty', 'integer', 'max_length[1]'],
+        'resultado' => ['permit_empty', 'integer', 'max_length[3]'],
     ];
     protected $validationMessages   = [];
     protected $skipValidation       = false;

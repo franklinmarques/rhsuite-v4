@@ -167,10 +167,14 @@
                 clearErrors('#form_teste');
                 $('#btnSaveTeste').text('Salvando...');
             },
-            success: json => {
-                toastSuccess(json?.message);
-                modalTeste.hide();
-                tableTestes.draw();
+            success: (json, textStatus) => {
+                if (textStatus === 'nocontent') {
+                    toastInfo('Não há alterações a serem salvas.');
+                } else {
+                    toastSuccess(json?.message);
+                    modalTeste.hide();
+                    tableTestes.draw();
+                }
             },
             error: event => {
                 showErrors('#form_teste', event);

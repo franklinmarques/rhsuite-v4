@@ -41,7 +41,7 @@ class AnaliseAdlModel extends Model
         'nome' => ['required', 'string', 'max_length[255]'],
         'data' => ['required', 'valid_date'],
         'tipo' => ['required', 'exact_length[1]'],
-        'descricao' => [],
+        'descricao' => ['permit_empty', 'string'],
     ];
     protected $validationMessages   = [];
     protected $skipValidation       = false;

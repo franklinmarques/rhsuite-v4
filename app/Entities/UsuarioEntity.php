@@ -2,14 +2,11 @@
 
 namespace App\Entities;
 
-use App\Entities\Relations\UsuarioEmpresaTrait;
-use App\Libraries\Auth;
 use App\Models\EmpresaAreaModel;
 use App\Models\EmpresaCargoModel;
 use App\Models\EmpresaDepartamentoModel;
 use App\Models\EmpresaFuncaoModel;
 use App\Models\EmpresaSetorModel;
-use App\Libraries\Entity;
 use App\Models\UsuarioModel;
 use CodeIgniter\HTTP\Files\UploadedFile;
 use CodeIgniter\I18n\Time;
@@ -119,10 +116,8 @@ use CodeIgniter\I18n\Time;
  * @property-read EmpresaFuncaoEntity|array|null $funcao_entity
  * @property-read EmpresaSetorEntity|array|null $setor_entity
  */
-class UsuarioEntity extends Entity implements AuthEntityInterface
+class UsuarioEntity extends AuthEntity
 {
-    use UsuarioEmpresaTrait;
-
     protected $datamap = [
         'nome_area' => 'area',
         'nome_cargo' => 'cargo',
@@ -228,11 +223,6 @@ class UsuarioEntity extends Entity implements AuthEntityInterface
     public function model(): UsuarioModel
     {
         return new UsuarioModel;
-    }
-
-    public function setSenha(string $value): void
-    {
-        $this->attributes['senha'] = Auth::encryptPassword($value);
     }
 
     /**

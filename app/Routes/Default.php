@@ -13,8 +13,8 @@ $routes->group('login', static function ($routes) {
 });
 
 $routes->group('esqueci-minha-senha', static function ($routes) {
-    $routes->get('/', 'EsqueciMinhaSenha::index');
-    $routes->post('/', 'EsqueciMinhaSenha::solicitarNovaSenha');
+    $routes->get('/', 'EsqueciMinhaSenha::index', ['as' => 'esqueci_minha_senha']);
+    $routes->post('/', 'EsqueciMinhaSenha::solicitarNovaSenha', ['as' => 'solicitar_nova_senha']);
 });
 
 $routes->post('restaurar-sessao', 'Home::restaurarSessao', ['as' => 'restaurar-sessao']);

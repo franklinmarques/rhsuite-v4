@@ -11,8 +11,8 @@ use App\Models\UsuarioModel;
  */
 trait UsuarioEmpresaTrait
 {
-    public function getEmpresa(): UsuarioEntity|array|null
+    public function getEmpresa(): UsuarioEntity|null
     {
-        return $this->id_empresa ? (new UsuarioModel)->find($this->id_empresa) : null;
+        return $this->attributes['id_empresa'] ? (new UsuarioModel)->find($this->attributes['id_empresa']) : null;
     }
 }

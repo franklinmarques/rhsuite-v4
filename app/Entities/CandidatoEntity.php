@@ -2,9 +2,6 @@
 
 namespace App\Entities;
 
-use App\Entities\Relations\UsuarioEmpresaTrait;
-use App\Libraries\Auth;
-use App\Libraries\Entity;
 use App\Models\CandidatoModel;
 use CodeIgniter\HTTP\Files\UploadedFile;
 use CodeIgniter\I18n\Time;
@@ -45,10 +42,8 @@ use CodeIgniter\I18n\Time;
  * @property Time|null $created_at
  * @property Time|null $updated_at
  */
-class CandidatoEntity extends Entity implements AuthEntityInterface
+class CandidatoEntity extends AuthEntity
 {
-    use UsuarioEmpresaTrait;
-
     protected $datamap = [];
     protected $dates = ['created_at', 'updated_at'];
     protected $casts = [
@@ -89,10 +84,5 @@ class CandidatoEntity extends Entity implements AuthEntityInterface
     public function model(): CandidatoModel
     {
         return new CandidatoModel;
-    }
-
-    public function setSenha(string $value): void
-    {
-        $this->attributes['senha'] = Auth::encryptPassword($value);
     }
 }

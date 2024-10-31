@@ -12,7 +12,7 @@ use JetBrains\PhpStorm\ExpectedValues;
  * @method RecrutamentoUsuarioEntity[]|array findAll(int $limit = 0, int $offset = 0)
  * @method RecrutamentoUsuarioEntity|array|null|object first()
  */
-class RecrutamentoUsuarioModel extends AuthModel implements AuthModelInterface
+class RecrutamentoUsuarioModel extends AuthModel
 {
     use UploadTrait;
 

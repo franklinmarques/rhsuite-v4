@@ -39,13 +39,13 @@ class Abcbr304PaginaVisitadaModel extends Model
 
     // Validation
     protected $validationRules      = [
-        'id_empresa' => ['is_natural_no_zero', 'max_length[11]'],
+        'id_empresa' => ['permit_empty', 'is_natural_no_zero', 'max_length[11]'],
         'id_usuario' => ['required', 'is_natural_no_zero', 'max_length[11]'],
         'nome_usuario' => ['required', 'string', 'max_length[255]'],
         'tipo_usuario' => ['required', 'max_length[255]'],
         'url_pagina' => ['required', 'max_length[255]'],
         'data_hora_acesso' => ['required', 'valid_date'],
-        'data_hora_atualizacao' => ['valid_date'],
+        'data_hora_atualizacao' => ['permit_empty', 'valid_date'],
     ];
     protected $validationMessages   = [];
     protected $skipValidation       = false;

@@ -69,7 +69,7 @@ return [
             ],
             [
                 'title' => 'Gerenciar Vagas Publicadas',
-                'url' => 'vagas-publicadas',
+                'url' => 'gestao-de-vagas',
             ],
             [
                 'title' => 'Visualizar Vagas Publicadas',
@@ -77,7 +77,7 @@ return [
             ],
             [
                 'title' => 'Gerenciar Fontes/Aprovadores',
-                'url' => 'fontes-aprovadores',
+                'url' => 'processos-seletivos/fontes-aprovadores',
             ],
             [
                 'title' => 'Relatórios de Gestão',
@@ -85,7 +85,7 @@ return [
             ],
             [
                 'title' => 'Texto de E-mail de Apoio',
-                'url' => 'texto-de-email-de-apoio',
+                'url' => 'processos-seletivos/textos-de-emails-de-apoio',
             ],
         ],
     ],

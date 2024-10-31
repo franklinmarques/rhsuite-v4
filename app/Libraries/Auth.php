@@ -44,7 +44,7 @@ class Auth
         }
     }
 
-    public static function encryptPassword(#[SensitiveParameter] string $humanPassword = ''): ?string
+    public static function encryptPassword(#[SensitiveParameter] ?string $humanPassword = ''): ?string
     {
         return strlen($humanPassword) > 0 ? md5(self::$salt . $humanPassword) : null;
     }

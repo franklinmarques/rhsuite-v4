@@ -90,6 +90,40 @@ $routes->group('', ['filter' => 'empresa'], static function ($routes) {
             $routes->get('preferencias', 'ProcessosSeletivos\ModelosDeTesteOnLine::editCargo/$1', ['as' => 'recrutamento.questoes.preferencias']);
             $routes->get('imprimir', 'ProcessosSeletivos\ModelosDeTesteOnLine::editCargo/$1', ['as' => 'recrutamento.questoes.imprimir']);
         });
+        $routes->group('fontes-aprovadores', static function ($routes) {
+            $routes->get('/', 'ProcessosSeletivos\FontesAprovadores::index', ['as' => 'processos_seletivos.fontes_aprovadores']);
+            $routes->post('listar-fontes', 'ProcessosSeletivos\FontesAprovadores::listFontes', ['as' => 'processos_seletivos.fontes_aprovadores.list_fontes']);
+            $routes->post('listar-aprovadores', 'ProcessosSeletivos\FontesAprovadores::listAprovadores', ['as' => 'processos_seletivos.fontes_aprovadores.list_aprovadores']);
+            $routes->post('criar-fonte', 'ProcessosSeletivos\FontesAprovadores::createFonte', ['as' => 'processos_seletivos.fontes_aprovadores.create_fonte']);
+            $routes->get('editar-fonte/(:num)', 'ProcessosSeletivos\FontesAprovadores::editFonte/$1', ['as' => 'processos_seletivos.fontes_aprovadores.edit_fonte']);
+            $routes->put('atualizar-fonte/(:num)', 'ProcessosSeletivos\FontesAprovadores::updateFonte/$1', ['as' => 'processos_seletivos.fontes_aprovadores.update_fonte']);
+            $routes->delete('excluir-fonte/(:num)', 'ProcessosSeletivos\FontesAprovadores::deleteFonte/$1', ['as' => 'processos_seletivos.fontes_aprovadores.delete_fonte']);
+            $routes->get('novo-aprovador', 'ProcessosSeletivos\FontesAprovadores::newAprovador', ['as' => 'processos_seletivos.fontes_aprovadores.new_aprovador']);
+            $routes->get('buscar-aprovadores', 'ProcessosSeletivos\FontesAprovadores::searchAprovadores', ['as' => 'processos_seletivos.fontes_aprovadores.search_aprovadores']);
+            $routes->post('criar-aprovador', 'ProcessosSeletivos\FontesAprovadores::createAprovador', ['as' => 'processos_seletivos.fontes_aprovadores.create_aprovador']);
+            $routes->delete('excluir-aprovador/(:num)', 'ProcessosSeletivos\FontesAprovadores::deleteAprovador/$1', ['as' => 'processos_seletivos.fontes_aprovadores.delete_aprovador']);
+        });
+
+        $routes->group('textos-de-emails-de-apoio', static function ($routes) {
+            $routes->get('/', 'ProcessosSeletivos\TextosDeEmailsDeApoio::index', ['as' => 'processos_seletivos.textos_emails_de_apoio.modelos']);
+            $routes->post('listar', 'ProcessosSeletivos\TextosDeEmailsDeApoio::list', ['as' => 'processos_seletivos.textos_emails_de_apoio.list']);
+            $routes->post('criar', 'ProcessosSeletivos\TextosDeEmailsDeApoio::create', ['as' => 'processos_seletivos.textos_emails_de_apoio.create']);
+            $routes->get('editar/(:num)', 'ProcessosSeletivos\TextosDeEmailsDeApoio::edit/$1', ['as' => 'processos_seletivos.textos_emails_de_apoio.edit']);
+            $routes->put('atualizar/(:num)', 'ProcessosSeletivos\TextosDeEmailsDeApoio::update/$1', ['as' => 'processos_seletivos.textos_emails_de_apoio.update']);
+            $routes->delete('excluir/(:num)', 'ProcessosSeletivos\TextosDeEmailsDeApoio::delete/$1', ['as' => 'processos_seletivos.textos_emails_de_apoio.delete']);
+        });
+    });
+
+    $routes->group('gestao-de-vagas', static function ($routes) {
+        $routes->get('/', 'GestaoDeVagas::index', ['as' => 'gestao_de_vagas.modelos']);
+        $routes->post('listar', 'GestaoDeVagas::list', ['as' => 'gestao_de_vagas.list']);
+        $routes->get('nova', 'GestaoDeVagas::new', ['as' => 'gestao_de_vagas.new']);
+        $routes->post('criar', 'GestaoDeVagas::create', ['as' => 'gestao_de_vagas.create']);
+        $routes->get('editar/(:num)', 'GestaoDeVagas::edit/$1', ['as' => 'gestao_de_vagas.edit']);
+        $routes->get('buscar-funcoes', 'GestaoDeVagas::searchFuncoes', ['as' => 'gestao_de_vagas.search_funcoes']);
+        $routes->get('buscar-cidades', 'GestaoDeVagas::searchCidades', ['as' => 'gestao_de_vagas.search_cidades']);
+        $routes->put('atualizar/(:num)', 'GestaoDeVagas::update/$1', ['as' => 'gestao_de_vagas.update']);
+        $routes->delete('excluir/(:num)', 'GestaoDeVagas::delete/$1', ['as' => 'gestao_de_vagas.delete']);
     });
 
     $routes->view('job-descriptor', 'manutencao');

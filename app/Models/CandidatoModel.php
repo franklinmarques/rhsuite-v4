@@ -12,7 +12,7 @@ use JetBrains\PhpStorm\ExpectedValues;
  * @method CandidatoEntity[]|array findAll(int $limit = 0, int $offset = 0)
  * @method CandidatoEntity|array|null|object first()
  */
-class CandidatoModel extends AuthModel implements AuthModelInterface
+class CandidatoModel extends AuthModel
 {
     use UploadTrait;
 
