@@ -34,11 +34,11 @@
     <div id="alert" style="margin: 10px auto;">
         <div class="alert alert-success" role="alert" x-show="logged">
             <i class="fa fa-exclamation-circle"></i>
-            <span x-text="logged"></span>
+            <span x-html="logged"></span>
         </div>
         <div class="alert alert-danger" role="alert" x-show="error">
             <i class='fa fa-exclamation-triangle'></i>
-            <span x-text="error"><?= $erro ?></span>
+            <span x-html="error"><?= $erro ?></span>
         </div>
     </div>
 
@@ -120,17 +120,21 @@
                 params.error = params.logged = null;
             },
             success: data => {
+                params.logged = data.message;
                 aviso.fadeIn('slow', () => {
-                    params.logged = data.message;
-                    window.location = data.redirect;
+                    setTimeout(() => {
+                        window.location = data.redirect
+                    }, 2000)
                 });
             },
             error: jqXHR => {
                 aviso.fadeIn('slow', () => {
-                    params.error = jqXHR.responseJSON.error;
+                    if (jqXHR.status === 422) {
+                        params.error = Object.values(jqXHR.responseJSON.error).join('<br>');
+                    } else {
+                        params.error = jqXHR.responseJSON.error;
+                    }
                 });
-            },
-            complete: () => {
                 params.onSubmit = false;
             }
         })

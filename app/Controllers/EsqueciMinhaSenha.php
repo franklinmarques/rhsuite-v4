@@ -32,6 +32,9 @@ class EsqueciMinhaSenha extends BaseController
             return $this->response->setStatusCode(401)->setJSON(['error' => 'Usuário de e-mail não encontrado.']);
         }
         $user->refreshToken();
+        if (!$user->model()->save($user)) {
+            return $this->response->setJSON(['message' => $user->model()->errors()]);
+        }
         $nome = in_array($user->tipo, ['administrador', 'empresa']) ? $user->tipo : $user->nome;
         $nomeEmpresa = $user->empresa->nome ?? getenv('app.name');
         $saudacao = $user->sexo == 'M' ? 'Prezado' : ($user->sexo == 'F' ? 'Prezada' : 'Prezado(a)');

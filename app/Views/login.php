@@ -28,11 +28,11 @@
     <div id="alert" style="margin: 10px auto;">
         <div class="alert alert-success" role="alert" x-show="logged">
             <i class="fa fa-exclamation-circle"></i>
-            <span x-text="logged"></span>
+            <span x-html="logged"></span>
         </div>
         <div class="alert alert-danger" role="alert" x-show="error">
             <i class='fa fa-exclamation-triangle'></i>
-            <span x-text="error"></span>
+            <span x-html="error"></span>
         </div>
     </div>
 

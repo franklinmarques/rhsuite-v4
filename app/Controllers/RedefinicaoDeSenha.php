@@ -18,7 +18,7 @@ class RedefinicaoDeSenha extends BaseController
         ];
         if ($user = AuthModel::getUserByToken($data['token'] ?? '')) {
             $data['email'] = $user->email;
-            return view('redefinicao_de_Senha', $data);
+            return view('redefinicao_de_senha', $data);
         }
         $this->response->setStatusCode(ResponseInterface::HTTP_UNAUTHORIZED);
         if (is_null($data['token'])) {
@@ -57,13 +57,13 @@ class RedefinicaoDeSenha extends BaseController
             'confirmacao_nova_senha' => [
                 'rules' => 'required|matches[nova_senha]',
                 'errors' => [
-                    'required' => 'A confirmação de nova senha é obrigatório.',
-                    'valid_email' => 'A confirmação de nova senha não coincide com a nova senha.',
+                    'required' => 'A confirmação de nova senha é obrigatória.',
+                    'matches' => 'Os campos de senha não coincidem.',
                 ],
             ],
         ];
         if (!$this->validate($rules)) {
-            return $this->response->setStatusCode(400)->setJSON(['error' => $this->validator->listErrors()]);
+            return $this->response->setStatusCode(422)->setJSON(['error' => $this->validator->getErrors()]);
         }
         $userEmail = AuthModel::getUserByEmail($email);
         if (is_null($userEmail)) {
@@ -72,7 +72,7 @@ class RedefinicaoDeSenha extends BaseController
         $userToken = AuthModel::getUserByToken($token);
         if (is_null($userToken)) {
             return $this->response->setStatusCode(401)->setJSON(['error' => 'Token de acesso não encontrado.']);
-        } elseif ($userToken !== $userEmail) {
+        } elseif ($userToken->token !== $userEmail->token) {
             return $this->response->setStatusCode(401)->setJSON(['error' => 'Token de acesso inválido.']);
         }
         $userEmail->setSenha($novaSenha);
