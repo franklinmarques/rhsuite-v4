@@ -21,7 +21,7 @@ return [
             ],
             [
                 'title' => 'Gestão de Processos',
-                'url' => 'lista-de-pendencias',
+                'url' => 'processos-atividades',
             ],
         ],
     ],

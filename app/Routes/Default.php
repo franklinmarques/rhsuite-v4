@@ -16,6 +16,10 @@ $routes->group('esqueci-minha-senha', static function ($routes) {
     $routes->get('/', 'EsqueciMinhaSenha::index', ['as' => 'esqueci_minha_senha']);
     $routes->post('/', 'EsqueciMinhaSenha::solicitarNovaSenha', ['as' => 'solicitar_nova_senha']);
 });
+$routes->group('redefinicao-de-senha', static function ($routes) {
+    $routes->get('/', 'RedefinicaoDeSenha::index', ['as' => 'redefinicao_de_senha']);
+    $routes->post('/', 'RedefinicaoDeSenha::confirmar', ['as' => 'redefinir_senha']);
+});
 
 $routes->post('restaurar-sessao', 'Home::restaurarSessao', ['as' => 'restaurar-sessao']);
 $routes->get('desconectar', 'Home::desconectar', ['as' => 'logout']);

@@ -17,7 +17,6 @@ class EsqueciMinhaSenha extends BaseController
         $email = $this->request->getPost('email');
         $rules = [
             'email' => [
-                'label' => 'E-mail',
                 'rules' => 'required|valid_email',
                 'errors' => [
                     'required' => 'O e-mail é obrigatório.',
@@ -34,20 +33,19 @@ class EsqueciMinhaSenha extends BaseController
         }
         $user->refreshToken();
         $nome = in_array($user->tipo, ['administrador', 'empresa']) ? $user->tipo : $user->nome;
-        $urlRedefinicaoSenha = site_url('redefinicao_senha/?token=' . $user->token);
-        $mensagem = "<p style='text-align: center;'>
-                        <h1>AME</h1>
-                    </p>
-                    <hr/>
-                    <p>Prezado(a) $nome,</p>
-                    <p>Para alterar sua senha, acesso o endereço abaixo</p>
-                    <p><a href='$urlRedefinicaoSenha'>$urlRedefinicaoSenha</a></p>
-                    <p>Caso não tenha solicitado a alteração de senha, ignore este e-mail.</p>";
+        $nomeEmpresa = $user->empresa->nome ?? getenv('app.name');
+        $saudacao = $user->sexo == 'M' ? 'Prezado' : ($user->sexo == 'F' ? 'Prezada' : 'Prezado(a)');
+        $urlRedefinicaoSenha = url_to('redefinicao_de_senha') . '?token=' . $user->token;
         $emailService = (new Email)
             ->setFrom(getenv('app.mail.system'), getenv('app.name'))
             ->setTo($email)
-            ->setSubject(($user->empresa->nome ?? getenv('app.name')) . ' - Redefinição de senha')
-            ->setMessage($mensagem)
+            ->setSubject("$nomeEmpresa - Redefinição de senha")
+            ->setMessage(view('email_redefinicao_de_senha', [
+                'nomeEmpresa' => $nomeEmpresa,
+                'nome' => $nome,
+                'saudacao' => $saudacao,
+                'urlRedefinicaoSenha' => $urlRedefinicaoSenha,
+            ]))
             ->setMailType('html');
         if (!$emailService->send()) {
             return $this->response->setStatusCode(500)->setJSON(['error' => $emailService->printDebugger()]);

@@ -10,7 +10,7 @@ $routes->group('', ['filter' => 'empresa'], static function ($routes) {
 
     // Scheduler-Atividades
     $routes->view('scheduler-atividades', 'manutencao');
-    $routes->view('lista-de-pendencias', 'manutencao');
+    $routes->view('processos-atividades', 'manutencao');
 
     // Estrutura Organizacional
     $routes->group('departamentos-areas-setores', static function ($routes) {
