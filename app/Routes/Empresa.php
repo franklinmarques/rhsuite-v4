@@ -8,6 +8,11 @@ use CodeIgniter\Router\RouteCollection;
 
 $routes->group('', ['filter' => 'empresa'], static function ($routes) {
 
+    // Scheduler-Atividades
+    $routes->view('scheduler-atividades', 'manutencao');
+    $routes->view('lista-de-pendencias', 'manutencao');
+
+    // Estrutura Organizacional
     $routes->group('departamentos-areas-setores', static function ($routes) {
         $routes->get('/', 'DepartamentosAreasSetores::index', ['as' => 'departamentos_areas_setores']);
         $routes->post('listar', 'DepartamentosAreasSetores::list', ['as' => 'departamentos_areas_setores.list']);
@@ -27,6 +32,7 @@ $routes->group('', ['filter' => 'empresa'], static function ($routes) {
         $routes->delete('excluir-setor/(:num)', 'DepartamentosAreasSetores::deleteSetor/$1', ['as' => 'departamentos_areas_setores.delete_setor']);
     });
 
+    // Cargos-Funções
     $routes->group('cargos-funcoes', static function ($routes) {
         $routes->get('/', 'CargosFuncoes::index', ['as' => 'cargos_funcoes']);
         $routes->post('listar', 'CargosFuncoes::list', ['as' => 'cargos_funcoes.list']);
@@ -41,6 +47,7 @@ $routes->group('', ['filter' => 'empresa'], static function ($routes) {
         $routes->delete('excluir-funcao/(:num)', 'CargosFuncoes::deleteFuncao/$1', ['as' => 'cargos_funcoes.delete_funcao']);
     });
 
+    // Requisições de Pessoal
     $routes->group('requisicoes-de-pessoal', ['namespace' => 'App\Controllers\RequisicoesDePessoal'], static function ($routes) {
         $routes->get('/', 'Home::index', ['as' => 'requisicoes_de_pessoal']);
         $routes->post('listar', 'Home::list', ['as' => 'requisicoes_de_pessoal.list']);
@@ -62,14 +69,15 @@ $routes->group('', ['filter' => 'empresa'], static function ($routes) {
         });
     });
 
+    // Processos Seletivos
     $routes->group('processos-seletivos', static function ($routes) {
         $routes->group('modelos-de-teste', static function ($routes) {
-            $routes->get('/', 'ProcessosSeletivos\ModelosDeTesteOnLine::index', ['as' => 'processos_seletivos.modelos_de_teste.modelos']);
-            $routes->post('listar', 'ProcessosSeletivos\ModelosDeTesteOnLine::list', ['as' => 'processos_seletivos.modelos_de_teste.list']);
-            $routes->post('criar', 'ProcessosSeletivos\ModelosDeTesteOnLine::create', ['as' => 'processos_seletivos.modelos_de_teste.create']);
-            $routes->get('editar/(:num)', 'ProcessosSeletivos\ModelosDeTesteOnLine::edit/$1', ['as' => 'processos_seletivos.modelos_de_teste.edit']);
-            $routes->put('atualizar/(:num)', 'ProcessosSeletivos\ModelosDeTesteOnLine::update/$1', ['as' => 'processos_seletivos.modelos_de_teste.update']);
-            $routes->delete('excluir/(:num)', 'ProcessosSeletivos\ModelosDeTesteOnLine::delete/$1', ['as' => 'processos_seletivos.modelos_de_teste.delete']);
+            $routes->get('/', 'ProcessosSeletivos\ModelosDeTesteOnline::index', ['as' => 'processos_seletivos.modelos_de_teste']);
+            $routes->post('listar', 'ProcessosSeletivos\ModelosDeTesteOnline::list', ['as' => 'processos_seletivos.modelos_de_teste.list']);
+            $routes->post('criar', 'ProcessosSeletivos\ModelosDeTesteOnline::create', ['as' => 'processos_seletivos.modelos_de_teste.create']);
+            $routes->get('editar/(:num)', 'ProcessosSeletivos\ModelosDeTesteOnline::edit/$1', ['as' => 'processos_seletivos.modelos_de_teste.edit']);
+            $routes->put('atualizar/(:num)', 'ProcessosSeletivos\ModelosDeTesteOnline::update/$1', ['as' => 'processos_seletivos.modelos_de_teste.update']);
+            $routes->delete('excluir/(:num)', 'ProcessosSeletivos\ModelosDeTesteOnline::delete/$1', ['as' => 'processos_seletivos.modelos_de_teste.delete']);
         });
         $routes->group('emails-de-apoio', static function ($routes) {
             $routes->get('/', 'ProcessosSeletivos\EmailsDeApoio::index', ['as' => 'processos_seletivos.emails_de_apoio.modelos']);
@@ -80,15 +88,15 @@ $routes->group('', ['filter' => 'empresa'], static function ($routes) {
             $routes->delete('excluir/(:num)', 'ProcessosSeletivos\EmailsDeApoio::delete/$1', ['as' => 'processos_seletivos.emails_de_apoio.delete']);
         });
         $routes->group('questoes', static function ($routes) {
-            $routes->get('/', 'ProcessosSeletivos\ModelosDeTesteOnLine::index', ['as' => 'recrutamento.questoes']);
-            $routes->post('instrucoes', 'ProcessosSeletivos\ModelosDeTesteOnLine::list', ['as' => 'recrutamento.questoes.instrucoes']);
-            $routes->post('texto', 'ProcessosSeletivos\ModelosDeTesteOnLine::createCargo', ['as' => 'recrutamento.questoes.texto']);
-            $routes->get('eneagrama', 'ProcessosSeletivos\ModelosDeTesteOnLine::editCargo/$1', ['as' => 'recrutamento.questoes.eneagrama']);
-            $routes->get('jung', 'ProcessosSeletivos\ModelosDeTesteOnLine::editCargo/$1', ['as' => 'recrutamento.questoes.jung']);
-            $routes->get('lifo', 'ProcessosSeletivos\ModelosDeTesteOnLine::editCargo/$1', ['as' => 'recrutamento.questoes.lifo']);
-            $routes->get('entrevistas', 'ProcessosSeletivos\ModelosDeTesteOnLine::editCargo/$1', ['as' => 'recrutamento.questoes.entrevistas']);
-            $routes->get('preferencias', 'ProcessosSeletivos\ModelosDeTesteOnLine::editCargo/$1', ['as' => 'recrutamento.questoes.preferencias']);
-            $routes->get('imprimir', 'ProcessosSeletivos\ModelosDeTesteOnLine::editCargo/$1', ['as' => 'recrutamento.questoes.imprimir']);
+            $routes->get('/', 'ProcessosSeletivos\ModelosDeTesteOnline::index', ['as' => 'recrutamento.questoes']);
+            $routes->post('instrucoes', 'ProcessosSeletivos\ModelosDeTesteOnline::list', ['as' => 'recrutamento.questoes.instrucoes']);
+            $routes->post('texto', 'ProcessosSeletivos\ModelosDeTesteOnline::createCargo', ['as' => 'recrutamento.questoes.texto']);
+            $routes->get('eneagrama', 'ProcessosSeletivos\ModelosDeTesteOnline::editCargo/$1', ['as' => 'recrutamento.questoes.eneagrama']);
+            $routes->get('jung', 'ProcessosSeletivos\ModelosDeTesteOnline::editCargo/$1', ['as' => 'recrutamento.questoes.jung']);
+            $routes->get('lifo', 'ProcessosSeletivos\ModelosDeTesteOnline::editCargo/$1', ['as' => 'recrutamento.questoes.lifo']);
+            $routes->get('entrevistas', 'ProcessosSeletivos\ModelosDeTesteOnline::editCargo/$1', ['as' => 'recrutamento.questoes.entrevistas']);
+            $routes->get('preferencias', 'ProcessosSeletivos\ModelosDeTesteOnline::editCargo/$1', ['as' => 'recrutamento.questoes.preferencias']);
+            $routes->get('imprimir', 'ProcessosSeletivos\ModelosDeTesteOnline::editCargo/$1', ['as' => 'recrutamento.questoes.imprimir']);
         });
         $routes->group('fontes-aprovadores', static function ($routes) {
             $routes->get('/', 'ProcessosSeletivos\FontesAprovadores::index', ['as' => 'processos_seletivos.fontes_aprovadores']);
@@ -126,8 +134,10 @@ $routes->group('', ['filter' => 'empresa'], static function ($routes) {
         $routes->delete('excluir/(:num)', 'GestaoDeVagas::delete/$1', ['as' => 'gestao_de_vagas.delete']);
     });
 
+    // Job Descriptor
     $routes->view('job-descriptor', 'manutencao');
 
+    // Gestão de Pessoas
     $routes->view('colaboradores', 'manutencao');
     $routes->view('colaboradores/importacao', 'manutencao');
     $routes->view('gestao-de-pessoal', 'manutencao');
@@ -142,21 +152,23 @@ $routes->group('', ['filter' => 'empresa'], static function ($routes) {
     $routes->view('avaliacoes-periodicas', 'manutencao');
     $routes->view('pdi', 'manutencao');
 
-    $routes->view('modelos-de-testes-online', 'manutencao');
-    $routes->view('emails-de-apoio', 'manutencao');
-    $routes->view('banco-de-candidatos', 'manutencao');
-    $routes->view('vagas-publicadas', 'manutencao');
-    $routes->view('visualizar-vagas-publicadas', 'manutencao');
-    $routes->view('fontes-aprovadores', 'manutencao');
-    $routes->view('relatorios-de-gestao', 'manutencao');
-    $routes->view('texto-de-email-de-apoio', 'manutencao');
+//    $routes->view('modelos-de-testes-online', 'manutencao');
+//    $routes->view('emails-de-apoio', 'manutencao');
+//    $routes->view('banco-de-candidatos', 'manutencao');
+//    $routes->view('vagas-publicadas', 'manutencao');
+//    $routes->view('visualizar-vagas-publicadas', 'manutencao');
+//    $routes->view('fontes-aprovadores', 'manutencao');
+//    $routes->view('relatorios-de-gestao', 'manutencao');
+//    $routes->view('texto-de-email-de-apoio', 'manutencao');
 
+    // Programas de Capacitação
     $routes->view('treinamentos', 'manutencao');
     $routes->view('treinamentos-de-clientes', 'manutencao');
     $routes->view('pilulas-de-conhecimento', 'manutencao');
 
     $routes->view('documentos-corporativos', 'manutencao');
 
+    // Ferramentas de Assessment
     $routes->view('modelos-de-pesquisa-assessment', 'manutencao');
     $routes->view('personalidade-eneagrama', 'manutencao');
     $routes->view('personalidade-jung', 'manutencao');
@@ -221,15 +233,17 @@ $routes->group('', ['filter' => 'empresa'], static function ($routes) {
     $routes->view('pesquisa-de-perfil-profissional', 'manutencao');
     $routes->view('modelos-de-pesquisa-assessment', 'manutencao');
 
-    $routes->view('facilities/itens-de-vistoria-manutencao', 'manutencao');
-    $routes->view('facilities/cadastro-estrutural', 'manutencao');
-    $routes->view('facilities/modelos-de-vistoria-manutencao', 'manutencao');
-    $routes->view('facilities/vistorias', 'manutencao');
-    $routes->view('facilities/manutencoes', 'manutencao');
-    $routes->view('facilities/contas-mensais-de-facilities', 'manutencao');
-    $routes->view('facilities/fornecedores', 'manutencao');
+    $routes->group('facilities', static function ($routes) {
+        $routes->view('itens-de-vistoria-manutencao', 'manutencao');
+        $routes->view('cadastro-estrutural', 'manutencao');
+        $routes->view('modelos-de-vistoria-manutencao', 'manutencao');
+        $routes->view('vistorias', 'manutencao');
+        $routes->view('manutencoes', 'manutencao');
+        $routes->view('contas-mensais-de-facilities', 'manutencao');
+        $routes->view('fornecedores', 'manutencao');
 
-    $routes->view('facilities/ordens-de-servico', 'manutencao');
+        $routes->view('ordens-de-servico', 'manutencao');
+    });
 
     $routes->group('icom', static function ($routes) {
         $routes->view('produtos', 'manutencao');

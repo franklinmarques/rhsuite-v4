@@ -9,8 +9,8 @@ return [
         'value' => '1',
         'hide' => true,
     ],
-    /*[
-        'title' => 'Gestão de Processos/Atividades',
+    [
+        'title' => 'Processos/Atividades',
         'icon' => 'calendar-check',
         'id' => 'PD',
         'value' => '1',
@@ -20,11 +20,11 @@ return [
                 'url' => 'scheduler-atividades',
             ],
             [
-                'title' => 'Gerenciar Processos',
+                'title' => 'Gestão de Processos',
                 'url' => 'lista-de-pendencias',
             ],
         ],
-    ],*/
+    ],
     [
         'title' => 'Estrutura Organizacional',
         'icon' => 'industry',
@@ -183,7 +183,7 @@ return [
         'value' => '1',
         'url' => 'documentos-corporativos',
     ],*/
-    /*[
+    [
         'title' => 'Ferramentas de Assessment',
         'icon' => 'bar-chart',
         'id' => 'AS',
@@ -206,7 +206,7 @@ return [
                 'url' => 'personalidade-estilos-lifo',
             ],
         ],
-    ],*/
+    ],
     [
         'title' => 'Gestão de Desempenho',
         'icon' => 'line-chart',
@@ -255,7 +255,7 @@ return [
             ],
         ],
     ],
-    /*[
+    [
         'title' => 'Gestão de Facilities',
         'icon' => 'institution',
         'id' => 'FA',
@@ -290,14 +290,14 @@ return [
                 'url' => 'facilities/fornecedores',
             ],
         ],
-    ],*/
-    /*[
+    ],
+    [
         'title' => 'Gestão de Ordens de Serviço',
         'icon' => 'sticky-note',
         'id' => 'OS',
         'value' => '20',
         'url' => 'facilities/ordens-de-servico',
-    ],*/
+    ],
     /*[
         'title' => 'Gestão Comercial',
         'icon' => 'institution',
@@ -556,7 +556,7 @@ return [
             ],
         ],
     ],*/
-    /*[
+    [
         'title' => 'Gestão Estratégica',
         'icon' => 'star',
         'id' => 'ES',
@@ -677,7 +677,7 @@ return [
                 'url' => 'analises-grupos',
             ],
         ],
-    ],*/
+    ],
     [
         'title' => 'Gestão da Plataforma',
         'icon' => 'server',

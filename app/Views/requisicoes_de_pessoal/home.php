@@ -868,7 +868,7 @@ use App\Enums\Usuario\TipoEnum;
             "<'row'<'col-sm-5'i><'col-sm-7'p>>",
         processing: true,
         serverSide: true,
-        iDisplayLength: -1,
+        iDisplayLength: 100,
         lengthMenu: [[5, 10, 25, 50, 100, 500, -1], [5, 10, 25, 50, 100, 500, 'Todos']],
         order: [[0, 'desc']],
         ajax: {
