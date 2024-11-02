@@ -10,7 +10,6 @@ use App\Models\BibliotecaModel;
 use App\Models\CategoriaModel;
 use CodeIgniter\Exceptions\PageNotFoundException;
 use CodeIgniter\HTTP\ResponseInterface;
-use ReflectionException;
 
 class Biblioteca extends BaseController
 {
@@ -70,17 +69,11 @@ class Biblioteca extends BaseController
         throw new PageNotFoundException('Biblioteca não encontrada.');
     }
 
-    /**
-     * @throws ReflectionException
-     */
     public function create(): ResponseInterface
     {
         return $this->baseCreate(new BibliotecaModel, new BibliotecaEntity, 'Biblioteca criada com sucesso!');
     }
 
-    /**
-     * @throws ReflectionException
-     */
     public function update($id): ResponseInterface
     {
         return $this->baseUpdate(new BibliotecaModel, $id, 'Biblioteca atualizada com sucesso!', 'Biblioteca não encontrada.');

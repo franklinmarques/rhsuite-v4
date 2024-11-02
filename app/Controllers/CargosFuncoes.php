@@ -10,7 +10,6 @@ use App\Models\EmpresaCargoModel;
 use App\Models\EmpresaFuncaoModel;
 use CodeIgniter\Exceptions\PageNotFoundException;
 use CodeIgniter\HTTP\ResponseInterface;
-use ReflectionException;
 
 class CargosFuncoes extends BaseController
 {
@@ -71,17 +70,11 @@ class CargosFuncoes extends BaseController
         return $this->baseEdit(new EmpresaCargoModel, $id, 'Cargo não encontrado.');
     }
 
-    /**
-     * @throws ReflectionException
-     */
     public function createCargo(): ResponseInterface
     {
         return $this->baseCreate(new EmpresaCargoModel, new EmpresaCargoEntity, 'Cargo criado com sucesso!');
     }
 
-    /**
-     * @throws ReflectionException
-     */
     public function updateCargo(int $id): ResponseInterface
     {
         return $this->baseUpdate(new EmpresaCargoModel, $id, 'Cargo atualizado com sucesso!', 'Cargo não encontrado.');
@@ -115,17 +108,11 @@ class CargosFuncoes extends BaseController
         throw new PageNotFoundException('Função não encontrada.');
     }
 
-    /**
-     * @throws ReflectionException
-     */
     public function createFuncao(): ResponseInterface
     {
         return $this->baseCreate(new EmpresaFuncaoModel, new EmpresaFuncaoEntity, 'Função criada com sucesso!');
     }
 
-    /**
-     * @throws ReflectionException
-     */
     public function updateFuncao(int $id): ResponseInterface
     {
         return $this->baseUpdate(new EmpresaFuncaoModel, $id, 'Função atualizada com sucesso!', 'Função não encontrada.');

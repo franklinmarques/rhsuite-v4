@@ -12,7 +12,6 @@ use App\Models\EstadoModel;
 use App\Models\GestaoDeVagaModel;
 use CodeIgniter\Exceptions\PageNotFoundException;
 use CodeIgniter\HTTP\ResponseInterface;
-use ReflectionException;
 
 class GestaoDeVagas extends BaseController
 {
@@ -105,17 +104,11 @@ class GestaoDeVagas extends BaseController
         return $this->response->setJSON(['cidades' => form_dropdown('', $cidades)]);
     }
 
-    /**
-     * @throws ReflectionException
-     */
     public function create(): ResponseInterface
     {
         return $this->baseCreate(new GestaoDeVagaModel, new GestaoDeVagaEntity, 'Vaga criada com sucesso!');
     }
 
-    /**
-     * @throws ReflectionException
-     */
     public function update(int $codigo): ResponseInterface
     {
         return $this->baseUpdate(new GestaoDeVagaModel, $codigo, 'Vaga atualizada com sucesso!', 'Vaga não encontrada.');

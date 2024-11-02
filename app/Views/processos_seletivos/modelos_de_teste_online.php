@@ -24,7 +24,7 @@
         </div>
         <div class="table-responsive">
             <table id="table_testes"
-                   class="table align-middle table-striped table-bordered table-sm mt-3 w-100">
+                   class="table align-middle table-striped table-sm mt-3 w-100">
                 <thead>
                 <tr>
                     <th scope="col">Nome</th>

@@ -80,7 +80,7 @@ $routes->group('', ['filter' => 'empresa'], static function ($routes) {
             $routes->delete('excluir/(:num)', 'ProcessosSeletivos\ModelosDeTesteOnline::delete/$1', ['as' => 'processos_seletivos.modelos_de_teste.delete']);
         });
         $routes->group('emails-de-apoio', static function ($routes) {
-            $routes->get('/', 'ProcessosSeletivos\EmailsDeApoio::index', ['as' => 'processos_seletivos.emails_de_apoio.modelos']);
+            $routes->get('/', 'ProcessosSeletivos\EmailsDeApoio::index', ['as' => 'processos_seletivos.emails_de_apoio']);
             $routes->post('listar', 'ProcessosSeletivos\EmailsDeApoio::list', ['as' => 'processos_seletivos.emails_de_apoio.list']);
             $routes->post('criar', 'ProcessosSeletivos\EmailsDeApoio::create', ['as' => 'processos_seletivos.emails_de_apoio.create']);
             $routes->get('editar/(:num)', 'ProcessosSeletivos\EmailsDeApoio::edit/$1', ['as' => 'processos_seletivos.emails_de_apoio.edit']);
@@ -112,8 +112,14 @@ $routes->group('', ['filter' => 'empresa'], static function ($routes) {
             $routes->delete('excluir-aprovador/(:num)', 'ProcessosSeletivos\FontesAprovadores::deleteAprovador/$1', ['as' => 'processos_seletivos.fontes_aprovadores.delete_aprovador']);
         });
 
+        $routes->group('relatorios-de-gestao', static function ($routes) {
+            $routes->get('/', 'ProcessosSeletivos\RelatoriosDeGestao::index', ['as' => 'processos_seletivos.relatorios_de_gestao']);
+            $routes->post('listar', 'ProcessosSeletivos\RelatoriosDeGestao::list', ['as' => 'processos_seletivos.relatorios_de_gestao.list']);
+            $routes->get('exportar-xlsx', 'ProcessosSeletivos\RelatoriosDeGestao::exportarXlsx', ['as' => 'processos_seletivos.relatorios_de_gestao.export_xlsx']);
+        });
+
         $routes->group('textos-de-emails-de-apoio', static function ($routes) {
-            $routes->get('/', 'ProcessosSeletivos\TextosDeEmailsDeApoio::index', ['as' => 'processos_seletivos.textos_emails_de_apoio.modelos']);
+            $routes->get('/', 'ProcessosSeletivos\TextosDeEmailsDeApoio::index', ['as' => 'processos_seletivos.textos_emails_de_apoio']);
             $routes->post('listar', 'ProcessosSeletivos\TextosDeEmailsDeApoio::list', ['as' => 'processos_seletivos.textos_emails_de_apoio.list']);
             $routes->post('criar', 'ProcessosSeletivos\TextosDeEmailsDeApoio::create', ['as' => 'processos_seletivos.textos_emails_de_apoio.create']);
             $routes->get('editar/(:num)', 'ProcessosSeletivos\TextosDeEmailsDeApoio::edit/$1', ['as' => 'processos_seletivos.textos_emails_de_apoio.edit']);

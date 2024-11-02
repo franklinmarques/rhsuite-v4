@@ -12,7 +12,6 @@ use App\Models\EmpresaDepartamentoModel;
 use App\Models\EmpresaSetorModel;
 use CodeIgniter\Exceptions\PageNotFoundException;
 use CodeIgniter\HTTP\ResponseInterface;
-use ReflectionException;
 
 class DepartamentosAreasSetores extends BaseController
 {
@@ -91,17 +90,11 @@ class DepartamentosAreasSetores extends BaseController
         return $this->baseEdit(new EmpresaDepartamentoModel, $id, 'Departamento não encontrado.');
     }
 
-    /**
-     * @throws ReflectionException
-     */
     public function createDepartamento(): ResponseInterface
     {
         return $this->baseCreate(new EmpresaDepartamentoModel, new EmpresaDepartamentoEntity, 'Departamento criado com sucesso!');
     }
 
-    /**
-     * @throws ReflectionException
-     */
     public function updateDepartamento(int $id): ResponseInterface
     {
         return $this->baseUpdate(new EmpresaDepartamentoModel, $id, 'Departamento atualizado com sucesso!', 'Departamento não encontrado.');
@@ -137,17 +130,11 @@ class DepartamentosAreasSetores extends BaseController
         throw new PageNotFoundException('Área não encontrada.');
     }
 
-    /**
-     * @throws ReflectionException
-     */
     public function createArea(): ResponseInterface
     {
         return $this->baseCreate(new EmpresaAreaModel, new EmpresaAreaEntity, 'Área criada com sucesso!');
     }
 
-    /**
-     * @throws ReflectionException
-     */
     public function updateArea(int $id): ResponseInterface
     {
         return $this->baseUpdate(new EmpresaAreaModel, $id, 'Área atualizada com sucesso!', 'Área não encontrada.');
@@ -192,17 +179,11 @@ class DepartamentosAreasSetores extends BaseController
         throw new PageNotFoundException('Setor não encontrado.');
     }
 
-    /**
-     * @throws ReflectionException
-     */
     public function createSetor(): ResponseInterface
     {
         return $this->baseCreate(new EmpresaSetorModel, new EmpresaSetorEntity, 'Setor criado com sucesso!');
     }
 
-    /**
-     * @throws ReflectionException
-     */
     public function updateSetor(int $id): ResponseInterface
     {
         return $this->baseUpdate(new EmpresaSetorModel, $id, 'Setor atualizado com sucesso!', 'Setor não encontrado.');

@@ -8,7 +8,6 @@ use App\Enums\DocumentoTipo\CategoriaEnum;
 use App\Libraries\DataTables;
 use App\Models\DocumentoTipoModel;
 use CodeIgniter\HTTP\ResponseInterface;
-use ReflectionException;
 
 class DocumentosTipos extends BaseController
 {
@@ -51,17 +50,11 @@ class DocumentosTipos extends BaseController
         return $this->baseEdit(new DocumentoTipoModel, $id, 'Tipo de documento não encontrado.');
     }
 
-    /**
-     * @throws ReflectionException
-     */
     public function create(): ResponseInterface
     {
         return $this->baseCreate(new DocumentoTipoModel, new DocumentoTipoEntity, 'Tipo de documento criado com sucesso!');
     }
 
-    /**
-     * @throws ReflectionException
-     */
     public function update($id): ResponseInterface
     {
         return $this->baseUpdate(new DocumentoTipoModel, $id, 'Tipo de documento atualizado com sucesso!', 'Tipo de documento não encontrado.');

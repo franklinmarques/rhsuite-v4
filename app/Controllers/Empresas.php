@@ -11,7 +11,6 @@ use App\Libraries\DataTables;
 use App\Models\UsuarioModel;
 use CodeIgniter\Exceptions\PageNotFoundException;
 use CodeIgniter\HTTP\ResponseInterface;
-use ReflectionException;
 
 class Empresas extends BaseController
 {
@@ -86,9 +85,6 @@ class Empresas extends BaseController
         throw new PageNotFoundException('Empresa não encontrada.');
     }
 
-    /**
-     * @throws ReflectionException
-     */
     public function create(): ResponseInterface
     {
         $model = new UsuarioModel;
@@ -101,17 +97,11 @@ class Empresas extends BaseController
         return $this->baseCreate($model, $entity, 'Empresa criada com sucesso!');
     }
 
-    /**
-     * @throws ReflectionException
-     */
     public function update($id): ResponseInterface
     {
         return $this->baseUpdate(new UsuarioModel, $id, 'Empresa atualizada com sucesso!', 'Empresa não encontrada.');
     }
 
-    /**
-     * @throws ReflectionException
-     */
     public function updateSenha($id): ResponseInterface
     {
         $model = (new UsuarioModel)->skipValidation();

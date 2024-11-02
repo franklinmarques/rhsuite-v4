@@ -101,7 +101,6 @@ class Agenda extends BaseController
     }
 
     /**
-     * @throws ReflectionException
      * @throws Exception
      */
     public function create(): ResponseInterface

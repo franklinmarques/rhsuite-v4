@@ -83,21 +83,19 @@ abstract class BaseController extends Controller
         throw new PageNotFoundException($erro);
     }
 
-    /**
-     * @throws ReflectionException
-     */
     protected function baseCreate(Model $model, Entity $entity, string $message = 'Recurso criado com sucesso!'): ResponseInterface
     {
         $data = $entity->hasChanged() ? $entity : $entity->fill($this->request->getPost());
-        if ($model->insert($data)) {
-            return $this->response->setStatusCode(201)->setJSON(['message' => $message]);
+        try {
+            if ($model->insert($data)) {
+                return $this->response->setStatusCode(201)->setJSON(['message' => $message]);
+            }
+            return $this->response->setStatusCode(422)->setJSON($model->errors());
+        } catch (ReflectionException $e) {
+            return $this->response->setStatusCode(500)->setJSON(['message' => $e->getMessage()]);
         }
-        return $this->response->setStatusCode(422)->setJSON($model->errors());
     }
 
-    /**
-     * @throws ReflectionException
-     */
     protected function baseUpdate(Model $model, int|string $id, string $message = 'Recurso atualizado com sucesso!', string $error = 'Recurso não encontrado.'): ResponseInterface
     {
         if (empty($data = $model->find($id))) {
@@ -111,6 +109,8 @@ abstract class BaseController extends Controller
             return $this->response->setStatusCode(422)->setJSON($model->errors());
         } catch (DataException) {
             return $this->response->setStatusCode(204);
+        } catch (ReflectionException $e) {
+            return $this->response->setStatusCode(500)->setJSON(['message' => $e->getMessage()]);
         }
     }
 

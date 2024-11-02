@@ -371,25 +371,16 @@ class Home extends BaseController
         return form_dropdown('', $dropdown, $idModelo);
     }
 
-    /**
-     * @throws ReflectionException
-     */
     public function create(): ResponseInterface
     {
         return $this->baseCreate(new RequisicaoDePessoalModel, new RequisicaoDePessoalEntity, 'Requisição de pessoal criada com sucesso!');
     }
 
-    /**
-     * @throws ReflectionException
-     */
     public function update(int $id): ResponseInterface
     {
         return $this->baseUpdate(new RequisicaoDePessoalModel, $id, 'Requisição de pessoal atualizada com sucesso!', 'Requisição de pessoal não encontrada.');
     }
 
-    /**
-     * @throws ReflectionException
-     */
     public function saveStatus(int $id): ResponseInterface
     {
         return $this->baseUpdate(new RequisicaoDePessoalModel, $id, 'Status atualizado com sucesso!', 'Requisição de pessoal não encontrada.');

@@ -4,15 +4,10 @@ namespace App\Controllers\ProcessosSeletivos;
 
 use App\Cells\ActionCell;
 use App\Controllers\BaseController;
-use App\Entities\RequisicaoDePessoalEmailEntity;
 use App\Entities\RequisicaoDePessoalEstagioEntity;
-use App\Enums\RequisicaoDePessoalEmail\TipoEnum;
-use App\Enums\RequisicaoDePessoalEmail\TipoUsuarioEnum;
 use App\Libraries\DataTables;
-use App\Models\RequisicaoDePessoalEmailModel;
 use App\Models\RequisicaoDePessoalEstagioModel;
 use CodeIgniter\HTTP\ResponseInterface;
-use ReflectionException;
 
 class TextosDeEmailsDeApoio extends BaseController
 {
@@ -55,17 +50,11 @@ class TextosDeEmailsDeApoio extends BaseController
         return $this->baseEdit(new RequisicaoDePessoalEstagioModel, $id, 'Texto de e-mail de apoio não encontrado.');
     }
 
-    /**
-     * @throws ReflectionException
-     */
     public function create(): ResponseInterface
     {
         return $this->baseCreate(new RequisicaoDePessoalEstagioModel, new RequisicaoDePessoalEstagioEntity, 'Texto de e-mail de apoio criado com sucesso!');
     }
 
-    /**
-     * @throws ReflectionException
-     */
     public function update(int $id): ResponseInterface
     {
         return $this->baseUpdate(new RequisicaoDePessoalEstagioModel, $id, 'Texto de e-mail de apoio atualizado com sucesso!', 'E-mail de apoio não encontrado.');

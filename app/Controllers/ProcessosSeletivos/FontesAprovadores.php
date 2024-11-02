@@ -10,7 +10,6 @@ use App\Libraries\DataTables;
 use App\Models\RequisicaoDePessoalAprovadorModel;
 use App\Models\RequisicaoDePessoalFonteModel;
 use CodeIgniter\HTTP\ResponseInterface;
-use ReflectionException;
 
 class FontesAprovadores extends BaseController
 {
@@ -68,9 +67,6 @@ class FontesAprovadores extends BaseController
         return $this->response->setJSON($output);
     }
 
-    /**
-     * @throws ReflectionException
-     */
     public function createFonte(): ResponseInterface
     {
         return $this->baseCreate(new RequisicaoDePessoalFonteModel, new RequisicaoDePessoalFonteEntity, 'Fonte criada com sucesso!');
@@ -81,9 +77,6 @@ class FontesAprovadores extends BaseController
         return $this->baseEdit(new RequisicaoDePessoalFonteModel, $id, 'Fonte não encontrada.');
     }
 
-    /**
-     * @throws ReflectionException
-     */
     public function updateFonte(int $id): ResponseInterface
     {
         return $this->baseUpdate(new RequisicaoDePessoalFonteModel, $id, 'Fonte atualizada com sucesso!', 'Fonte não encontrada.');
@@ -134,9 +127,6 @@ class FontesAprovadores extends BaseController
         return $this->response->setJSON($data);
     }
 
-    /**
-     * @throws ReflectionException
-     */
     public function createAprovador(): ResponseInterface
     {
         return $this->baseCreate(new RequisicaoDePessoalAprovadorModel, new RequisicaoDePessoalAprovadorEntity, 'Aprovador(a) criado(a) com sucesso!');

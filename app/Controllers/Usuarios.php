@@ -9,7 +9,6 @@ use App\Libraries\DataTables;
 use App\Models\UsuarioModel;
 use CodeIgniter\Exceptions\PageNotFoundException;
 use CodeIgniter\HTTP\ResponseInterface;
-use ReflectionException;
 
 class Usuarios extends BaseController
 {
@@ -60,17 +59,11 @@ class Usuarios extends BaseController
         throw new PageNotFoundException('Usuário não encontrado.');
     }
 
-    /**
-     * @throws ReflectionException
-     */
     public function create(): ResponseInterface
     {
         return $this->baseCreate(new UsuarioModel, new UsuarioEntity);
     }
 
-    /**
-     * @throws ReflectionException
-     */
     public function update($id): ResponseInterface
     {
         return $this->baseUpdate(new UsuarioModel, $id, 'Usuário não encontrado.');

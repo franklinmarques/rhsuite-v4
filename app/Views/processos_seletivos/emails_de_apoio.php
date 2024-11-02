@@ -26,7 +26,7 @@
         </div>
         <div class="table-responsive">
             <table id="table_emails_de_apoio"
-                   class="table align-middle table-striped table-bordered table-sm mt-3 w-100">
+                   class="table align-middle table-striped table-sm mt-3 w-100">
                 <thead>
                 <tr class="table-secondary">
                     <th class="text-center" colspan="2">E-mail</th>

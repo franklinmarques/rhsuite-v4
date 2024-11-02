@@ -112,7 +112,6 @@ class Vagas extends BaseController
     {
         $cpf = $this->request->getPost('cpf');
         $emailAntigo = $this->request->getPost('email');
-
         $rules = [
             'cpf' => 'max_length[14]',
             'email' => 'required|valid_email|max_length[255]',
@@ -120,7 +119,6 @@ class Vagas extends BaseController
         if (!$this->validate($rules)) {
             return $this->response->setStatusCode(422)->setJSON($this->validator->getErrors());
         }
-
         $candidato = db_connect()
             ->table('recrutamento_usuarios')
             ->select('nome, email')
@@ -128,7 +126,6 @@ class Vagas extends BaseController
             ->orWhere('email', $emailAntigo)
             ->get()
             ->getRow();
-
         $selecionadores = db_connect()
             ->table('usuarios')
             ->select('email')
@@ -138,7 +135,6 @@ class Vagas extends BaseController
             ->orderBy('nome', 'asc')
             ->get()
             ->getRow();
-
         if ($selecionadores) {
             (Services::email())
                 ->setFrom($candidato->email, $candidato->nome)
@@ -147,39 +143,31 @@ class Vagas extends BaseController
                 ->setMessage('Necessito de ajuda para recuperar meu acesso ao portal de vagas<br>Meu CPF: ' . $cpf . '<br>Meu e-mail antigo: ' . $emailAntigo)
                 ->send();
         }
-
         return $this->response->setStatusCode(200)->setJSON([200 => 'Ok']);
     }
 
     public function recuperarSenhaCandidato()
     {
         $email = $this->request->getPost('email');
-
         if (!$this->validate(['email' => 'trim|required|valid_email|max_length[255]'])) {
             return $this->response->setStatusCode(422)->setJSON($this->validator->getErrors());
         }
-
         $candidato = db_connect()
             ->table('recrutamento_usuarios')
             ->where('email', $email)
             ->get()
             ->getRow();
-
         if (empty($candidato)) {
             return $this->response->setStatusCode(422)->setJSON(['error' => 'Não existe nenhum candidato cadastrado com esse endereço de e-mail']);
         }
-
         $token = uniqid();
-
         ($db = db_connect())->transBegin();
         $db->table('recrutamento_usuarios')
             ->update(['token' => $token], ['id' => $candidato->id]);
-
         if (!$db->transStatus()) {
             $db->transRollback();
             exit(json_encode(['error' => 'Erro ao editar token, tente novamente, se o erro persistir entre em contato com o administrador']));
         }
-
         $urlAlterarSenha = url_to('vagas.editar_senha_candidato', $token);
         $mensagem = "<p style='text-align: center;'>
                         <h1>LMS</h1>
@@ -189,7 +177,6 @@ class Vagas extends BaseController
                     <p>Para alterar sua senha, acesso o endereço abaixo</p>
                     <p><a href='$urlAlterarSenha'>$urlAlterarSenha</a></p>
                     <p>Caso não tenha solicitado a alteração de senha, ignore este e-mail.</p>";
-
         $email = (Services::email())
             ->setMailtype('html')
             ->setFrom('sistema@rhsuite.com.br', 'RhSuite')
@@ -200,34 +187,27 @@ class Vagas extends BaseController
             $db->transRollback();
             exit(json_encode(['erro' => 'Erro ao enviar e-mail, tente novamente, se o erro persistir entre em contato com o administrador']));
         }
-
         $db->transCommit();
-
         return $this->response->setStatusCode(200)->setJSON([200 => 'Ok']);
     }
 
     public function editarSenhaCandidato($token): string
     {
         $data = $this->getCabecalho($token);
-
         if (empty($token)) {
             redirect()->route('vagas');
         }
-
         $candidato = db_connect()
             ->table('recrutamento_usuarios')
             ->select('nome, token')
             ->where('token', $token)
             ->get()
             ->getRow();
-
         if (empty($candidato)) {
             redirect()->route('vagas');
         }
-
         $data['token'] = $candidato->token;
         $data['nome'] = $candidato->nome;
-
         return view('vagas_alterar_senha', $data);
     }
 
@@ -243,7 +223,6 @@ class Vagas extends BaseController
                 ->where('a.codigo', $codigo)
                 ->get()
                 ->getRowArray();
-
             if (empty($data)) {
                 throw PageNotFoundException::forPageNotFound();
             }
@@ -252,7 +231,6 @@ class Vagas extends BaseController
             if ($uri === 'vagas') {
                 $uri = 'ame';
             }
-
             $data = [
                 'nome' => 'RhSuite',
                 'email' => 'contato@rhsuite.com.br',
@@ -263,7 +241,6 @@ class Vagas extends BaseController
                 'imagem_fundo' => '',
                 'email_solicitacao' => 'rh@ame-sp.org.br',
             ];
-
             $row = db_connect()
                 ->table('usuarios')
                 ->select('email, nome, url, foto, cabecalho, imagem_fundo')
@@ -271,11 +248,9 @@ class Vagas extends BaseController
                 ->where('url', $uri)
                 ->get()
                 ->getRow();
-
             if (!$row) {
                 throw PageNotFoundException::forPageNotFound();
             }
-
             $data['nome'] = $row->nome;
             $data['email'] = $row->email;
             $data['url'] = $row->url;
@@ -285,7 +260,6 @@ class Vagas extends BaseController
             $data['imagem_fundo'] = $row->imagem_fundo;
             $data['email_solicitacao'] = $row->email;
         }
-
         return $data;
     }
 }

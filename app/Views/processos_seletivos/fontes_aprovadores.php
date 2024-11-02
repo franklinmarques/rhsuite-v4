@@ -27,7 +27,7 @@
                 </div>
                 <div class="table-responsive">
                     <table id="table_fontes"
-                           class="table align-middle table-striped table-bordered table-sm mt-3 w-100">
+                           class="table align-middle table-striped table-sm mt-3 w-100">
                         <thead>
                         <tr>
                             <th scope="col">Fonte</th>
@@ -57,7 +57,7 @@
                 </div>
                 <div class="table-responsive">
                     <table id="table_aprovadores"
-                           class="table align-middle table-striped table-bordered table-sm mt-3 w-100">
+                           class="table align-middle table-striped table-sm mt-3 w-100">
                         <thead>
                         <tr>
                             <th scope="col">Aprovador(a)</th>

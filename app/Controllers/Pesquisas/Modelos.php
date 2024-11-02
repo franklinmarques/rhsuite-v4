@@ -10,7 +10,6 @@ use App\Libraries\DataTables;
 use App\Models\PesquisaModeloModel;
 use CodeIgniter\Exceptions\PageNotFoundException;
 use CodeIgniter\HTTP\ResponseInterface;
-use ReflectionException;
 
 class Modelos extends BaseController
 {
@@ -81,9 +80,6 @@ class Modelos extends BaseController
         return $this->response->setJSON($output);
     }
 
-    /**
-     * @throws ReflectionException
-     */
     public function create(): ResponseInterface
     {
         $entity = new PesquisaModeloEntity($this->request->getPost());
@@ -96,9 +92,6 @@ class Modelos extends BaseController
         return $this->baseEdit(new PesquisaModeloModel, $id, 'Modelo de pesquisa não encontrado.');
     }
 
-    /**
-     * @throws ReflectionException
-     */
     public function update(int $id): ResponseInterface
     {
         return $this->baseUpdate(new PesquisaModeloModel, $id, 'Modelo de pesquisa atualizado com sucesso!', 'Modelo de pesquisa não encontrado.');

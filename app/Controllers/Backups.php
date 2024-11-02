@@ -8,7 +8,6 @@ use App\Libraries\DataTables;
 use App\Models\Abcbr304ProcessoModel;
 use CodeIgniter\Exceptions\PageNotFoundException;
 use CodeIgniter\HTTP\ResponseInterface;
-use ReflectionException;
 
 class Backups extends BaseController
 {
@@ -48,17 +47,11 @@ class Backups extends BaseController
         throw new PageNotFoundException('Processo não encontrado.');
     }
 
-    /**
-     * @throws ReflectionException
-     */
     public function create(): ResponseInterface
     {
         return $this->baseCreate(new Abcbr304ProcessoModel, new Abcbr304ProcessoEntity);
     }
 
-    /**
-     * @throws ReflectionException
-     */
     public function update($id): ResponseInterface
     {
         return $this->baseUpdate(new Abcbr304ProcessoModel, $id, 'Processo não encontrado.');

@@ -60,13 +60,13 @@ trait EnumLabelsTrait
     {
         $rEnum = new ReflectionEnum(static::class);
         $rBackingTypeIsInt = (string)$rEnum->getBackingType() === 'int';
-        $cases = ["CASE `$field`"];
+        $cases = ['CASE ' . str_replace('.', "`.`", "`$field`")];
         foreach (self::cases() as $enum) {
             $value = $rBackingTypeIsInt ? $enum->value : "'$enum->value'";
             $label = is_numeric($label = $enum->label()) ? $label : "'$label'";
             $cases[] = "WHEN $value THEN $label";
         }
-        $cases[] = 'ELSE NULL END AS `' . (strlen($alias) > 0 ? $alias : $field) . '`';
+        $cases[] = 'ELSE NULL END AS `' . (strlen($alias) > 0 ? $alias : substr(strrchr($field, '.'), 1)) . '`';
         return implode(' ', $cases);
     }
 }

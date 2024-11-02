@@ -81,7 +81,7 @@ return [
             ],
             [
                 'title' => 'Relatórios de Gestão',
-                'url' => 'relatorios-de-gestao',
+                'url' => 'processos-seletivos/relatorios-de-gestao',
             ],
             [
                 'title' => 'Texto de E-mail de Apoio',

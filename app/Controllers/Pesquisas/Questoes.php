@@ -12,7 +12,6 @@ use App\Models\PesquisaPerguntaModel;
 use CodeIgniter\Exceptions\PageNotFoundException;
 use CodeIgniter\HTTP\ResponseInterface;
 use Exception;
-use ReflectionException;
 
 class Questoes extends BaseController
 {
@@ -152,17 +151,11 @@ class Questoes extends BaseController
 
     }
 
-    /**
-     * @throws ReflectionException
-     */
     public function update(int $id): ResponseInterface
     {
         return $this->baseUpdate(new PesquisaPerguntaModel, $id, 'Pergunta atualizada com sucesso!', 'Pergunta não encontrada.');
     }
 
-    /**
-     * @throws ReflectionException
-     */
     public function updateCategoria(int $id): ResponseInterface
     {
         return $this->baseUpdate(new PesquisaCategoriaModel, $id, 'Categoria atualizada com sucesso!', 'Categoria não encontrada.');

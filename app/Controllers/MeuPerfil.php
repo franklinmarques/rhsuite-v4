@@ -60,9 +60,6 @@ class MeuPerfil extends BaseController
         return $this->response->setStatusCode(200)->setJSON(['message' => 'Senha atualizada com sucesso!']);
     }
 
-    /**
-     * @throws ReflectionException
-     */
     public function save(): ResponseInterface
     {
         return $this->baseUpdate((new Auth)->model, session('id'), 'Perfil atualizado com sucesso!', 'Perfil não encontrado.');

@@ -10,7 +10,6 @@ use App\Enums\RequisicaoDePessoalEmail\TipoUsuarioEnum;
 use App\Libraries\DataTables;
 use App\Models\RequisicaoDePessoalEmailModel;
 use CodeIgniter\HTTP\ResponseInterface;
-use ReflectionException;
 
 class EmailsDeApoio extends BaseController
 {
@@ -60,17 +59,11 @@ class EmailsDeApoio extends BaseController
         return $this->baseEdit(new RequisicaoDePessoalEmailModel, $id, 'E-mail de apoio não encontrado.');
     }
 
-    /**
-     * @throws ReflectionException
-     */
     public function create(): ResponseInterface
     {
         return $this->baseCreate(new RequisicaoDePessoalEmailModel, new RequisicaoDePessoalEmailEntity, 'E-mail de apoio criado com sucesso!');
     }
 
-    /**
-     * @throws ReflectionException
-     */
     public function update(int $id): ResponseInterface
     {
         return $this->baseUpdate(new RequisicaoDePessoalEmailModel, $id, 'E-mail de apoio atualizado com sucesso!', 'E-mail de apoio não encontrado.');

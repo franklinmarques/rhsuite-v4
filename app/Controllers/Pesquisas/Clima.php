@@ -7,7 +7,6 @@ use App\Entities\PesquisaEntity;
 use App\Enums\PesquisaModelo\TipoEnum;
 use App\Libraries\DataTables;
 use App\Models\PesquisaModel;
-use ReflectionException;
 
 class Clima extends Home
 {
@@ -74,17 +73,11 @@ class Clima extends Home
         return $this->baseEdit(new PesquisaModel, $id, 'Pesquisa não encontrada.');
     }
 
-    /**
-     * @throws ReflectionException
-     */
     public function create()
     {
         return $this->baseCreate(new PesquisaModel, new PesquisaEntity, 'Pesquisa criada com sucesso!');
     }
 
-    /**
-     * @throws ReflectionException
-     */
     public function update(int $id)
     {
         return $this->baseUpdate(new PesquisaModel, $id, 'Pesquisa atualizada com sucesso!', 'Pesquisa não encontrada.');
