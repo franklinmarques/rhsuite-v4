@@ -51,17 +51,17 @@
                 <form action="#" id="form_teste" class="row">
                     <div class="col-12 mb-3">
                         <label for="nome" class="form-label">Nome <i class="text-danger">*</i></label>
-                        <input type="text" class="form-control" name="nome" id="nome">
+                        <input type="text" class="form-control" name="nome" id="nome" required>
                         <div class="invalid-feedback"></div>
                     </div>
                     <div class="col-12 mb-3">
                         <label for="tipo" class="form-label">Tipo <i class="text-danger">*</i></label>
-                        <?= form_dropdown('tipo', $tipos, '', 'id="tipos" class="form-select"') ?>
+                        <?= form_dropdown('tipo', $tipos, '', 'id="tipos" class="form-select" required') ?>
                         <div class="invalid-feedback"></div>
                     </div>
                     <div class="col-12 mb-3">
                         <label for="observacoes" class="form-label">Observações <i class="text-danger">*</i></label>
-                        <textarea class="form-control" name="observacoes" id="observacoes"></textarea>
+                        <textarea class="form-control" name="observacoes" id="observacoes" required></textarea>
                         <div class="invalid-feedback"></div>
                     </div>
                     <div class="col-12 mb-3">
@@ -150,6 +150,9 @@
     };
 
     window.saveTeste = () => {
+        if (!formValidate('#form_teste')) {
+            return false;
+        }
         let url, type;
         if (save_method === 'add') {
             url = '<?= url_to('processos_seletivos.modelos_de_teste.create') ?>'
@@ -164,7 +167,6 @@
             data: $('#form_teste').serialize(),
             dataType: 'json',
             beforeSend: () => {
-                clearErrors('#form_teste');
                 $('#btnSaveTeste').text('Salvando...');
             },
             success: (json, textStatus) => {

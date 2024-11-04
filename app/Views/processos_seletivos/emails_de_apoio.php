@@ -59,7 +59,7 @@
                 <form action="#" id="form_email_de_apoio" class="row">
                     <div class="col-12 mb-3">
                         <label for="email" class="form-label">E-mail <i class="text-danger">*</i></label>
-                        <input type="text" class="form-control" name="email" id="email">
+                        <input type="email" class="form-control" name="email" id="email" required>
                         <div class="invalid-feedback"></div>
                     </div>
                     <div class="col-12 mb-3">
@@ -69,13 +69,13 @@
                     </div>
                     <div class="col-12 mb-3">
                         <label for="colaborador" class="form-label">Colaborador(a) <i class="text-danger">*</i></label>
-                        <input type="text" class="form-control" name="colaborador" id="colaborador">
+                        <input type="text" class="form-control" name="colaborador" id="colaborador" required>
                         <div class="invalid-feedback"></div>
                     </div>
                     <div class="col-12 mb-3">
                         <label for="tipo_colaborador" class="form-label">Tipo de colaborador(a) <i
                                     class="text-danger">*</i></label>
-                        <?= form_dropdown('tipo_usuario', $tiposColaborador, '', 'id="tipo_colaborador" class="form-select"') ?>
+                        <?= form_dropdown('tipo_usuario', $tiposColaborador, '', 'id="tipo_colaborador" class="form-select" required') ?>
                         <div class="invalid-feedback"></div>
                     </div>
                 </form>
@@ -152,6 +152,9 @@
     };
 
     window.saveEmailDeApoio = () => {
+        if (!formValidate('#form_email_de_apoio')) {
+            return false;
+        }
         let url, type;
         if (save_method === 'add') {
             url = '<?= url_to('processos_seletivos.emails_de_apoio.create') ?>'
@@ -166,7 +169,6 @@
             data: $('#form_email_de_apoio').serialize(),
             dataType: 'json',
             beforeSend: () => {
-                clearErrors('#form_email_de_apoio');
                 $('#btnSaveEmailDeApoio').text('Salvando...');
             },
             success: (json, textStatus) => {

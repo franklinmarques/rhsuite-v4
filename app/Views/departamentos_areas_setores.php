@@ -54,7 +54,7 @@
                 <form action="#" id="form_departamento" class="row">
                     <div class="col-12 mb-3">
                         <label for="nome" class="form-label">Nome <i class="text-danger">*</i></label>
-                        <input type="text" class="form-control" name="nome" id="nome">
+                        <input type="text" class="form-control" name="nome" id="nome" required>
                         <div class="invalid-feedback"></div>
                     </div>
                 </form>
@@ -86,7 +86,7 @@
                     </div>
                     <div class="col-12 mb-3">
                         <label for="nome_area" class="form-label">Nome <i class="text-danger">*</i></label>
-                        <input type="text" class="form-control" name="nome" id="nome_area">
+                        <input type="text" class="form-control" name="nome" id="nome_area" required>
                         <div class="invalid-feedback"></div>
                     </div>
                 </form>
@@ -121,7 +121,7 @@
                     </div>
                     <div class="col-12 mb-3">
                         <label for="nome_setor" class="form-label">Nome <i class="text-danger">*</i></label>
-                        <input type="text" class="form-control" name="nome" id="nome_setor">
+                        <input type="text" class="form-control" name="nome" id="nome_setor" required>
                         <div class="invalid-feedback"></div>
                     </div>
                 </form>
@@ -284,6 +284,9 @@
     };
 
     window.saveDepartamento = () => {
+        if (!formValidate('#form_departamento')) {
+            return false;
+        }
         let url, type;
         if (save_method === 'add') {
             url = '<?= url_to('departamentos_areas_setores.create_departamento') ?>'
@@ -298,7 +301,6 @@
             data: $('#form_departamento').serialize(),
             dataType: 'json',
             beforeSend: () => {
-                clearErrors('#form_departamento');
                 $('#btnSaveDepartamento').text('Salvando...');
             },
             success: json => {
@@ -316,6 +318,9 @@
     };
 
     window.saveArea = () => {
+        if (!formValidate('#form_area')) {
+            return false;
+        }
         let url, type;
         if (save_method === 'add') {
             url = '<?= url_to('departamentos_areas_setores.create_area') ?>'
@@ -330,7 +335,6 @@
             data: $('#form_area').serialize(),
             dataType: 'json',
             beforeSend: () => {
-                clearErrors('#form_area');
                 $('#btnSaveArea').text('Salvando...');
             },
             success: json => {
@@ -348,6 +352,9 @@
     };
 
     window.saveSetor = () => {
+        if (!formValidate('#form_setor')) {
+            return false;
+        }
         let url, type;
         if (save_method === 'add') {
             url = '<?= url_to('departamentos_areas_setores.create_setor') ?>'
@@ -362,7 +369,6 @@
             data: $('#form_setor').serialize(),
             dataType: 'json',
             beforeSend: () => {
-                clearErrors('#form_setor');
                 $('#btnSaveSetor').text('Salvando...');
             },
             success: json => {

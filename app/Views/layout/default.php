@@ -52,6 +52,27 @@ use Mihatori\CodeigniterVite\Vite;
         document.getElementById('sidebar').classList.add('hide-left-bar');
         document.getElementById('main-content').classList.add('merge-left');
     }
+    document.addEventListener('alpine:init', () => {
+        Alpine.store('darkMode', {
+            on: false, toggle() {
+                this.on = !this.on
+            }
+        });
+        Alpine.store('sidebar', {
+            on: false, toggle() {
+                this.on = !this.on
+            }
+        });
+        Alpine.store('navbar', {
+            init() {
+                this.nome = '<?= session('nome') ?? 'Usuário' ?>';
+                this.nomeEmpresa = '<?= session('nome_empresa') ?>';
+                this.foto = '<?= base_url(session('foto')) ?? '' ?>';
+                this.logomarca = '<?= base_url(session('logomarca')) ?>';
+            }
+        });
+        Alpine.store('saveMethod', 'add');
+    })
 </script>
 <?= Vite::tags()['js'] ?>
 <?= $this->renderSection('scripts') ?>

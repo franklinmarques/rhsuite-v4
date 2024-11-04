@@ -26,11 +26,11 @@
 
 <div class="login-wrapper" x-data="{error: null, logged: null, onSubmit: false}">
     <div id="alert" style="margin: 10px auto;">
-        <div class="alert alert-success" role="alert" x-show="logged">
+        <div class="alert alert-success" role="alert" x-show="logged !== null" x-transition>
             <i class="fa fa-exclamation-circle"></i>
             <span x-html="logged"></span>
         </div>
-        <div class="alert alert-danger" role="alert" x-show="error">
+        <div class="alert alert-danger" role="alert" x-show="error !== null" x-transition>
             <i class='fa fa-exclamation-triangle'></i>
             <span x-html="error"></span>
         </div>
@@ -48,7 +48,7 @@
                 <div class="input-group mb-3">
                     <span class="input-group-text" id="email-addon"><i class="fa fa-user"></i></span>
                     <div class="form-floating">
-                        <input type="text" name="email" id="email" class="form-control" placeholder="E-mail"
+                        <input type="email" name="email" id="email" class="form-control" placeholder="E-mail"
                                aria-label="E-mail" aria-describedby="email-addon" autocomplete="off">
                         <label for="email">E-mail</label>
                     </div>
@@ -97,7 +97,7 @@
 <script type="module">
     let aviso = $('#alert');
 
-    window.ajaxForm = (form, params) => {
+    window.ajaxForm = (form, props) => {
         $.ajax({
             url: form.action,
             type: 'POST',
@@ -107,19 +107,19 @@
             beforeSend: () => {
                 $('html, body').animate({scrollTop: 0}, 1500);
                 aviso.slideDown();
-                params.onSubmit = true;
-                params.error = params.logged = null;
+                props.onSubmit = true;
+                props.error = props.logged = null;
             },
             success: data => {
-                params.logged = data.message;
+                props.logged = data.message;
                 aviso.fadeIn('slow', () => {
                     window.location = data.redirect;
                 });
             },
             error: jqXHR => {
                 aviso.fadeIn('slow', () => {
-                    params.error = jqXHR.responseJSON.error;
-                    params.onSubmit = false;
+                    props.error = jqXHR.responseJSON.error;
+                    props.onSubmit = false;
                 });
             }
         })

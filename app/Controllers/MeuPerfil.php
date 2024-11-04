@@ -49,7 +49,7 @@ class MeuPerfil extends BaseController
         $rules['nova_senha'] = ['required'];
         $rules['confirmacao_nova_senha'] = ['required', 'matches[nova_senha]'];
         if (!$this->validateData($this->request->getRawInput(), $rules) or !$auth->hasUser()) {
-            $message = $auth->hasUser() ? [] : ['senha' => 'O campo senha não possui uma senha válida'];
+            $message = $auth->hasUser() ? [] : ['senha' => 'O campo senha não possui a senha atual correta.'];
             return $this->response->setStatusCode(422)->setJSON($message + $this->validator->getErrors());
         }
         $auth->user->senha = $this->request->getRawInputVar('nova_senha');
@@ -62,6 +62,20 @@ class MeuPerfil extends BaseController
 
     public function save(): ResponseInterface
     {
-        return $this->baseUpdate((new Auth)->model, session('id'), 'Perfil atualizado com sucesso!', 'Perfil não encontrado.');
+        $auth = new Auth;
+        if (empty($data = $auth->model->find(session('id')))) {
+            return $this->response->setStatusCode(400)->setJSON('Perfil não encontrado.');
+        }
+        $data->syncOriginal()->fill($this->request->getPost());
+        if (!$auth->model->update($data->id, $data)) {
+            return $this->response->setStatusCode(422)->setJSON($auth->model->errors());
+        }
+        return $this->response->setStatusCode(200)->setJSON([
+            'message' => 'Perfil atualizado com sucesso!',
+            'nome' => session('nome'),
+            'foto' => session('foto'),
+            'nomeEmpresa' => session('nome_empresa'),
+            'logomarca' => session('logomarca'),
+        ]);
     }
 }

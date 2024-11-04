@@ -39,7 +39,7 @@ use App\Enums\Usuario\TipoEnum;
             <label for="email" class="col-sm-2 col-form-label d-flex justify-content-end">Email <i
                         class="text-danger"> *</i></label>
             <div class="col">
-                <input type="email" class="form-control" id="email" name="email" value="<?= $auth->email ?>">
+                <input type="email" class="form-control" id="email" name="email" value="<?= $auth->email ?>" required>
                 <div class="invalid-feedback"></div>
             </div>
             <div class="col-auto">
@@ -49,9 +49,10 @@ use App\Enums\Usuario\TipoEnum;
             </div>
         </div>
         <div class="mb-3 row">
-            <label for="nome" class="col-sm-2 col-form-label d-flex justify-content-end">Nome</label>
+            <label for="nome" class="col-sm-2 col-form-label d-flex justify-content-end">Nome <i class="text-danger">
+                    *</i></label>
             <div class="col-sm-10">
-                <input type="text" class="form-control" id="nome" name="nome" value="<?= $auth->nome ?>">
+                <input type="text" class="form-control" id="nome" name="nome" value="<?= $auth->nome ?>" required>
                 <div class="invalid-feedback"></div>
             </div>
         </div>
@@ -241,7 +242,7 @@ use App\Enums\Usuario\TipoEnum;
                                     class="text-danger">*</i></label>
                         <div class="input-group">
                             <input type="text" name="senha" class="form-control new-password" id="inputPassword"
-                                   aria-describedby="inputPassword-addon">
+                                   aria-describedby="inputPassword-addon" required>
                             <button class="input-group-text px-1" type="button" id="inputPassword-addon">
                                 <i class="fa fa-eye"></i>
                             </button>
@@ -253,7 +254,7 @@ use App\Enums\Usuario\TipoEnum;
                                     class="text-danger">*</i></label>
                         <div class="input-group">
                             <input type="text" name="nova_senha" class="form-control new-password"
-                                   id="inputNewPassword" aria-describedby="inputNewPassword-addon">
+                                   id="inputNewPassword" aria-describedby="inputNewPassword-addon" required>
                             <button class="input-group-text px-1" type="button" id="inputNewPassword-addon">
                                 <i class="fa fa-eye"></i>
                             </button>
@@ -266,7 +267,7 @@ use App\Enums\Usuario\TipoEnum;
                         <div class="input-group">
                             <input type="text" name="confirmacao_nova_senha" class="form-control new-password"
                                    id="inputPasswordConfirmation"
-                                   aria-describedby="inputPasswordConfirmation-addon">
+                                   aria-describedby="inputPasswordConfirmation-addon" required>
                             <button class="input-group-text px-1" type="button"
                                     id="inputPasswordConfirmation-addon">
                                 <i class="fa fa-eye"></i>
@@ -300,6 +301,9 @@ use App\Enums\Usuario\TipoEnum;
     };
 
     window.saveSenha = () => {
+        if (!formValidate('#form_senha')) {
+            return false;
+        }
         bootbox.dialog({
             centerVertical: true,
             animate: false,
@@ -320,7 +324,6 @@ use App\Enums\Usuario\TipoEnum;
                             data: $('#form_senha').serialize(),
                             dataType: 'json',
                             beforeSend: () => {
-                                clearErrors('#form_senha');
                                 $('#btnSaveSenha').text('Salvando...');
                             },
                             success: (json, textStatus) => {
@@ -356,6 +359,9 @@ use App\Enums\Usuario\TipoEnum;
 
     $('.ajax-upload').on('submit', e => {
         e.preventDefault();
+        if (!formValidate('#form')) {
+            return false;
+        }
         $.ajax({
             url: '<?= url_to('meu_perfil') ?>',
             type: 'POST',
@@ -365,7 +371,6 @@ use App\Enums\Usuario\TipoEnum;
             contentType: false,
             dataType: 'json',
             beforeSend: () => {
-                clearErrors('#form');
                 $('#btnSave').text('<i class="fa fa-save"></i> Salvando...');
             },
             success: (json, textStatus) => {
@@ -373,7 +378,10 @@ use App\Enums\Usuario\TipoEnum;
                     toastInfo('Não há alterações a serem salvas.');
                 } else {
                     toastSuccess(json?.message);
-                    window.location.reload();
+                    Alpine.store('navbar').nome = json?.nome;
+                    Alpine.store('navbar').foto = json?.foto;
+                    Alpine.store('navbar').nomeEmpresa = json?.nomeEmpresa;
+                    Alpine.store('navbar').logomarca = json?.logomarca;
                 }
             },
             error: event => {

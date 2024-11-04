@@ -52,7 +52,7 @@
                 <form action="#" id="form_cargo" class="row">
                     <div class="col-12 mb-3">
                         <label for="nome" class="form-label">Nome <i class="text-danger">*</i></label>
-                        <input type="text" class="form-control" name="nome" id="nome">
+                        <input type="text" class="form-control" name="nome" id="nome" required>
                         <div class="invalid-feedback"></div>
                     </div>
                     <div class="col-3 mb-3">
@@ -87,7 +87,7 @@
                     </div>
                     <div class="col-12 mb-3">
                         <label for="nome_funcao" class="form-label">Nome <i class="text-danger">*</i></label>
-                        <input type="text" class="form-control" name="nome" id="nome_funcao">
+                        <input type="text" class="form-control" name="nome" id="nome_funcao" required>
                         <div class="invalid-feedback"></div>
                     </div>
                     <div class="col-4 mb-3">
@@ -221,6 +221,9 @@
     };
 
     window.saveCargo = () => {
+        if (!formValidate('#form_cargo')) {
+            return false;
+        }
         let url, type;
         if (save_method === 'add') {
             url = '<?= url_to('cargos_funcoes.create_cargo') ?>'
@@ -235,7 +238,6 @@
             data: $('#form_cargo').serialize(),
             dataType: 'json',
             beforeSend: () => {
-                clearErrors('#form_cargo');
                 $('#btnSaveCargo').text('Salvando...');
             },
             success: json => {
@@ -253,6 +255,9 @@
     };
 
     window.saveFuncao = () => {
+        if (!formValidate('#form_funcao')) {
+            return false;
+        }
         let url, type;
         if (save_method === 'add') {
             url = '<?= url_to('cargos_funcoes.create_funcao') ?>'
@@ -267,7 +272,6 @@
             data: $('#form_funcao').serialize(),
             dataType: 'json',
             beforeSend: () => {
-                clearErrors('#form_funcao');
                 $('#btnSaveFuncao').text('Salvando...');
             },
             success: json => {

@@ -1,8 +1,8 @@
 <nav class="header navbar fixed-top navbar-expand bg-dark-subtle clearfix bd-navbar">
     <div class="container-fluid">
             <span class="navbar-brand">
-                <img src="<?= base_url(session('logomarca') ?? '') ?>" title="<?= session('nome_empresa') ?>"
-                     alt="<?= session('nome_empresa') ?>">
+                <img x-data :src="$store.navbar.logomarca" :title="$store.navbar.nomeEmpresa"
+                     :alt="$store.navbar.nomeEmpresa">
             </span>
 
         <div class="collapse navbar-collapse bg-default" id="navbarNav">
@@ -13,14 +13,14 @@
                         <i class="fa fa-bars"></i></button>
                 </li>
                 <li class="nav-item mx-1 dropdown">
-                    <a href="#" class="d-flex align-items-center text-white text-decoration-none dropdown-toggle"
-                       data-bs-toggle="dropdown" aria-expanded="false" title="<?= session('nome') ?? 'Usuário' ?>">
+                    <a x-data href="#" class="d-flex align-items-center text-white text-decoration-none dropdown-toggle"
+                       data-bs-toggle="dropdown" aria-expanded="false" :title="$store.navbar.nome">
                         <!--                        <img src="-->
                         <?php //= 'https://github.com/mdo.png'//base_url('images/' . session('foto'))                           ?><!--"-->
                         <!--                             alt="" width="32" height="32" class="rounded-circle me-2">-->
-                        <img src="<?= base_url(session('foto') ?? '') ?>" width="32" height="32"
+                        <img :src="$store.navbar.foto" width="32" height="32"
                              class="rounded-circle me-2" alt="">
-                        <span class="text-truncate"><?= session('nome') ?? 'Usuário' ?></span>
+                        <span class="text-truncate" x-text="$store.navbar.nome"></span>
                     </a>
                     <ul class="dropdown-menu text-small text-light shadow" style="">
                         <li><a class="dropdown-item" href="<?= url_to('meu_perfil') ?>"><i

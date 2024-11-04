@@ -19,11 +19,11 @@
 
 <div class="login-wrapper" x-data="{error: null, logged: null, onSubmit: false}">
     <div id="alert" style="margin: 10px auto;">
-        <div class="alert alert-success" role="alert" x-show="logged">
+        <div class="alert alert-success" role="alert" x-show="logged !== null" x-transition>
             <i class="fa fa-exclamation-circle"></i>
             <span x-html="logged"></span>
         </div>
-        <div class="alert alert-danger" role="alert" x-show="error">
+        <div class="alert alert-danger" role="alert" x-show="error !== null" x-transition>
             <i class='fa fa-exclamation-triangle'></i>
             <span x-html="error"></span>
         </div>
@@ -67,7 +67,7 @@
 <script type="module">
     let aviso = $('#alert');
 
-    window.ajaxForm = (form, params) => {
+    window.ajaxForm = (form, props) => {
         $.ajax({
             url: form.action,
             type: 'POST',
@@ -77,21 +77,21 @@
             beforeSend: () => {
                 $('html, body').animate({scrollTop: 0}, 1500);
                 aviso.slideDown();
-                params.onSubmit = true;
-                params.error = params.logged = null;
+                props.onSubmit = true;
+                props.error = props.logged = null;
             },
             success: data => {
                 aviso.fadeIn('slow', () => {
-                    params.logged = data.message;
+                    props.logged = data.message;
                 });
             },
             error: jqXHR => {
                 aviso.fadeIn('slow', () => {
-                    params.error = jqXHR.responseJSON.error;
+                    props.error = jqXHR.responseJSON.error;
                 });
             },
             complete: () => {
-                params.onSubmit = false;
+                props.onSubmit = false;
             }
         })
     }

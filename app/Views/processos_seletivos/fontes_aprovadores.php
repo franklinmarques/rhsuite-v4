@@ -85,7 +85,7 @@
                 <form action="#" id="form_fonte" class="row">
                     <div class="col-12 mb-3">
                         <label for="nome" class="form-label">Nome da fonte <i class="text-danger">*</i></label>
-                        <input type="text" class="form-control" name="nome" id="nome">
+                        <input type="text" class="form-control" name="nome" id="nome" required>
                         <div class="invalid-feedback"></div>
                     </div>
                 </form>
@@ -110,15 +110,15 @@
             <div class="modal-body">
                 <form action="#" id="form_aprovador" class="row">
                     <div class="col-12 mb-3">
-                        <label for="cargo" class="form-label">Filtrar por cargo</label>
-                        <select id="cargo" name="cargo" class="form-select">
+                        <label for="cargo" class="form-label">Filtrar por cargo <i class="text-danger">*</i></label>
+                        <select id="cargo" name="cargoo" class="form-select" required>
                             <option value="">selecione...</option>
                         </select>
                         <div class="invalid-feedback"></div>
                     </div>
                     <div class="col-12 mb-3">
-                        <label for="id_usuario" class="form-label">Aprovador(a)</label>
-                        <select id="id_usuario" name="id_usuario" class="form-select">
+                        <label for="id_usuario" class="form-label">Aprovador(a) <i class="text-danger">*</i></label>
+                        <select id="id_usuario" name="id_usuario" class="form-select" required>
                             <option value="">selecione...</option>
                         </select>
                         <div class="invalid-feedback"></div>
@@ -138,7 +138,12 @@
 
 <?= $this->section('scripts') ?>
 <script type="module">
-    let save_method, id_fonte = '';
+    let id_fonte = '';
+
+    // const v = new FormValidation('#form', {
+    //     nome: ['required', 'max_length[255]'],
+    // }).required();
+
 
     const modalFonte = new bootstrap.Modal('#modal_fonte');
     const modalAprovador = new bootstrap.Modal('#modal_aprovador');
@@ -193,10 +198,10 @@
     });
 
     window.addFonte = () => {
-        save_method = 'add';
+        Alpine.store('saveMethod', 'add');
         $('#form_fonte')[0].reset();
         clearErrors('#form_fonte');
-        modalFonte.show();
+        modalFonte.show('');
         $('#modal_fonte .modal-title').text('Nova fonte de candidatos');
     };
 
@@ -206,7 +211,7 @@
             type: 'GET',
             dataType: 'json',
             beforeSend: () => {
-                save_method = 'update';
+                Alpine.store('saveMethod', 'update');
                 $('#form_fonte')[0].reset();
                 clearErrors('#form_fonte');
             },
@@ -225,7 +230,7 @@
             type: 'GET',
             dataType: 'json',
             beforeSend: () => {
-                save_method = 'add';
+                Alpine.store('saveMethod', 'add');
                 $('#form_aprovador')[0].reset();
                 clearErrors('#form_aprovador');
             },
@@ -238,8 +243,11 @@
     };
 
     window.saveFonte = () => {
+        if (!formValidate('#form_fonte')) {
+            return false;
+        }
         let url, type;
-        if (save_method === 'add') {
+        if (Alpine.store('saveMethod') === 'add') {
             url = '<?= url_to('processos_seletivos.fontes_aprovadores.create_fonte') ?>'
             type = 'POST';
         } else {
@@ -252,7 +260,6 @@
             data: $('#form_fonte').serialize(),
             dataType: 'json',
             beforeSend: () => {
-                clearErrors('#form_fonte');
                 $('#btnSaveFonte').text('Salvando...');
             },
             success: (json, textStatus) => {
@@ -274,13 +281,15 @@
     };
 
     window.saveAprovador = () => {
+        if (!formValidate('#form_aprovador')) {
+            return false;
+        }
         $.ajax({
             url: '<?= url_to('processos_seletivos.fontes_aprovadores.create_aprovador') ?>',
             type: 'POST',
             data: $('#form_aprovador').serialize(),
             dataType: 'json',
             beforeSend: () => {
-                clearErrors('#form_aprovador');
                 $('#btnSaveAprovador').text('Salvando...');
             },
             success: json => {
