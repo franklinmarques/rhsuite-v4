@@ -66,7 +66,8 @@ trait EnumLabelsTrait
             $label = is_numeric($label = $enum->label()) ? $label : "'$label'";
             $cases[] = "WHEN $value THEN $label";
         }
-        $cases[] = 'ELSE NULL END AS `' . (strlen($alias) > 0 ? $alias : substr(strrchr($field, '.'), 1)) . '`';
+        $field = str_contains($field, '.') ? substr(strrchr($field, '.'), 1) : $field;
+        $cases[] = 'ELSE NULL END AS `' . (strlen($alias) > 0 ? $alias : $field) . '`';
         return implode(' ', $cases);
     }
 }
