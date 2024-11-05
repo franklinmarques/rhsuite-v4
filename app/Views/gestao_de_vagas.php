@@ -130,14 +130,12 @@
                     </div>
                     <div class="col-6 mb-3">
                         <label for="estado_vaga" class="form-label">Estado da vaga</label>
-                        <?= form_dropdown('estado_vaga', $estados, '', 'id="estado_vaga" class="form-select" onchange="searchCidades()"') ?>
+                        <?= form_dropdown('estado_vaga', $estados, '', 'id="estado_vaga" class="form-select"') ?>
                         <div class="invalid-feedback"></div>
                     </div>
                     <div class="col-12 mb-3">
                         <label for="cidade_vaga" class="form-label">Cidade da vaga</label>
-                        <select class="form-select" name="cidade_vaga" id="cidade_vaga">
-                            <option value="">selecione...</option>
-                        </select>
+                        <input type="text" class="form-control" name="cidade_vaga" id="cidade_vaga">
                         <div class="invalid-feedback"></div>
                     </div>
                     <div class="col-12 mb-3">
@@ -289,20 +287,6 @@
             },
             success: json => {
                 $('#id_funcao').html($(json?.funcoes).html());
-            }
-        });
-    };
-
-    window.searchCidades = () => {
-        $.ajax({
-            url: '<?= url_to('gestao_de_vagas.search_cidades') ?>',
-            type: 'GET',
-            dataType: 'json',
-            data: {
-                uf: $('#estado_vaga').val()
-            },
-            success: json => {
-                $('#cidade_vaga').html($(json?.cidades).html());
             }
         });
     };

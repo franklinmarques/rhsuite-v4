@@ -76,7 +76,6 @@ class GestaoDeVagas extends BaseController
         $data->requisicoes_pessoal = form_dropdown('', $this->gerRequisicoesDePessoal(), '');
         $data->cargos = form_dropdown('', $this->getCargos(), '');
         $data->funcoes = form_dropdown('', ['' => 'selecione...']);
-        $data->cidades = form_dropdown('', ['' => 'selecione...']);
         return $this->response->setJSON($data);
     }
 
@@ -88,20 +87,7 @@ class GestaoDeVagas extends BaseController
         $data->requisicoes_pessoal = form_dropdown('', $this->gerRequisicoesDePessoal(), $data->id_requisicao_pessoal);
         $data->cargos = form_dropdown('', $this->getCargos(), $data->id_cargo);
         $data->funcoes = form_dropdown('', $this->getFuncoes($data->id_cargo), $data->id_funcao);
-        $data->cidades = form_dropdown('', $this->getCidades($data->estado_vaga), $data->cidade_vaga);
         return $this->response->setJSON($data);
-    }
-
-    public function searchFuncoes(): ResponseInterface
-    {
-        $funcoes = $this->getFuncoes($this->request->getGet('id_cargo'));
-        return $this->response->setJSON(['funcoes' => form_dropdown('', $funcoes)]);
-    }
-
-    public function searchCidades(): ResponseInterface
-    {
-        $cidades = $this->getCidades($this->request->getGet('uf'));
-        return $this->response->setJSON(['cidades' => form_dropdown('', $cidades)]);
     }
 
     public function create(): ResponseInterface
@@ -153,17 +139,5 @@ class GestaoDeVagas extends BaseController
             ->get()
             ->getResult();
         return ['' => 'selecione...'] + array_column($funcoes, 'nome', 'id');
-    }
-
-    public function getCidades(string $uf = null): array
-    {
-        $cidades = db_connect()
-            ->table('municipios a')
-            ->join('estados b', 'b.cod_uf = a.cod_uf')
-            ->where('b.uf', $uf)
-            ->orderBy('a.municipio')
-            ->get()
-            ->getResult();
-        return ['' => 'selecione...'] + array_column($cidades, 'municipio', 'municipio');
     }
 }
