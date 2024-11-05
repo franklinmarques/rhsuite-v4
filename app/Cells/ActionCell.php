@@ -5,7 +5,8 @@ namespace App\Cells;
 class ActionCell
 {
     /**
-     * Cria botão de ir para outra página na mesma aba.
+     * Cria botão default de ir para outra página na mesma aba.
+     *
      * @param string $href
      * @param string $title
      * @param string $text
@@ -20,7 +21,7 @@ class ActionCell
     }
 
     /**
-     * Cria botão de abrir página em uma nova aba.
+     * Cria botão default de abrir página em uma nova aba.
      *
      * @param string $href
      * @param string $title
@@ -38,7 +39,7 @@ class ActionCell
     }
 
     /**
-     * Cria botão de imprimir arquivo a partir de uma nova aba.
+     * Cria botão azul de imprimir arquivo a partir de uma nova aba.
      *
      * @param string $href
      * @param string $title
@@ -154,7 +155,7 @@ class ActionCell
     }
 
     /**
-     * Cria botão com ícone de exclusão.
+     * Cria botão vermelho com ícone de exclusão.
      *
      * @param string $onclick
      * @param string $title

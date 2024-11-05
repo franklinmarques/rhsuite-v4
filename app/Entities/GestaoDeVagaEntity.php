@@ -5,6 +5,8 @@ namespace App\Entities;
 use App\Entities\Relations\EmpresaCargoTrait;
 use App\Entities\Relations\EmpresaFuncaoTrait;
 use App\Entities\Relations\UsuarioEmpresaTrait;
+use App\Enums\GestaoDeVaga\StatusEnum;
+use App\Enums\GestaoDeVaga\TipoVinculoEnum;
 use App\Models\RequisicaoDePessoalModel;
 use App\Libraries\Entity;
 use CodeIgniter\I18n\Time;
@@ -39,12 +41,12 @@ class GestaoDeVagaEntity extends Entity
     use EmpresaCargoTrait, EmpresaFuncaoTrait, UsuarioEmpresaTrait;
 
     protected $datamap = [];
-    protected $dates   = ['created_at', 'updated_at'];
-    protected $casts   = [
+    protected $dates = ['created_at', 'updated_at'];
+    protected $casts = [
         'codigo' => 'int',
         'id_empresa' => 'int',
         'data_abertura' => 'datetime',
-        'status' => 'int-bool',
+        'status' => 'int',
         'id_requisicao_pessoal' => 'int',
         'id_cargo' => '?int',
         'id_funcao' => '?int',
@@ -56,7 +58,7 @@ class GestaoDeVagaEntity extends Entity
         'estado_vaga' => '?string',
         'cidade_vaga' => '?string',
         'bairro_vaga' => '?string',
-        'tipo_vinculo' => 'int-bool',
+        'tipo_vinculo' => 'int',
         'remuneracao' => 'float',
         'beneficios' => '?string',
         'horario_trabalho' => '?string',
@@ -66,5 +68,15 @@ class GestaoDeVagaEntity extends Entity
     public function getRequisicaoDePessoal(): RequisicaoDePessoalEntity|array|null
     {
         return $this->id_requisicao_pessoal ? (new RequisicaoDePessoalModel)->find($this->id_requisicao_pessoal) : null;
+    }
+
+    public function setStatus(int $value): void
+    {
+        $this->attributes['status'] = StatusEnum::tryFrom($value)?->value;
+    }
+
+    public function setTipoVinculo(int $value): void
+    {
+        $this->attributes['tipo_vinculo'] = TipoVinculoEnum::tryFrom($value)?->value;
     }
 }

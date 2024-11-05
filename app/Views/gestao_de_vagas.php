@@ -68,18 +68,18 @@
                 <form action="#" id="form_vaga" class="row">
                     <div class="col-4 mb-3">
                         <label for="codigo" class="form-label">Código <i class="text-danger">*</i></label>
-                        <input type="text" class="form-control" name="codigo" id="codigo" readonly>
+                        <input type="text" class="form-control" name="codigo" id="codigo" required readonly>
                         <div class="invalid-feedback"></div>
                     </div>
                     <div class="col-4 mb-3">
                         <label for="status" class="form-label">Status <i class="text-danger">*</i></label>
-                        <?= form_dropdown('status', $status, '', 'id="status" class="form-select"') ?>
+                        <?= form_dropdown('status', $status, '', 'id="status" class="form-select" required') ?>
                         <div class="invalid-feedback"></div>
                     </div>
                     <div class="col-4 mb-3">
                         <label for="id_requisicao_pessoal" class="form-label">Requisição de Pessoal <i
                                     class="text-danger">*</i></label>
-                        <select class="form-select" name="id_requisicao_pessoal" id="id_requisicao_pessoal">
+                        <select class="form-select" name="id_requisicao_pessoal" id="id_requisicao_pessoal" required>
                             <option value="">selecione...</option>
                         </select>
                         <div class="invalid-feedback"></div>
@@ -125,7 +125,7 @@
                     <div class="col-6 mb-3">
                         <label for="quantidade" class="form-label">Qtde. vagas <i
                                     class="text-danger">*</i></label>
-                        <input type="text" class="form-control" name="quantidade" id="quantidade">
+                        <input type="text" class="form-control" name="quantidade" id="quantidade" required>
                         <div class="invalid-feedback"></div>
                     </div>
                     <div class="col-6 mb-3">
@@ -148,14 +148,14 @@
                     <div class="col-6 mb-3">
                         <label for="tipo_vinculo" class="form-label">Tipo de vínculo <i
                                     class="text-danger">*</i></label>
-                        <?= form_dropdown('tipo_vinculo', $tiposDeVinculo, '', 'id="tipo_vinculo" class="form-select"') ?>
+                        <?= form_dropdown('tipo_vinculo', $tiposDeVinculo, '', 'id="tipo_vinculo" class="form-select" required') ?>
                         <div class="invalid-feedback"></div>
                     </div>
                     <div class="col-6 mb-3">
                         <label for="remuneracao" class="form-label">Remuneração <i class="text-danger">*</i></label>
                         <div class="input-group">
                             <span class="input-group-text">R$</span>
-                            <input name="remuneracao" id="remuneracao" type="text" class="form-control">
+                            <input name="remuneracao" id="remuneracao" type="text" class="form-control" required>
                         </div>
                     </div>
                     <div class="col-12 mb-3">

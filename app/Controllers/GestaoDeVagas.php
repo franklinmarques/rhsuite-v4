@@ -88,7 +88,7 @@ class GestaoDeVagas extends BaseController
         $data->requisicoes_pessoal = form_dropdown('', $this->gerRequisicoesDePessoal(), $data->id_requisicao_pessoal);
         $data->cargos = form_dropdown('', $this->getCargos(), $data->id_cargo);
         $data->funcoes = form_dropdown('', $this->getFuncoes($data->id_cargo), $data->id_funcao);
-        $data->cidades = form_dropdown('', $this->getCidades(), $data->cidade_vaga);
+        $data->cidades = form_dropdown('', $this->getCidades($data->estado_vaga), $data->cidade_vaga);
         return $this->response->setJSON($data);
     }
 
