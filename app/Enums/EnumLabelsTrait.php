@@ -24,7 +24,7 @@ trait EnumLabelsTrait
     public static function filter($enums, ?string $gender = null): array
     {
         $data = [null => $gender == 'F' ? 'Todas' : 'Todos'];
-        $labels = array_intersect_key(self::labels(), array_flip($enums));
+        $labels = array_intersect_key(self::enums(), array_flip($enums));
         return $data + array_combine($labels, $labels);
     }
 
