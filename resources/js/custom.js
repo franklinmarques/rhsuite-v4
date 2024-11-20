@@ -262,6 +262,67 @@ function createToast(theme, message) {
     setTimeout(() => element.remove(), 7000);
 }
 
+// SEARCH FILTER
+
+const SearchFilter = class {
+    constructor(init, callback) {
+        this.btnFiltro = document.querySelector(init);
+        const badge = this.btnFiltro.querySelector('.badge');
+        this.totalFilters = badge === null ? 0 : parseInt(badge.innerText);
+        this.filtro = document.querySelector(this.btnFiltro.dataset.bsTarget);
+        this.formFiltro = this.filtro.querySelector('form');
+        this.urlFiltro = window.location.origin + window.location.pathname;
+        this.callback = callback;
+
+        ['show.bs.collapse', 'hide.bs.collapse'].forEach(eventName => this.filtro.addEventListener(eventName, event => {
+            const badge = this.totalFilters > 0 ? ' <span class="badge rounded-pill text-bg-warning">' + this.totalFilters + '</span>' : '';
+            if (event.type === 'show.bs.collapse') {
+                this.btnFiltro.setAttribute('title', 'Ocultar filtros');
+                this.btnFiltro.innerHTML = '<i class="fa fa-eye-slash"></i><span class="d-none d-sm-inline"> Filtros</span>' + badge;
+            } else if (event.type === 'hide.bs.collapse') {
+                this.btnFiltro.setAttribute('title', 'Exibir filtros');
+                this.btnFiltro.innerHTML = '<i class="fa fa-eye"></i><span class="d-none d-sm-inline"> Filtros</span>' + badge;
+            }
+        }));
+
+        ['reset', 'submit'].forEach(eventName => this.formFiltro.addEventListener(eventName, event => {
+            event.preventDefault();
+            if (event.type === 'reset') {
+                event.currentTarget.querySelectorAll('input, select, textarea').forEach(i => {
+                    i.value = '';
+                })
+            }
+            const formData = event.type === 'submit' ? new FormData(event.currentTarget, event.submitter) : new FormData(event.currentTarget);
+            const q = [];
+            for (const [key, value] of Object.entries(Object.fromEntries(formData))) {
+                if (value.length > 0) {
+                    q.push(encodeURI(`${key}=${value}`));
+                }
+            }
+            this.totalFilters = q.length;
+            this.filtro.dispatchEvent(new Event('show.bs.collapse'));
+            history.replaceState({}, null, encodeURI(this.urlFiltro + (this.totalFilters ? '?' + q.join('&') : '')));
+            this.callback();
+        }));
+    }
+
+    serializeData = () => decodeURI((new URLSearchParams(window.location.search)).toString());
+
+    fillForm = data => {
+        for (const [key, value] of Object.entries(data)) {
+            this.fillData(key, value);
+        }
+    };
+    fillData = (key, value) => {
+        const element = this.formFiltro.querySelector(`[name="${key}"]`);
+        const options = new DOMParser().parseFromString(value, 'text/html').querySelector('select');
+        if (element !== null && options !== null) {
+            element.innerHTML = options.innerHTML;
+        }
+    };
+}
+window.SearchFilter = SearchFilter;
+
 // FORM VALIDATION
 
 window.formValidate = form => {
@@ -404,12 +465,16 @@ window.formValidate = form => {
         }
         if (!element.checkValidity()) {
             isValid = false;
+            // if (element.classList.contains('flatpickr')) {
+            //     $(element).next('input.input').addClass('is-invalid');
+            // } else {
+            // }
+            element.classList.add('is-invalid');
+            let currentElement = element;
             if (element.classList.contains('flatpickr')) {
-                $(element).next('input.input').addClass('is-invalid');
-            } else {
-                element.classList.add('is-invalid');
+                currentElement = $(element).prev('input.flatpickr.flatpickr-input')[0];
             }
-            const label = $(form).find('label[for="' + element.id + '"]');
+            const label = $(form).find('label[for="' + currentElement.id + '"]');
             $(label).parent().find('div.invalid-feedback').show().text(element.validationMessage);
         }
     });
