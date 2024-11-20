@@ -9,12 +9,6 @@ use CodeIgniter\HTTP\CLIRequest;
 use CodeIgniter\HTTP\IncomingRequest;
 use stdClass;
 
-/**
- * Created by PhpStorm.
- * User: frank
- * Date: 09/01/2019
- * Time: 01:51
- */
 class DataTables
 {
     /**
@@ -367,14 +361,18 @@ class DataTables
 
         // If list fields has cleared, set the query result again
         if (empty($fields)) {
-            $query = $this->db->query("SELECT $this->alias* FROM ($subquery) $this->alias");
+            $query = $this->db->query("SELECT $this->alias.* FROM ($subquery) $this->alias");
             $fields = $query->getFieldNames();
         }
 
         // Set number of total fields returned
-        $this->queryResult = $query->getResultObject();
-        $this->recordsTotal = $query->getNumRows();
 
+
+
+
+
+//        $this->queryResult = $query->getResultObject();
+        $this->recordsTotal = $query->getNumRows();
         // Prepare select fields
         $select = array_intersect($this->select, $fields);
         if (empty($select)) {

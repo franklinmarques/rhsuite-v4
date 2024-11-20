@@ -62,7 +62,7 @@ class MenuBuilder
         }
         $title = array_key_exists('title', $item) ? $item['title'] : '';
         $icon = array_key_exists('icon', $item) ? '<i class="fa fa-' . $item['icon'] . '"></i> ' : '';
-        $url = array_key_exists('url', $item) ? base_url($item['url']) : '#';
+        $url = array_key_exists('route', $item) ? url_to($item['route']) : '#';
         $isActive = '';
         if ($url == current_url()) {
             $isActive = ' class="active"';

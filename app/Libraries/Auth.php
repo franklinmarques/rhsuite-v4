@@ -199,7 +199,7 @@ class Auth
             'logomarca' => $this->user->logomarca?->getClientPath(),
             'foto' => $this->user->foto?->getClientPath(),
             'foto_descricao' => $this->user?->foto_descricao?->getClientPath(),
-            'depto' => $this->user?->id_depto,
+            'departamento' => $this->user?->id_depto,
             'area' => $this->user?->id_area,
             'setor' => $this->user?->id_setor,
             'cargo' => $this->user?->id_cargo,
