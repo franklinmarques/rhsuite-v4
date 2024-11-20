@@ -58,7 +58,7 @@
             <div class="modal-body">
                 <form action="#" id="form_email_de_apoio" class="row">
                     <div class="col-12 mb-3">
-                        <label for="email" class="form-label">E-mail <i class="text-danger">*</i></label>
+                        <label for="email" class="form-label">E-mail</label>
                         <input type="email" class="form-control" name="email" id="email" required>
                         <div class="invalid-feedback"></div>
                     </div>
@@ -68,13 +68,12 @@
                         <div class="invalid-feedback"></div>
                     </div>
                     <div class="col-12 mb-3">
-                        <label for="colaborador" class="form-label">Colaborador(a) <i class="text-danger">*</i></label>
+                        <label for="colaborador" class="form-label">Colaborador(a)</label>
                         <input type="text" class="form-control" name="colaborador" id="colaborador" required>
                         <div class="invalid-feedback"></div>
                     </div>
                     <div class="col-12 mb-3">
-                        <label for="tipo_colaborador" class="form-label">Tipo de colaborador(a) <i
-                                    class="text-danger">*</i></label>
+                        <label for="tipo_colaborador" class="form-label">Tipo de colaborador(a)</label>
                         <?= form_dropdown('tipo_usuario', $tiposColaborador, '', 'id="tipo_colaborador" class="form-select" required') ?>
                         <div class="invalid-feedback"></div>
                     </div>

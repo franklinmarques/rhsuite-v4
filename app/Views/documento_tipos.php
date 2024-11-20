@@ -24,17 +24,19 @@
                     documento
                 </button>
             </div>
-            <table id="table_documento_tipos" class="table table-striped table-sm mt-4 w-100">
-                <thead>
-                <tr>
-                    <th scope="col" class="text-end">#</th>
-                    <th scope="col" class="text-center">Categoria</th>
-                    <th scope="col">Descrição</th>
-                    <th scope="col" class="text-center">Ações</th>
-                </tr>
-                </thead>
-                <tbody class="table-group-divider align-top"></tbody>
-            </table>
+            <div class="table-responsive">
+                <table id="table_documento_tipos" class="table table-striped table-sm mt-4 w-100">
+                    <thead>
+                    <tr>
+                        <th scope="col" class="text-end">#</th>
+                        <th scope="col" class="text-center">Categoria</th>
+                        <th scope="col">Descrição</th>
+                        <th scope="col" class="text-center">Ações</th>
+                    </tr>
+                    </thead>
+                    <tbody class="table-group-divider align-top"></tbody>
+                </table>
+            </div>
         </div>
     </div>
 </section>
@@ -63,7 +65,7 @@
                         <div class="invalid-feedback"></div>
                     </div>
                     <div class="col-12 mb-3">
-                        <label for="descricao" class="form-label">Descrição <i class="text-danger">*</i></label>
+                        <label for="descricao" class="form-label">Descrição</label>
                         <textarea type="text" class="form-control" name="descricao" id="descricao"></textarea>
                         <div class="invalid-feedback"></div>
                     </div>

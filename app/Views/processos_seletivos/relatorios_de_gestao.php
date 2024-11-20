@@ -25,7 +25,7 @@
                     <button id="btnFiltro" class="btn btn-sm btn-secondary" type="button"
                             data-bs-toggle="collapse" data-bs-target="#collapseFiltro" aria-expanded="false"
                             aria-controls="collapseFiltro" title="Exibir filtros">
-                        <i class="fa fa-eye"></i><span class="d-none d-sm-inline"> Exibir filtros</span>
+                        <i class="fa fa-eye"></i><span class="d-none d-sm-inline"> Filtros</span>
                         <?php if ($totalFilters): ?>
                             <span class="badge rounded-pill text-bg-warning"><?= $totalFilters ?></span>
                         <?php endif; ?>
@@ -33,7 +33,7 @@
                 </div>
                 <div class="col-auto">
                     <a id="xlsx" class="btn btn-sm btn-default" href="#" target="_blank">
-                        <i class="fa fa-print"></i> Exportar planilha .xlsx
+                        <i class="fa fa-print"></i> Planilha .xlsx
                     </a>
                 </div>
             </div>
@@ -52,14 +52,13 @@
                                        value="<?= $mesAnoTermino ?>" class="form-control text-center flatpickr">
                             </div>
                             <div class="col-12">
-                                <button type="button" class="btn btn-sm btn-secondary" id="btnLimparFiltros"
-                                        onclick="limparFiltros()">
+                                <button type="reset" class="btn btn-sm btn-secondary" id="btnLimparFiltros">
                                     <i class="fa fa-eraser"></i> Limpar filtros
                                 </button>
                             </div>
                             <div class="col-12">
-                                <button type="button" class="btn btn-sm btn-default float-end"
-                                        id="btnFiltrarResultados" onclick="filtrarResultados()">
+                                <button type="submit" class="btn btn-sm btn-default float-end"
+                                        id="btnFiltrarResultados">
                                     <i class="fa fa-filter"></i> Filtrar resultados
                                 </button>
                             </div>
@@ -128,6 +127,8 @@
         ]
     });
 
+    const filtro = new SearchFilter('#btnFiltro', () => tableRelatoriosDeGestao.draw());
+
     const tableRelatoriosDeGestao = new DataTable('#table_relatorios_de_gestao', {
         processing: true,
         serverSide: true,
@@ -135,7 +136,7 @@
         lengthMenu: [[5, 10, 25, 50, 100, 250, 500, -1], [5, 10, 25, 50, 100, 250, 500, 'Todos']],
         order: [[0, 'desc']],
         ajax: {
-            url: '<?= url_to('processos_seletivos.relatorios_de_gestao.list') ?>',
+            url: '<?= url_to('relatorios_de_gestao.list') ?>',
             type: 'POST',
             data: d => {
                 d.mes_ano_inicio = $('#mes_ano_inicio').val();
@@ -183,40 +184,10 @@
                 search = '?' + q.join('&');
             }
 
-            $('#xlsx').prop('href', '<?= url_to('processos_seletivos.relatorios_de_gestao.export_xlsx'); ?>' + search);
+            $('#xlsx').prop('href', '<?= url_to('relatorios_de_gestao.export_xlsx'); ?>' + search);
         },
         rowsGroup: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
     });
-
-    let totalFiltros = parseInt('<?= $totalFilters ?>');
-    const filtro = document.getElementById('collapseFiltro');
-
-    ['show.bs.collapse', 'hide.bs.collapse'].forEach(event => filtro.addEventListener(event, mudarBtnFiltro))
-
-    function mudarBtnFiltro(e) {
-        const badge = totalFiltros ? ' <span class="badge rounded-pill text-bg-warning">' + totalFiltros + '</span>' : '';
-        if (e.type === 'show.bs.collapse') {
-            $('#btnFiltro').prop('title', 'Ocultar filtros')
-                .html('<i class="fa fa-eye-slash"></i><span class="d-none d-sm-inline"> Ocultar filtros</span>' + badge);
-        } else if (e.type === 'hide.bs.collapse') {
-            $('#btnFiltro').prop('title', 'Exibir filtros')
-                .html('<i class="fa fa-eye"></i><span class="d-none d-sm-inline"> Exibir filtros</span>' + badge);
-        }
-    }
-
-    window.filtrarResultados = () => {
-        const q = $('#form_filtro').serializeArray().filter(i => i.value);
-        totalFiltros = q.length;
-        filtro.dispatchEvent(new Event('show.bs.collapse'));
-        const new_url = encodeURI('<?= url_to('processos_seletivos.relatorios_de_gestao') ?>' + (totalFiltros ? '?' + $.param(q) : ''));
-        history.replaceState({}, null, new_url);
-        tableRelatoriosDeGestao.draw();
-    };
-
-    window.limparFiltros = () => {
-        $('#form_filtro').find('select, input').val('');
-        filtrarResultados();
-    };
 
 </script>
 <?= $this->endSection() ?>

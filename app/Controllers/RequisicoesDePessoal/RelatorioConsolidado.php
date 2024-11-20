@@ -53,13 +53,13 @@ class RelatorioConsolidado extends BaseController
         $subQuery = $db->table('requisicoes_pessoal a')
             ->select('b.*', false)
             ->join('requisicoes_pessoal_candidatos b', 'b.id_requisicao = a.id')
-            ->where("(b.status != 'E' OR b.status IS NULL)", null, false);
-        if ($dataInicio) {
-            $subQuery->where('a.data_abertura >=', $dataInicio);
-        }
-        if ($dataTermino) {
-            $subQuery->where('a.data_abertura <=', $dataTermino);
-        }
+            ->where("(b.status != 'E' OR b.status IS NULL)", null, false)
+            ->when($dataInicio, static function ($subQuery, $dataInicio) {
+                $subQuery->where('a.data_abertura >=', $dataInicio);
+            })
+            ->when($dataTermino, static function ($subQuery, $dataTermino) {
+                $subQuery->where('a.data_abertura <=', $dataTermino);
+            });
 
         $data['qtdeCandidatosTrabalhados'] = $db->newQuery()
             ->fromSubquery($subQuery, 's')

@@ -19,31 +19,32 @@ use App\Models\EmpresaDepartamentoModel;
 use App\Models\GestaoDeVagaModel;
 use App\Models\RequisicaoDePessoalModel;
 use App\Models\UsuarioModel;
+use CodeIgniter\Email\Email;
 use CodeIgniter\Exceptions\PageNotFoundException;
 use CodeIgniter\HTTP\ResponseInterface;
 use ReflectionException;
 
 class Home extends BaseController
 {
-    public function index(): string
+    public function index(?string $modulo = null): string
     {
         $data = $this->getQueryParams();
         $totalFilters = count($data);
-        $filters = ['status', 'estagio', 'municipio', 'cargo', 'funcao', 'inicio', 'termino'];
-        $data = array_merge(array_combine($filters, array_pad([], count($filters), '')), $data);
-        $data = $this->getFilters($data, $filters);
+        $data = $this->getFilters($data, ['inicio', 'termino']);
+        $data['modulo'] = match ($modulo) {
+            'cd' => ' - Cuidadores',
+            'ei' => ' - Educação Inclusiva',
+            'papd' => ' - Pacientes',
+            'st' => ' - Serviços Terceirizados',
+            default => '',
+        };
         $data['totalFilters'] = $totalFilters;
-        $data['statusSelect'] = StatusEnum::enums();
-        $data['estagios'] = EstagioEnum::enums();
-        $data['departamento'] = $this->request->getGet('departamento');
-        $data['nivel'] = $this->request->getGet('nivel');
-        $data['tipo'] = $this->request->getGet('tipo');
         return view('requisicoes_de_pessoal/home', $data);
     }
 
-    private static function getPermission(): bool
+    private static function getPermissionGestor(): bool
     {
-        return !(in_array(session('tipo'), [
+        return (in_array(session('tipo'), [
                 TipoEnum::EMPRESA->value,
                 TipoEnum::SELECIONADOR->value,
                 TipoEnum::SELECIONADOR_REQUISITANTE->value,
@@ -60,14 +61,14 @@ class Home extends BaseController
             session('depto') == 'Gestão de Pessoas');
     }
 
-    private static function getPermissionTipo(): bool
+    private static function getPermissionTipoEmpresa(): bool
     {
-        return session('tipo') != TipoEnum::EMPRESA->value;
+        return session('tipo') == TipoEnum::EMPRESA->value;
     }
 
-    private static function getPermissionNivel(): bool
+    private static function getPermissionNivelSelecionador(): bool
     {
-        return session('nivel') != NivelAcessoEnum::SELECIONADOR->value;
+        return session('nivel') == NivelAcessoEnum::SELECIONADOR->value;
     }
 
     public function list(): ResponseInterface
@@ -78,7 +79,10 @@ class Home extends BaseController
         $qb = db_connect()
             ->table('requisicoes_pessoal a')
             ->select('a.id, a.numero, a.data_abertura, a.data_fechamento, a.data_cancelamento')
-            ->select('a.justificativa_contratacao, a.status, a.estagio, a.selecionador')
+            ->select(JustificativaContratacaoEnum::dbCase('a.justificativa_contratacao'))
+            ->select(StatusEnum::dbCase('a.status'))
+            ->select(EstagioEnum::dbCase('a.estagio'))
+            ->select('a.selecionador')
             ->select(["CONCAT_WS('/', b.nome, c.nome) AS cargo_funcao"], false)
             ->select(["CONCAT_WS('/', d.nome, e.nome) AS depto_area"], false)
             ->select('a.numero_vagas, a.previsao_inicio, a.tipo_vaga')
@@ -90,6 +94,7 @@ class Home extends BaseController
             ->select(["CONCAT_WS(' - ', CONCAT_WS('/', d.nome, e.nome), f.nome) AS estrutura"], false)
             ->select(["IF(a.tipo_vaga = 'I', g.nome, a.requisitante_externo) AS requisitante"], false)
             ->select('a.requisitante_interno, a.aprovado_por, a.data_aprovacao, a.requisicao_confidencial, a.data_processo_seletivo')
+            ->select('a.municipio, b.nome AS cargo, d.nome AS departamento')
             ->join('empresa_cargos b', 'b.id = a.id_cargo', 'left')
             ->join('empresa_funcoes c', 'c.id = a.id_funcao', 'left')
             ->join('empresa_departamentos d', 'd.id = a.id_depto', 'left')
@@ -97,67 +102,65 @@ class Home extends BaseController
             ->join('empresa_setores f', 'f.id = a.id_setor', 'left')
             ->join('usuarios g', 'g.id = a.requisitante_interno', 'left')
             ->join('empresa_departamentos h', 'h.id = g.id_depto OR h.nome = g.depto', 'left')
-            ->where('a.id_empresa', session('id_empresa'));
-        if (session('tipo') == TipoEnum::FUNCIONARIO->value) {
-            if (in_array($nivelUsuario, [NIVEL_ACESSO_COORDENADOR, NIVEL_ACESSO_SUPERVISOR])) {
-                $qb->where('a.id_depto', (new UsuarioModel)->select('id_depto')->where('id', $representante));
-            } else {
-                $qb->groupStart()
-                    ->where('g.id', $representante)
-                    ->orWhere('a.aprovado_por', $representante)
-                    ->groupEnd();
-            }
-        }
+            ->where('a.id_empresa', session('id_empresa'))
+            ->when(session('tipo') == TipoEnum::FUNCIONARIO->value, static function ($qb) use ($nivelUsuario, $representante) {
+                if (in_array($nivelUsuario, [NIVEL_ACESSO_COORDENADOR, NIVEL_ACESSO_SUPERVISOR])) {
+                    $qb->where('a.id_depto', (new UsuarioModel)->select('id_depto')->where('id', $representante));
+                } else {
+                    $qb->groupStart()
+                        ->where('g.id', $representante)
+                        ->orWhere('a.aprovado_por', $representante)
+                        ->groupEnd();
+                }
+            });
         $qSearch = $qb->get(reset: false)->getResultArray();
-        if (!empty($post['status'])) {
-            $statusValues = [];
-            foreach (explode(',', $post['status']) as $postStatus) {
-                $statusValues[] = StatusEnum::tryLabel($postStatus)?->value;
-            }
-            $qb->whereIn('a.status', array_filter($statusValues) + ['']);
-        }
-        if (!empty($post['estagio'])) {
-            $qb->where('a.estagio', EstagioEnum::tryLabel($post['estagio'])?->value);
-        }
-        if (!empty($post['municipio'])) {
-            $qb->where('a.municipio', $post['municipio']);
-        }
-        if (!empty($post['depto'])) {
-            $qb->where('a.id_depto', $post['depto']);
-        }
-        if (!empty($post['cargo'])) {
-            $qb->where('a.id_cargo', $post['cargo']);
-        }
-        if (!empty($post['inicio'])) {
-            $dataInicio = date('Y-m-d', strtotime(str_replace('/', '-', $post['inicio'])));
-            $qb->where('a.data_abertura >=', $dataInicio);
-        }
-        if (!empty($post['termino'])) {
-            $dataTermino = date('Y-m-d', strtotime(str_replace('/', '-', $post['termino'])));
-            $qb->where('a.data_fechamento <=', $dataTermino);
-        }
-        $sql = $qb->getCompiledSelect();
+        $sql = $qb
+            ->when($post['status'] ?? null, static function ($qb, $status) {
+                $statusValues = [];
+                foreach (explode(',', $status) as $postStatus) {
+                    $statusValues[] = StatusEnum::tryLabel($postStatus)?->label();
+                }
+                $qb->whereIn('a.status', array_filter($statusValues) + ['']);
+            })
+            ->when($post['estagio'] ?? null, static function ($qb, $estagio) {
+                $qb->where('a.estagio', EstagioEnum::tryLabel($estagio)?->label());
+            })
+            ->when($post['municipio'] ?? null, static function ($qb, $municipio) {
+                $qb->where('a.municipio', $municipio);
+            })
+            ->when($post['departamento'] ?? null, static function ($qb, $departamento) {
+                $qb->where('d.nome', $departamento);
+            })
+            ->when($post['cargo'] ?? null, static function ($qb, $cargo) {
+                $qb->where('b.nome', $cargo);
+            })
+            ->when($post['inicio'] ?? null, static function ($qb, $inicio) {
+                $dataInicio = date('Y-m-d', strtotime(str_replace('/', '-', $inicio)));
+                $qb->where('a.data_abertura >=', $dataInicio);
+            })
+            ->when($post['termino'] ?? null, static function ($qb, $termino) {
+                $dataTermino = date('Y-m-d', strtotime(str_replace('/', '-', $termino)));
+                $qb->where('a.data_fechamento <=', $dataTermino);
+            })
+            ->getCompiledSelect();
         $output = (new DataTables)->query($sql);
         $data = [];
 
-        $justificativaContratacao = JustificativaContratacaoEnum::labels();
-        $estagio = EstagioEnum::labels();
-        $status = StatusEnum::labels();
-        $statusDeletada = StatusEnum::DELETADA->value;
-        $usuarioDiferenteDeEmpresa = self::getPermissionTipo();
-        $nivelSelecionador = self::getPermissionNivel();
-        $desabilitado = self::getPermission();
+        $statusEnumDeletada = StatusEnum::DELETADA->value;
+        $usuarioIsGestor = self::getPermissionGestor();
+        $usuarioIsTipoEmpresa = self::getPermissionTipoEmpresa();
+        $usuarioIsNivelSelecionador = self::getPermissionNivelSelecionador();
 
         foreach ($output->data as $row) {
-            $deletada = $row->status == $statusDeletada;
+            $statusDeletada = $row->status == $statusEnumDeletada;
             $data[] = [
                 $row->id,
                 $row->data_abertura_de,
                 $row->data_fechamento_de,
                 $row->data_cancelamento_de,
-                $justificativaContratacao[$row->justificativa_contratacao] ?? null,
-                $status[$row->status] ?? null,
-                $estagio[$row->estagio] ?? null,
+                $row->justificativa_contratacao,
+                $row->status,
+                $row->estagio,
                 $row->selecionador,
                 $row->numero_vagas,
                 $row->cargo_funcao,
@@ -170,42 +173,51 @@ class Home extends BaseController
                 ActionCell::edit(
                     onclick: "editRequisicaoDePessoal('" . url_to('requisicoes_de_pessoal.edit', $row->id) . "')",
                     title: 'Editar requisição de pessoal',
-                    disabled: $desabilitado || ($deletada && $usuarioDiferenteDeEmpresa)
+                    disabled: !$usuarioIsGestor || $statusDeletada && !$usuarioIsTipoEmpresa
                 ) .
                 ActionCell::delete(
                     onclick: "deleteRequisicaoDePessoal('" . url_to('requisicoes_de_pessoal.delete', $row->id) . "', $row->id)",
                     title: 'Excluir requisição de pessoal',
-                    disabled: $desabilitado || $deletada || $nivelSelecionador
+                    disabled: !$usuarioIsGestor || $statusDeletada || $usuarioIsNivelSelecionador
                 ) .
                 ActionCell::call(
                     onclick: "editStatus('" . url_to('requisicoes_de_pessoal.edit_status', $row->id) . "')",
                     title: 'Editar status',
                     text: 'Status',
-                    disabled: $desabilitado || $deletada
+                    disabled: !$usuarioIsGestor || $statusDeletada
                 ) .
-                ActionCell::update(
-                    onclick: "publicarVaga('" . url_to('requisicoes_de_pessoal.publicar_vaga', $row->id) . "', $row->requisicao_confidencial)",
-                    title: 'Publicar vaga',
-                    text: 'Publicar',
-                    disabled: $desabilitado || $deletada
+                (
+                $row->requisicao_confidencial ?
+                    ActionCell::warning(
+                        onclick: "publicarVagaConfidencial('" . url_to('requisicoes_de_pessoal.publicar_vaga', $row->id) . "', $row->id)",
+                        title: 'Publicar vaga confidencial',
+                        text: 'Publicar',
+                        disabled: !$usuarioIsGestor || $statusDeletada
+                    ) :
+                    ActionCell::update(
+                        onclick: "publicarVaga('" . url_to('requisicoes_de_pessoal.publicar_vaga', $row->id) . "')",
+                        title: 'Publicar vaga',
+                        text: 'Publicar',
+                        disabled: !$usuarioIsGestor || $statusDeletada
+                    )
                 ) .
                 ActionCell::goTo(
-                    href: url_to('requisicoes_de_pessoal.processo_seletivo', $row->id),
+                    href: url_to('processo_seletivo', $row->id),
                     title: 'Processo Seletivo',
                     text: 'Processo',
-                    disabled: $desabilitado || $deletada
+                    disabled: $usuarioIsGestor ? $statusDeletada : true
                 ) .
                 ActionCell::call(
                     onclick: "mostrarAprovados($row->id)",
                     title: 'Mostrar aprovados',
                     text: 'Aprovados',
-                    disabled: $deletada
+                    disabled: $usuarioIsGestor && $statusDeletada
                 ) .
                 ActionCell::goTo(
                     href: url_to('requisicoes_de_pessoal.relatorio', $row->id),
                     title: 'Imprimir requisição de pessoal',
                     icon: 'print',
-                    disabled: $deletada
+                    disabled: $usuarioIsGestor && $statusDeletada
                 ),
                 $row->justificativa_contratacao,
                 $row->data_aprovacao,
@@ -216,15 +228,15 @@ class Home extends BaseController
             'status' => form_dropdown('', StatusEnum::filter(array_unique(array_column($qSearch, 'status'))), $post['status'] ?? ''),
             'estagio' => form_dropdown('', EstagioEnum::filter(array_unique(array_column($qSearch, 'estagio'))), $post['estagio'] ?? ''),
             'municipio' => form_dropdown('', ['' => 'Todos'] + array_column($qSearch, 'municipio', 'municipio'), $post['municipio'] ?? ''),
+            'departamento' => form_dropdown('', ['' => 'Todos'] + array_column($qSearch, 'departamento', 'departamento'), $post['departamento'] ?? ''),
             'cargo' => form_dropdown('', ['' => 'Todos'] + array_column($qSearch, 'cargo', 'cargo'), $post['cargo'] ?? ''),
-            'funcao' => form_dropdown('', ['' => 'Todas'] + array_column($qSearch, 'funcao', 'funcao'), $post['funcao'] ?? ''),
         ];
         return $this->response->setJSON($output);
     }
 
     public function listAprovados(): ResponseInterface
     {
-        if ($hasError = self::getPermission()) {
+        if ($hasError = !self::getPermissionGestor()) {
             $rows = [];
         } else {
             $rows = db_connect()
@@ -284,41 +296,54 @@ class Home extends BaseController
 
     public function new(): ResponseInterface
     {
-        $data = [
-            'dropdown_vazia' => ['' => 'selecione...'],
-            'requisicoes_confidenciais' => ConfidencialEnum::dropdown(),
-            'tipos_vaga' => TipoVagaEnum::dropdown(),
-            'grupo_status' => StatusEnum::dropdown(),
-            'estagios' => EstagioEnum::dropdown(),
-            'regimes_contratacao' => TipoVinculoEnum::dropdown(),
-            'justificativas_contratacao' => JustificativaContratacaoEnum::dropdown(),
-//            'aprovadores' => JustificativaContratacaoEnum::dropdown(),
-        ];
-        $departamentos = (new EmpresaDepartamentoModel)
-            ->where(['id_empresa' => session('id_empresa')])
-            ->orderBy('nome')
-            ->findAll();
-        $data['departamentos'] = ['' => 'selecione...'] + array_column($departamentos, 'nome', 'id');
-        $cargos = (new EmpresaCargoModel)
-            ->where(['id_empresa' => session('id_empresa')])
-            ->orderBy('nome')
-            ->findAll();
-        $data['cargos'] = ['' => 'selecione...'] + array_column($cargos, 'nome', 'id');
-        $data = array_map(function ($row) {
-            return form_dropdown('', $row);
-        }, $data);
+        $empresa = session('id_empresa');
+        $data = db_connect()
+            ->table('requisicoes_pessoal')
+            ->select('IFNULL(MAX(id) + 1, 1) AS id', false)
+            ->select("DATE_FORMAT(NOW(), '%d/%m/%Y') AS data_abertura", false)
+            ->get()
+            ->getRow();
+        $sqlAprovadores = db_connect()
+            ->table('requisicoes_pessoal_aprovadores a')
+            ->select('a.id_usuario AS id, b.nome')
+            ->join('usuarios b', 'b.id = a.id_usuario')
+            ->where('b.id_empresa', $empresa)
+            ->orderBy('b.nome', 'asc')
+            ->get()
+            ->getResult();
+        $aprovadores = ['' => 'selecione...'] + array_column($sqlAprovadores, 'nome', 'id');
+        $data->aprovado_por = form_dropdown('aprovado_por', $aprovadores, '');
+        $data->departamento_informacoes = 'Nome do colaborador (1)
+Nome do pai (1)
+Nome da mãe (1)
+Data de nascimento (1)
+RG (1)
+Data de emissão RG (1)
+Órgão expedidor RG (1)
+CPF (1)
+PIS (1)
+--------------------------
+Nome do colaborador (2)
+Nome do pai (2)
+Nome da mãe (2)
+Data de nascimento (2)
+RG (2)
+Data de emissão RG (2)
+Órgão expedidor RG (2)
+CPF (2)
+PIS (2)';
         return $this->response->setJSON($data);
     }
 
     public function edit(int $id): ResponseInterface
     {
-        if (self::getPermission()) {
+        if (!self::getPermissionGestor()) {
             return $this->response->setStatusCode(403)->setJSON('Acesso negado para edição.');
         }
         if (!$data = (new RequisicaoDePessoalModel)->find($id)) {
             throw new PageNotFoundException('Requisição de pessoal não encontrada.');
         }
-        if ($data->status == StatusEnum::DELETADA->value && self::getPermissionTipo()) {
+        if ($data->status == StatusEnum::DELETADA->value && !self::getPermissionTipoEmpresa()) {
             return $this->response->setStatusCode(403)->setJSON('Acesso negado para edição.');
         }
         $dropdown = [
@@ -349,7 +374,7 @@ class Home extends BaseController
 
     public function editStatus(int $id)
     {
-        if (self::getPermission()) {
+        if (!self::getPermissionGestor()) {
             return $this->response->setStatusCode(403)->setJSON('Acesso negado para edição de status.');
         }
         if ($data = (new RequisicaoDePessoalModel)->find($id)) {
@@ -389,6 +414,27 @@ class Home extends BaseController
     public function delete(int $id): ResponseInterface
     {
         return $this->baseDelete(new RequisicaoDePessoalModel, $id, 'Requisição de pessoal excluída com sucesso!');
+    }
+
+    public function informarPendencia(int $id)
+    {
+        if (is_null((new RequisicaoDePessoalModel)->find($id))) {
+            return $this->response->setStatusCode(400, 'Requisição de Pessoal não encontrada ou inexistente.');
+        }
+        $selecionador = (new UsuarioModel)->find(session('id'));
+        $requisitante = (new UsuarioModel)->find($this->request->getPost('requisitante_interno'));
+        $emailService = (new Email)
+            ->setFrom($selecionador->email, $selecionador->nome)
+            ->setTo($requisitante->email)
+            ->setSubject("Pendência na Requisição de Pessoal  Nº $id.")
+            ->setMessage(view('requisicoes_de_pessoal/email_pendencias', [
+                'mensagem' => nl2br($this->request->getPost('descricao_pendencias')),
+            ]))
+            ->setMailType('html');
+        if (!$emailService->send()) {
+            return $this->response->setStatusCode(500)->setJSON(['error' => $emailService->printDebugger()]);
+        }
+        return $this->response->setJSON(['message' => 'E-mail enviado com sucesso.']);
     }
 
     /**

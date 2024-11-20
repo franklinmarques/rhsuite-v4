@@ -1,11 +1,12 @@
 <?php
 
-namespace App\Controllers;
+namespace App\Controllers\JobDescriptor;
 
+use App\Controllers\BaseController;
 use App\Libraries\DataTables;
 use CodeIgniter\HTTP\ResponseInterface;
 
-class JobDescriptor extends BaseController
+class Home extends BaseController
 {
     public function index(): string
     {
@@ -15,24 +16,23 @@ class JobDescriptor extends BaseController
     public function list(): ResponseInterface
     {
         parse_str($this->request->getPost('busca'), $busca);
-        $qb = db_connect()
+        $sql = db_connect()
             ->table('empresa_cargos a')
             ->select('a.nome AS cargo, b.nome AS funcao', false)
             ->select(["CONCAT(a.familia_cbo, '-', b.ocupacao_cbo) AS cbo"], false)
             ->select('c.id, , c.versao, c.data, a.id AS id_cargo, b.id AS id_funcao', false)
             ->join('empresa_funcoes b', 'b.id_cargo = a.id')
             ->join('job_descriptor c', 'c.id_cargo = a.id AND c.id_funcao = b.id', 'left')
-            ->where('a.id_empresa', session('id_empresa'));
-        if (!empty($busca['cargo'])) {
-            $qb->where('a.nome', $busca['cargo']);
-        }
-        if (!empty($busca['funcao'])) {
-            $qb->where('b.nome', $busca['funcao']);
-        }
-        if (!empty($busca['versao'])) {
-            $qb->where('c.id', $busca['versao']);
-        }
-        $sql = $qb
+            ->where('a.id_empresa', session('id_empresa'))
+            ->when($busca['cargo'], static function ($qb, $cargo) {
+                $qb->where('a.nome', $cargo);
+            })
+            ->when($busca['funcao'], static function ($qb, $funcao) {
+                $qb->where('b.nome', $funcao);
+            })
+            ->when($busca['versao'], static function ($qb, $versao) {
+                $qb->where('c.id', $versao);
+            })
             ->orderBy('a.nome', 'asc')
             ->orderBy('b.nome', 'asc')
             ->getCompiledSelect();

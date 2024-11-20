@@ -108,17 +108,16 @@ class FontesAprovadores extends BaseController
     public function searchAprovadores(): ResponseInterface
     {
         $idUsuario = $this->request->getPost('id_usuario');
-        $qb = db_connect()
+        $usuarios = db_connect()
             ->table('usuarios a')
             ->select('a.id, a.nome')
             ->join('requisicoes_pessoal_aprovadores b', 'b.id_usuario = a.id', 'left')
             ->where('a.id_empresa', session('id_empresa'))
             ->where('a.tipo', 'funcionario')
-            ->where('b.id_usuario');
-        if ($cargo = $this->request->getPost('cargo')) {
-            $qb->where('a.cargo', $cargo);
-        }
-        $usuarios = $qb
+            ->where('b.id_usuario')
+            ->when($this->request->getPost('cargo'), static function ($query, $cargo) {
+                $query->where('a.cargo', $cargo);
+            })
             ->orderBy('a.nome', 'asc')
             ->get()
             ->getResult();

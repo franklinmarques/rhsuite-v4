@@ -15,23 +15,26 @@
                         class="fa fa-plus" data-bs-toggle="modal" data-bs-target="#modalCargo"></i> Cargo
             </button>
         </div>
-        <table id="table_job_descriptor" class="table align-middle table-striped table-bordered table-sm mt-3 w-100">
-            <thead>
-            <tr class="table-secondary">
-                <th class="text-center" colspan="4">Cargo/Função</th>
-                <th class="text-center" colspan="2">Candidato</th>
-            </tr>
-            <tr>
-                <th scope="col">Cargo</th>
-                <th scope="col">Função</th>
-                <th scope="col">CBO</th>
-                <th scope="col" class="text-center">Ações</th>
-                <th scope="col">Versão</th>
-                <th scope="col" class="text-center">Ações</th>
-            </tr>
-            </thead>
-            <tbody class="table-group-divider align-top"></tbody>
-        </table>
+        <div class="table-responsive">
+            <table id="table_job_descriptor"
+                   class="table align-middle table-striped table-bordered table-sm mt-3 w-100">
+                <thead>
+                <tr class="table-secondary">
+                    <th class="text-center" colspan="4">Cargo/Função</th>
+                    <th class="text-center" colspan="2">Candidato</th>
+                </tr>
+                <tr>
+                    <th scope="col">Cargo</th>
+                    <th scope="col">Função</th>
+                    <th scope="col">CBO</th>
+                    <th scope="col" class="text-center">Ações</th>
+                    <th scope="col">Versão</th>
+                    <th scope="col" class="text-center">Ações</th>
+                </tr>
+                </thead>
+                <tbody class="table-group-divider align-top"></tbody>
+            </table>
+        </div>
     </div>
 </section>
 <?= $this->endSection() ?>
@@ -47,8 +50,8 @@
             <div class="modal-body">
                 <form action="#" id="form_cargo" class="row">
                     <div class="col-12 mb-3">
-                        <label for="nome" class="form-label">Nome <i class="text-danger">*</i></label>
-                        <input type="text" class="form-control" name="nome" id="nome">
+                        <label for="nome" class="form-label">Nome</label>
+                        <input type="text" class="form-control" name="nome" id="nome" required>
                         <div class="invalid-feedback"></div>
                     </div>
                     <div class="col-3 mb-3">
@@ -82,8 +85,8 @@
                         <input type="text" class="form-control" name="nome_cargo" id="nome_cargo" disabled>
                     </div>
                     <div class="col-12 mb-3">
-                        <label for="nome_funcao" class="form-label">Nome <i class="text-danger">*</i></label>
-                        <input type="text" class="form-control" name="nome" id="nome_funcao">
+                        <label for="nome_funcao" class="form-label">Nome</label>
+                        <input type="text" class="form-control" name="nome" id="nome_funcao" required>
                         <div class="invalid-feedback"></div>
                     </div>
                     <div class="col-4 mb-3">

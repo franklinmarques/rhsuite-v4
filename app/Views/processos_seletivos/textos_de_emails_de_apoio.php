@@ -55,19 +55,17 @@
             <div class="modal-body">
                 <form action="#" id="form_texto_email_de_apoio" class="row">
                     <div class="col-12 mb-3">
-                        <label for="nome" class="form-label">Estágio <i class="text-danger">*</i></label>
+                        <label for="nome" class="form-label">Estágio</label>
                         <input type="text" class="form-control" name="nome" id="nome" required>
                         <div class="invalid-feedback"></div>
                     </div>
                     <div class="col-12 mb-3">
-                        <label for="destino_email" class="form-label">Destino e-mail <i
-                                    class="text-danger">*</i></label>
+                        <label for="destino_email" class="form-label">Destino e-mail</label>
                         <input type="email" class="form-control" name="destino_email" id="destino_email" required>
                         <div class="invalid-feedback"></div>
                     </div>
                     <div class="col-12 mb-3">
-                        <label for="email_responsavel" class="form-label">E-mail responsável <i
-                                    class="text-danger">*</i></label>
+                        <label for="email_responsavel" class="form-label">E-mail responsável</label>
                         <input type="email" class="form-control" name="email_responsavel" id="email_responsavel"
                                required>
                         <div class="invalid-feedback"></div>

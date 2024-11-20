@@ -389,7 +389,7 @@
             <div class="modal-body">
                 <form action="#" id="form_evento_calendario" class="row">
                     <div class="col-12 mb-3">
-                        <label for="data_para" class="form-label">Data/hora <i class="text-danger">*</i></label>
+                        <label for="data_para" class="form-label">Data/hora</label>
                         <!--<div class="input-group flatpickr">
                             <button type="button" class="btn btn-outline-secondary" title="clear" data-toggle>
                                 <i class="fa fa-calendar"></i>
@@ -401,17 +401,18 @@
                         </div>-->
 
                         <input type="text" class="form-control text-center flatpickr" name="date_to"
-                               id="data_para" value="">
+                               id="data_para" required>
                         <div class="invalid-feedback"></div>
                     </div>
                     <div class="col-12 mb-3">
-                        <label for="titulo" class="form-label">Título <i class="text-danger">*</i></label>
-                        <input type="text" class="form-control" name="title" id="titulo">
+                        <label for="titulo" class="form-label">Título</label>
+                        <input type="text" class="form-control" name="title" id="titulo" required>
                         <div class="invalid-feedback"></div>
                     </div>
                     <div class="col-12 mb-3">
-                        <label for="descricao" class="form-label">Descrição <i class="text-danger">*</i></label>
-                        <textarea type="text" class="form-control" name="description" id="descricao"></textarea>
+                        <label for="descricao" class="form-label">Descrição</label>
+                        <textarea type="text" class="form-control" name="description" id="descricao"
+                                  required></textarea>
                         <div class="invalid-feedback"></div>
                     </div>
                     <div class="col-12 mb-3">
@@ -424,25 +425,25 @@
                     </div>
                     <div class="usuario_referenciado">
                         <div class="col-12 mb-3">
-                            <label for="departamento" class="form-label">Departamento <i
-                                        class="text-danger">*</i></label>
+                            <label for="departamento" class="form-label">Departamento</label>
                             <select class="form-select filtro" name="departamento" id="departamento"
-                                    onchange="filtrarUsuario()">
+                                    onchange="filtrarUsuario()" required>
                                 <option value="">selecione...</option>
                             </select>
                             <div class="invalid-feedback"></div>
                         </div>
                         <div class="col-12 mb-3">
-                            <label for="area" class="form-label">Área <i class="text-danger">*</i></label>
-                            <select class="form-select filtro" name="area" id="area" onchange="filtrarUsuario()">
+                            <label for="area" class="form-label">Área</label>
+                            <select class="form-select filtro" name="area" id="area" onchange="filtrarUsuario()"
+                                    required>
                                 <option value="">selecione...</option>
                             </select>
                             <div class="invalid-feedback"></div>
                         </div>
                         <div class="col-12 mb-3">
-                            <label for="id_usuario_referenciado" class="form-label">Compromisso agendado para <i
-                                        class="text-danger">*</i></label>
-                            <select class="form-select" name="id_usuario_referenciado" id="id_usuario_referenciado">
+                            <label for="id_usuario_referenciado" class="form-label">Compromisso agendado para</label>
+                            <select class="form-select" name="id_usuario_referenciado" id="id_usuario_referenciado"
+                                    required>
                                 <option value="">selecione...</option>
                             </select>
                             <div class="invalid-feedback"></div>

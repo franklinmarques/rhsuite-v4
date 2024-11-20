@@ -49,50 +49,6 @@ use App\Entities\PesquisaModeloEntity;
 </section>
 <?= $this->endSection() ?>
 
-<?= $this->section('modal') ?>
-<div class="modal fade" id="modal_modelo" tabindex="-1">
-    <div class="modal-dialog">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h4 class="modal-title fw-normal w-100">Adicionar modelo</h4>
-                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-            </div>
-            <div class="modal-body">
-                <form action="#" id="form_modelo" class="row">
-                    <div class="col-12 mb-3">
-                        <label for="nome" class="form-label">Nome <i class="text-danger">*</i></label>
-                        <input type="text" class="form-control" name="nome" id="nome">
-                        <div class="invalid-feedback"></div>
-                    </div>
-                    <div class="col-12 mb-3">
-                        <label for="tipo" class="form-label">Tipo <i class="text-danger">*</i></label>
-                        <div class="invalid-feedback"></div>
-                    </div>
-                    <div class="col-12 mb-3">
-                        <label for="observacoes" class="form-label">Observações</label>
-                        <textarea type="text" class="form-control" name="observacoes" id="observacoes"></textarea>
-                        <div class="invalid-feedback"></div>
-                    </div>
-                    <div class="col-sm-12">
-                        <div class="form-check form-switch">
-                            <input class="form-check-input" type="checkbox" role="switch" id="exclusao_bloqueada"
-                                   name="exclusao_bloqueada" value="1">
-                            <label class="form-check-label" for="exclusao_bloqueada">Bloquear alterações </label>
-                            <div class="invalid-feedback"></div>
-                        </div>
-                    </div>
-                </form>
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
-                <button type="button" class="btn btn-success" id="btnSaveModelo" onclick="saveModelo()">Salvar
-                </button>
-            </div>
-        </div>
-    </div>
-</div>
-<?= $this->endSection() ?>
-
 <?= $this->section('scripts') ?>
 <script type="module">
     $('#btnBack').prop('disabled', history.length <= 1);

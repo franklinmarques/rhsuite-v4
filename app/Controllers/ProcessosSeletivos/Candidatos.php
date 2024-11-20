@@ -6,5 +6,8 @@ use App\Controllers\BaseController;
 
 class Candidatos extends BaseController
 {
+    public function index()
+    {
 
+    }
 }

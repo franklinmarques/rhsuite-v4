@@ -35,19 +35,19 @@ use Config\Services;
                 <input type="hidden" name="_method" value="PUT">
             <?php endif; ?>
             <div class="mb-3 row">
-                <label for="inputName" class="col-sm-2 col-form-label d-flex justify-content-end">Nome&nbsp;<i
-                            class="text-danger">*</i></label>
+                <label for="inputName" class="col-sm-2 col-form-label d-flex justify-content-end">Nome</label>
                 <div class="col-sm-10">
-                    <input type="text" class="form-control" id="inputName" name="nome" value="<?= $empresa->nome ?>">
+                    <input type="text" class="form-control" id="inputName" name="nome"
+                           value="<?= esc($empresa->nome) ?>" required>
                     <div class="invalid-feedback"></div>
                 </div>
             </div>
             <?php if ($empresa->id): ?>
                 <div class="mb-3 row">
-                    <label for="email" class="col-sm-2 col-form-label d-flex justify-content-end">Email&nbsp;<i
-                                class="text-danger">*</i></label>
+                    <label for="email" class="col-sm-2 col-form-label d-flex justify-content-end">Email</label>
                     <div class="col">
-                        <input type="email" class="form-control" id="email" name="email" value="<?= $empresa->email ?>">
+                        <input type="email" class="form-control" id="email" name="email"
+                               value="<?= esc($empresa->email) ?>" required>
                         <div class="invalid-feedback"></div>
                     </div>
                     <div class="col-auto">
@@ -58,20 +58,18 @@ use Config\Services;
                 </div>
             <?php else: ?>
                 <div class="mb-3 row">
-                    <label for="inputName" class="col-sm-2 col-form-label d-flex justify-content-end">E-mail <i
-                                class="text-danger">*</i></label>
+                    <label for="inputName" class="col-sm-2 col-form-label d-flex justify-content-end">E-mail</label>
                     <div class="col-sm-10">
-                        <input type="email" class="form-control" id="email" name="email" autocomplete="off">
+                        <input type="email" class="form-control" id="email" name="email" autocomplete="off" required>
                         <div class="invalid-feedback"></div>
                     </div>
                 </div>
                 <div class="mb-3 row">
-                    <label for="senha" class="col-sm-2 col-form-label d-flex justify-content-end">Senha <i
-                                class="text-danger">*</i></label>
+                    <label for="senha" class="col-sm-2 col-form-label d-flex justify-content-end">Senha</label>
                     <div class="col-sm-10">
                         <div class="input-group">
                             <input type="password" class="form-control password" id="senha" name="senha"
-                                   aria-describedby="senha-addon" autocomplete="off">
+                                   aria-describedby="senha-addon" autocomplete="off" required>
                             <button class="input-group-text px-1" type="button" id="senha-addon">
                                 <i class="fa fa-eye"></i>
                             </button>
@@ -81,12 +79,12 @@ use Config\Services;
                 </div>
                 <div class="mb-3 row">
                     <label for="confirmacao_senha" class="col-sm-2 col-form-label d-flex justify-content-end">Repita a
-                        senha <i class="text-danger">*</i></label>
+                        senha</label>
                     <div class="col-sm-10">
                         <div class="input-group">
                             <input type="password" class="form-control password" id="confirmacao_senha"
                                    name="confirmacao_senha" aria-describedby="confirmacao_senha-addon"
-                                   autocomplete="off">
+                                   autocomplete="off" required>
                             <button class="input-group-text px-1" type="button" id="confirmacao_senha-addon">
                                 <i class="fa fa-eye"></i>
                             </button>
@@ -340,10 +338,10 @@ use Config\Services;
                 <div class="modal-body">
                     <form action="#" id="form_senha" class="row">
                         <div class="col-12 mb-3">
-                            <label for="nova_senha" class="form-label">Nova senha <i class="text-danger">*</i></label>
+                            <label for="nova_senha" class="form-label">Nova senha</label>
                             <div class="input-group">
                                 <input type="password" class="form-control password" id="nova_senha" name="senha"
-                                       aria-describedby="nova_senha-addon" autocomplete="off">
+                                       aria-describedby="nova_senha-addon" autocomplete="off" required>
                                 <button class="input-group-text px-1" type="button" id="nova_senha-addon">
                                     <i class="fa fa-eye"></i>
                                 </button>
@@ -351,12 +349,11 @@ use Config\Services;
                             <div class="invalid-feedback"></div>
                         </div>
                         <div class="col-12 mb-3">
-                            <label for="nova_confirmacao_senha" class="form-label">Confirmação de nova senha <i
-                                        class="text-danger">*</i></label>
+                            <label for="nova_confirmacao_senha" class="form-label">Confirmação de nova senha</label>
                             <div class="input-group">
                                 <input type="password" name="confirmacao_senha" class="form-control password"
                                        id="nova_confirmacao_senha" aria-describedby="nova_confirmacao_senha-addon"
-                                       autocomplete="off">
+                                       autocomplete="off" required>
                                 <button class="input-group-text px-1" type="button" id="nova_confirmacao_senha-addon">
                                     <i class="fa fa-eye"></i>
                                 </button>

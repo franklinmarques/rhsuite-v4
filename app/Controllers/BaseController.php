@@ -40,7 +40,7 @@ abstract class BaseController extends Controller
      *
      * @var list<string>
      */
-    protected $helpers = ['form'];
+    protected $helpers = ['form', 'text'];
 
     /**
      * Be sure to declare properties for any property fetch you initialized.
@@ -78,7 +78,10 @@ abstract class BaseController extends Controller
     protected function baseEdit(Model $model, int|string $id, string $erro = 'Recurso não encontrado.'): ResponseInterface
     {
         if ($data = $model->find($id)) {
-            return $this->response->setJSON($data);
+            return $this->response->setJSON($data, 'json-unencoded');
+        }
+        if ($this->request->isAJAX()) {
+            return $this->response->setStatusCode(404)->setJSON($erro);
         }
         throw new PageNotFoundException($erro);
     }

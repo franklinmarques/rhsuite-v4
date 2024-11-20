@@ -22,17 +22,19 @@
                         class="fa fa-plus" data-bs-toggle="modal" data-bs-target="#modalPesquisa"></i> Pesquisa
             </button>
         </div>
-        <table id="table_pesquisas" class="table align-middle table-striped table-sm mt-3 w-100">
-            <thead>
-            <tr>
-                <th scope="col">Nome</th>
-                <th scope="col">Início</th>
-                <th scope="col">Término</th>
-                <th scope="col" class="text-center">Ações</th>
-            </tr>
-            </thead>
-            <tbody class="table-group-divider align-top"></tbody>
-        </table>
+        <div class="table-responsive">
+            <table id="table_pesquisas" class="table align-middle table-striped table-sm mt-3 w-100">
+                <thead>
+                <tr>
+                    <th scope="col">Nome</th>
+                    <th scope="col">Início</th>
+                    <th scope="col">Término</th>
+                    <th scope="col" class="text-center">Ações</th>
+                </tr>
+                </thead>
+                <tbody class="table-group-divider align-top"></tbody>
+            </table>
+        </div>
     </div>
 </section>
 <?= $this->endSection() ?>
@@ -48,21 +50,20 @@
             <div class="modal-body">
                 <form action="#" id="form_pesquisa" class="row">
                     <div class="col-12 mb-3">
-                        <label for="nome" class="form-label">Nome <i class="text-danger">*</i></label>
-                        <input type="text" class="form-control" name="nome" id="nome">
+                        <label for="nome" class="form-label">Nome</label>
+                        <input type="text" class="form-control" name="nome" id="nome" required>
                         <div class="invalid-feedback"></div>
                     </div>
                     <div class="col-12 mb-3">
-                        <label for="data_inicio" class="form-label">Data de início <i class="text-danger">*</i></label>
+                        <label for="data_inicio" class="form-label">Data de início</label>
                         <input type="text" class="form-control text-center flatpickr" name="data_inicio"
-                               id="data_inicio" value="">
+                               id="data_inicio" required>
                         <div class="invalid-feedback"></div>
                     </div>
                     <div class="col-12 mb-3">
-                        <label for="data_termino" class="form-label">Data de término <i
-                                    class="text-danger">*</i></label>
+                        <label for="data_termino" class="form-label">Data de término</label>
                         <input type="text" class="form-control text-center flatpickr" name="data_termino"
-                               id="data_termino" value="">
+                               id="data_termino" required>
                         <div class="invalid-feedback"></div>
                     </div>
                 </form>

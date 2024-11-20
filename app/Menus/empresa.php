@@ -4,7 +4,7 @@ return [
     [
         'title' => 'Início',
         'icon' => 'house',
-        'url' => '/',
+        'route' => '/',
         'id' => 'IN',
         'value' => '1',
         'hide' => true,
@@ -17,11 +17,11 @@ return [
         'children' => [
             [
                 'title' => 'Scheduler - Atividades',
-                'url' => 'scheduler-atividades',
+                'route' => 'scheduler_de_atividades',
             ],
             [
                 'title' => 'Gestão de Processos',
-                'url' => 'processos-atividades',
+                'route' => 'processos_de_atividades',
             ],
         ],
     ],
@@ -34,11 +34,11 @@ return [
 
             [
                 'title' => 'Departamentos/Áreas/Setores',
-                'url' => 'departamentos-areas-setores',
+                'route' => 'departamentos_areas_setores',
             ],
             [
                 'title' => 'Cargos/Funções',
-                'url' => 'cargos-funcoes',
+                'route' => 'cargos_funcoes',
             ],
         ],
     ],
@@ -47,7 +47,7 @@ return [
         'icon' => 'archive',
         'id' => 'IN',
         'value' => '1',
-        'url' => 'requisicoes-de-pessoal',
+        'route' => 'requisicoes_de_pessoal',
     ],
     [
         'title' => 'Processos Seletivos',
@@ -57,35 +57,35 @@ return [
         'children' => [
             [
                 'title' => 'Modelos de Testes Online',
-                'url' => 'processos-seletivos/modelos-de-teste',
+                'route' => 'modelos_de_testes_online',
             ],
             [
                 'title' => 'E-mails de Apoio',
-                'url' => 'processos-seletivos/emails-de-apoio',
+                'route' => 'emails_de_apoio',
             ],
             [
                 'title' => 'Banco de Candidatos',
-                'url' => 'banco-de-candidatos',
+                'route' => 'banco_de_candidatos',
             ],
             [
                 'title' => 'Gerenciar Vagas Publicadas',
-                'url' => 'gestao-de-vagas',
+                'route' => 'gestao_de_vagas',
             ],
             [
                 'title' => 'Visualizar Vagas Publicadas',
-                'url' => 'visualizar-vagas-publicadas',
+                'route' => 'vagas',
             ],
             [
                 'title' => 'Gerenciar Fontes/Aprovadores',
-                'url' => 'processos-seletivos/fontes-aprovadores',
+                'route' => 'fontes_aprovadores',
             ],
             [
                 'title' => 'Relatórios de Gestão',
-                'url' => 'processos-seletivos/relatorios-de-gestao',
+                'route' => 'relatorios_de_gestao',
             ],
             [
                 'title' => 'Texto de E-mail de Apoio',
-                'url' => 'processos-seletivos/textos-de-emails-de-apoio',
+                'route' => 'textos_de_emails_de_apoio',
             ],
         ],
     ],
@@ -97,62 +97,62 @@ return [
         'children' => [
             [
                 'title' => 'Colaboradores (CLT/PJ)',
-                'url' => 'colaboradores',
+                'route' => 'colaboradores',
             ],
             [
                 'title' => 'Importação de Colaboradores (CLT)',
-                'url' => 'colaboradores/importacao',
+                'route' => 'importacao_de_colaboradores',
             ],
             /*[
                 'title' => 'Gestão de Pessoal',
-                'url' => 'gestao-de-pessoal',
+                'route' => 'gestao_de_pessoal',
             ],*/
             [
                 'title' => 'Exames Periódicos',
-                'url' => 'colaboradores/exames-periodicos',
+                'route' => 'exames_periodicos',
             ],
             [
                 'title' => 'Afastamentos',
-                'url' => 'colaboradores/afastamentos',
+                'route' => 'afastamentos',
             ],
             [
                 'title' => 'Admissões',
-                'url' => 'colaboradores/admissoes',
+                'route' => 'admissoes',
             ],
             [
                 'title' => 'Demissões',
-                'url' => 'colaboradores/demissoes',
+                'route' => 'demissoes',
             ],
             /*[
                 'title' => 'Documentos',
-                'url' => 'colaboradores/documentos',
+                'route' => 'documentos',
             ],*/
             /*[
                 'title' => 'Aniversariantes',
-                'url' => 'colaboradores/aniversariantes',
+                'route' => 'aniversariantes',
             ],*/
             [
                 'title' => 'Alocações de Treinamentos',
-                'url' => 'alocacoes-de-treinamentos',
+                'route' => 'alocacoes_de_treinamentos',
             ],
             [
                 'title' => 'Avaliações de Experiência',
-                'url' => 'avaliacoes-de-experiencia',
+                'route' => 'avaliacoes_de_experiencia',
             ],
             [
                 'title' => 'Avaliações Periódicas',
-                'url' => 'avaliacoes-periodicas',
+                'route' => 'avaliacoes_periodicas',
             ],
             [
                 'title' => 'PDI - Plano de Desenvolvimento Individuais',
-                'url' => 'pdi',
+                'route' => 'pdi',
             ],
         ],
     ],
     [
         'title' => 'Job Descriptor',
         'icon' => 'briefcase',
-        'url' => 'job-descriptor',
+        'route' => 'job_descriptor',
         'id' => 'JD',
         'value' => '13',
     ],
@@ -164,15 +164,15 @@ return [
         'children' => [
             [
                 'title' => 'Treinamentos',
-                'url' => 'treinamentos',
+                'route' => 'treinamentos',
             ],
             [
                 'title' => 'Treinamentos de Clientes',
-                'url' => 'treinamentos-de-clientes',
+                'route' => 'treinamentos_de_clientes',
             ],
             [
                 'title' => 'Pílulas de Conhecimento',
-                'url' => 'pilulas-de-conhecimento',
+                'route' => 'pilulas_de_conhecimento',
             ],
         ],
     ],
@@ -181,7 +181,7 @@ return [
         'icon' => 'file',
         'id' => 'IN',
         'value' => '1',
-        'url' => 'documentos-corporativos',
+        'route' => 'documentos_corporativos',
     ],*/
     [
         'title' => 'Ferramentas de Assessment',
@@ -191,19 +191,19 @@ return [
         'children' => [
             [
                 'title' => 'Modelos de Pesquisa/Assessment',
-                'url' => 'modelos-de-pesquisa-assessment',
+                'route' => 'modelos_de_assessment',
             ],
             [
                 'title' => 'Personalidade - Eneagrama',
-                'url' => 'personalidade-eneagrama',
+                'route' => 'personalidade_eneagrama',
             ],
             [
                 'title' => 'Personalidade - Jung',
-                'url' => 'personalidade-jung',
+                'route' => 'personalidade_jung',
             ],
             [
                 'title' => 'Personalidade - Estilos LIFO',
-                'url' => 'personalidade-estilos-lifo',
+                'route' => 'personalidade_estilos_lifo',
             ],
         ],
     ],
@@ -215,23 +215,23 @@ return [
         'children' => [
             [
                 'title' => 'Mapeamento de Competências',
-                'url' => 'mapeamento-de-competencias',
+                'route' => 'mapeamento_de_competencias',
             ],
             [
                 'title' => 'Avaliações de Competências',
-                'url' => 'avaliacoes-de-competencias',
+                'route' => 'avaliacoes_de_competencias',
             ],
             [
                 'title' => 'Modelos de Avaliações',
-                'url' => 'modelos-de-avaliacoes',
+                'route' => 'modelos_de_avaliacoes',
             ],
             [
                 'title' => 'Avaliações por Período de Experiência',
-                'url' => 'avaliacoes-por-periodo-de-experiencia',
+                'route' => 'avaliacoes_por_periodo_de_experiencia',
             ],
             [
                 'title' => 'Avaliações Periódicas de Desempenho',
-                'url' => 'avaliacoes-periodicas-de-desempenho',
+                'route' => 'avaliacoes_periodicas_de_desempenho',
             ],
         ],
     ],
@@ -243,15 +243,15 @@ return [
         'children' => [
             [
                 'title' => 'Pesquisa de Clima Organizacional',
-                'url' => 'pesquisas/clima',
+                'route' => 'pesquisas_de_clima',
             ],
             [
                 'title' => 'Pesquisa de Perfil Profissional',
-                'url' => 'pesquisas-de-perfil-profissional',
+                'route' => 'pesquisas_de_perfil',
             ],
             [
                 'title' => 'Modelos de Pesquisa/Assessment',
-                'url' => 'pesquisas/modelos',
+                'route' => 'modelos_de_pesquisas',
             ],
         ],
     ],
@@ -263,31 +263,31 @@ return [
         'children' => [
             [
                 'title' => 'Itens de Vistoria/Manutenção',
-                'url' => 'facilities/itens-de-vistoria-manutencao',
+                'route' => 'facilities_itens_de_vistoria_manutencao',
             ],
             [
                 'title' => 'Cadastro Estrutural',
-                'url' => 'facilities/cadastro-estrutural',
+                'route' => 'facilities_cadastro_estrutural',
             ],
             [
                 'title' => 'Modelos de Vistoria/Manutenção',
-                'url' => 'facilities/modelos-de-vistoria-manutencao',
+                'route' => 'facilities_modelos_de_vistoria_manutencao',
             ],
             [
-                'title' => 'Gerenciar Vistorias',
-                'url' => 'facilities/vistorias',
+                'title' => 'Gestão de Vistorias',
+                'route' => 'facilities_vistorias',
             ],
             [
-                'title' => 'Gerenciar Manutenções',
-                'url' => 'facilities/manutencoes',
+                'title' => 'Gestão de Manutenções',
+                'route' => 'facilities_manutencoes',
             ],
             [
                 'title' => 'Contas Mensais de Facilities',
-                'url' => 'facilities/contas-mensais-de-facilities',
+                'route' => 'facilities_contas_mensais',
             ],
             [
-                'title' => 'Gerenciar Fornecedores',
-                'url' => 'facilities/fornecedores',
+                'title' => 'Gestão de Fornecedores',
+                'route' => 'facilities_fornecedores',
             ],
         ],
     ],
@@ -296,7 +296,7 @@ return [
         'icon' => 'sticky-note',
         'id' => 'OS',
         'value' => '20',
-        'url' => 'facilities/ordens-de-servico',
+        'route' => 'facilities_ordens_de_servico',
     ],
     /*[
         'title' => 'Gestão Comercial',
@@ -306,23 +306,23 @@ return [
         'children' => [
             [
                 'title' => 'Gerenciar Produtos',
-                'url' => 'icom/produtos',
+                'route' => 'icom_produtos',
             ],
             [
                 'title' => 'Gerenciar Clientes',
-                'url' => 'icom/clientes',
+                'route' => 'icom_clientes',
             ],
             [
                 'title' => 'Gerenciar Propostas',
-                'url' => 'icom/propostas',
+                'route' => 'icom_propostas',
             ],
             [
                 'title' => 'Gerenciar Contratos',
-                'url' => 'icom/contratos',
+                'route' => 'icom_contratos',
             ],
             [
                 'title' => 'Modelos de Propostas',
-                'url' => 'icom/modelos-de-propostas',
+                'route' => 'icom_modelos_de_propostas',
             ],
         ],
     ],*/
@@ -331,14 +331,14 @@ return [
         'icon' => 'list',
         'id' => 'IN',
         'value' => '1',
-        'url' => 'relatorios-de-gestao',
+        'route' => 'relatorios_de_gestao',
     ],*/
     /*[
         'title' => 'Gestão de PJs',
         'icon' => 'id-card',
         'id' => 'PJ',
         'value' => '24',
-        'url' => 'pj/colaboradores',
+        'route' => 'pj_colaboradores',
     ],*/
     /*[
         'title' => 'Gestão de Processos',
@@ -348,19 +348,19 @@ return [
         'children' => [
             [
                 'title' => 'Estrutura X Processos',
-                'url' => 'dimensionamento/estruturas-processos',
+                'route' => 'dimensionamento_estruturas_processos',
             ],
             [
                 'title' => 'Gerenciar Equipes',
-                'url' => 'dimensionamento/equipes',
+                'route' => 'dimensionamento_equipes',
             ],
             [
                 'title' => 'Crono Análises',
-                'url' => 'dimensionamento/crono-analises',
+                'route' => 'dimensionamento_crono_analises',
             ],
             [
                 'title' => 'Plano de Trabalho',
-                'url' => 'dimensionamento/plano-de-trabalho',
+                'route' => 'dimensionamento_plano_de_trabalho',
             ],
         ],
     ],*/
@@ -371,12 +371,12 @@ return [
         'value' => '1',
         'children' => [
             [
-                'title' => 'Gerenciar Apontamentos',
-                'url' => 'st/apontamentos',
+                'title' => 'Apontamentos',
+                'route' => 'servicos_terceirizados_apontamentos',
             ],
             [
                 'title' => 'Requisição de Pessoal',
-                'url' => 'requisicoes-de-pessoal/st',
+                'route' => 'servicos_terceirizados_requisicoes_de_pessoal',
             ],
         ],
     ],
@@ -388,11 +388,11 @@ return [
         'children' => [
             [
                 'title' => 'Gerenciar Apontamentos',
-                'url' => 'cd/apontamentos',
+                'route' => 'cuidadores_apontamentos',
             ],
             [
                 'title' => 'Requisição de Pessoal',
-                'url' => 'requisicoes-de-pessoal/cd',
+                'route' => 'cuidadores_requisicoes_de_pessoal',
             ],
         ],
     ],*/
@@ -403,12 +403,12 @@ return [
         'value' => '1',
         'children' => [
             [
-                'title' => 'Gerenciar Apontamentos',
-                'url' => 'ei/apontamentos',
+                'title' => 'Apontamentos',
+                'route' => 'educacao_inclusiva_apontamentos',
             ],
             [
                 'title' => 'Requisição de Pessoal',
-                'url' => 'requisicoes-de-pessoal/ei',
+                'route' => 'educacao_inclusiva_requisicoes_de_pessoal',
             ],
         ],
     ],*/
@@ -419,28 +419,28 @@ return [
         'value' => '1',
         'children' => [
             [
-                'title' => 'Gerenciar Pacientes',
-                'url' => 'papd/pacientes',
+                'title' => 'Pacientes',
+                'route' => 'papd_pacientes',
             ],
             [
-                'title' => 'Gerenciar Atividades/Deficiências',
-                'url' => 'papd/atividades-deficiencias',
+                'title' => 'Atividades/Deficiências',
+                'route' => 'papd_atividades_deficiencias',
             ],
             [
                 'title' => 'Relatório de Medição Individual',
-                'url' => 'papd/relatorio-de-medicao-individual',
+                'route' => 'papd_relatorio_de_medicao_individual',
             ],
             [
                 'title' => 'Relatório de Medição Equipe',
-                'url' => 'papd/relatorio-de-medicao-equipe',
+                'route' => 'papd_relatorio_de_medicao_equipe',
             ],
             [
                 'title' => 'Relatório de Medição Consolidado',
-                'url' => 'papd/relatorio-de-medicao-consolidado',
+                'route' => 'papd_relatorio_de_medicao_consolidado',
             ],
             [
                 'title' => 'Requisição de Pessoal',
-                'url' => 'requisicoes-de-pessoal/papd',
+                'route' => 'papd_requisicoes_de_pessoal',
             ],
         ],
     ],
@@ -451,12 +451,12 @@ return [
         'value' => '1',
         'children' => [
             [
-                'title' => 'Gerenciar Apontamentos',
-                'url' => 'cdh/apontamentos',
+                'title' => 'Apontamentos',
+                'route' => 'cdh_apontamentos',
             ],
             [
                 'title' => 'Requisição de Pessoal',
-                'url' => 'requisicoes-de-pessoal/cdh',
+                'route' => 'cdh_requisicoes_de_pessoal',
             ],
         ],
     ],*/
@@ -468,15 +468,15 @@ return [
         'children' => [
             [
                 'title' => 'Gerenciar Agenda',
-                'url' => 'icom/sessoes-de-libras',
+                'route' => 'icom_sessoes_de_libras',
             ],
             [
                 'title' => 'Gerenciar Produtos',
-                'url' => 'icom/produtos',
+                'route' => 'icom_produtos',
             ],
             [
                 'title' => 'Gerenciar Clientes',
-                'url' => 'icom/clientes',
+                'route' => 'icom_clientes',
             ],
         ],
     ],*/
@@ -488,39 +488,39 @@ return [
         'children' => [
             [
                 'title' => 'Gerenciar Apontamentos',
-                'url' => 'icom/apontamentos',
+                'route' => 'icom_apontamentos',
             ],
             [
                 'title' => 'Requisição de Pessoal',
-                'url' => 'requisicoes-de-pessoal/icom',
+                'route' => 'icom_requisicoes_de_pessoal',
             ],
             [
                 'title' => 'Portal ICOM SP',
-                'url' => 'icom/recursos-de-apoio-sp',
+                'route' => 'icom_recursos_de_apoio_sp',
             ],
             [
                 'title' => 'Portal ICOM OP',
-                'url' => 'icom/recursos-de-apoio-op',
+                'route' => 'icom_recursos_de_apoio_op',
             ],
             [
                 'title' => 'Configuração de Pesos',
-                'url' => 'icom/pesos',
+                'route' => 'icom_pesos',
             ],
             [
                 'title' => 'Parâmetros Comportamentais',
-                'url' => 'icom/parametros-comportamentais',
+                'route' => 'icom_parametros_comportamentais',
             ],
             [
                 'title' => 'Parâmetros de Qualidade',
-                'url' => 'icom/parametros-de-qualidade',
+                'route' => 'icom_parametros_de_qualidade',
             ],
             [
                 'title' => 'Parâmetros de Infraestrutura',
-                'url' => 'icom/parametros-de-infraestrutura',
+                'route' => 'icom_parametros_de_infraestrutura',
             ],
             [
                 'title' => 'Parâmetros Quantitativos',
-                'url' => 'icom/parametros-quantitativos',
+                'route' => 'icom_parametros_quantitativos',
             ],
         ],
     ],
@@ -531,12 +531,12 @@ return [
         'value' => '1',
         'children' => [
             [
-                'title' => 'Gerenciar Apontamentos',
-                'url' => 'adm-fin/apontamentos',
+                'title' => 'Apontamentos',
+                'route' => 'adm_fin_apontamentos',
             ],
             [
                 'title' => 'Requisição de Pessoal',
-                'url' => 'requisicoes-de-pessoal/adm-fin',
+                'route' => 'adm_fin_requisicoes_de_pessoal',
             ],
         ],
     ],*/
@@ -547,12 +547,12 @@ return [
         'value' => '1',
         'children' => [
             [
-                'title' => 'Gerenciar Apontamentos',
-                'url' => 'gexec/apontamentos',
+                'title' => 'Apontamentos',
+                'route' => 'gexec_apontamentos',
             ],
             [
                 'title' => 'Requisição de Pessoal',
-                'url' => 'requisicoes-de-pessoal/gexec',
+                'route' => 'gexec_requisicoes_de_pessoal',
             ],
         ],
     ],*/
@@ -566,115 +566,115 @@ return [
                 'title' => 'Internal Factor Evaluation (IFE)',
                 'id' => 'ES',
                 'value' => '101',
-                'url' => 'analises-ife',
+                'route' => 'analises_ife',
             ],
             [
                 'title' => 'External Factor Evaluation (EFE)',
                 'id' => 'ES',
                 'value' => '102',
-                'url' => 'analises-efe',
+                'route' => 'analises_efe',
             ],
             [
                 'title' => 'Critical Factor Evaluation (CFE)',
                 'id' => 'ES',
                 'value' => '103',
-                'url' => 'analises-cfe',
+                'route' => 'analises_cfe',
             ],
             [
                 'title' => 'Análise SWOT',
                 'id' => 'ES',
                 'value' => '104',
-                'url' => 'analises-swot',
+                'route' => 'analises_swot',
             ],
             [
                 'title' => 'Análise Concorrência - Multicritérios',
                 'id' => 'ES',
                 'value' => '105',
-                'url' => 'analises-concorrencia-multicriterios',
+                'route' => 'analises_multicriterios',
             ],
             [
                 'title' => 'Mapa de Percepção/Grupos',
                 'id' => 'ES',
                 'value' => '106',
-                'url' => 'analises-percepcao-grupos',
+                'route' => 'analises_percepcao',
             ],
             [
                 'title' => 'Matriz ADL - Posição Competitiva',
                 'id' => 'ES',
                 'value' => '107',
-                'url' => 'analises-adl',
+                'route' => 'analises_adl',
             ],
             [
                 'title' => 'Matriz Lucratividade X Produtos X Clientes',
                 'id' => 'ES',
                 'value' => '108',
-                'url' => 'analises-lucratividade',
+                'route' => 'analises_lucratividade',
             ],
             [
                 'title' => 'Matriz GE - Atratividade X Força Neg.',
                 'id' => 'ES',
                 'value' => '109',
-                'url' => 'analises-ge',
+                'route' => 'analises_ge',
             ],
             [
                 'title' => 'Análise da Estrutura das Indústrias',
                 'id' => 'ES',
                 'value' => '110',
-                'url' => 'analises-estrutura-das-industrias',
+                'route' => 'analises_estrutura_das_industrias',
             ],
             [
                 'title' => 'Análise das forças competitivas',
                 'id' => 'ES',
                 'value' => '111',
-                'url' => 'analises-forcas-competitivas',
+                'route' => 'analises_forcas_competitivas',
             ],
             [
                 'title' => 'Análise elasticidade de demanda',
                 'id' => 'ES',
                 'value' => '112',
-                'url' => 'analises-elasticidade',
+                'route' => 'analises_elasticidade',
             ],
             [
                 'title' => 'Análise do ponto de equilíbrio',
                 'id' => 'ES',
                 'value' => '113',
-                'url' => 'analises-equilibrio',
+                'route' => 'analises_equilibrio',
             ],
             [
                 'title' => 'Matriz de tomada de decisão',
                 'id' => 'ES',
                 'value' => '114',
-                'url' => 'analises-tomada-de-decisao',
+                'route' => 'analises_tomada_de_decisao',
             ],
             [
                 'title' => 'Matriz de Maturidade Digital',
                 'id' => 'ES',
                 'value' => '115',
-                'url' => 'analises-maturidade-digital',
+                'route' => 'analises_maturidade_digital',
             ],
             [
                 'title' => 'Matriz BCG',
                 'id' => 'ES',
                 'value' => '116',
-                'url' => 'analises-bcg',
+                'route' => 'analises_bcg',
             ],
             [
                 'title' => 'Matriz do Ciclo de Vida do Portifólio',
                 'id' => 'ES',
                 'value' => '117',
-                'url' => 'analises-portifolio',
+                'route' => 'analises_portifolio',
             ],
             [
                 'title' => 'Estrutura das Indústrias',
                 'id' => 'ES',
                 'value' => '118',
-                'url' => 'analises-industrias',
+                'route' => 'analises_industrias',
             ],
             [
                 'title' => 'Mapa de Grupos',
                 'id' => 'ES',
                 'value' => '119',
-                'url' => 'analises-grupos',
+                'route' => 'analises_grupos',
             ],
         ],
     ],
@@ -686,23 +686,23 @@ return [
         'children' => [
             [
                 'title' => 'Gestão de Processos',
-                'url' => 'gestao-de-processos',
+                'route' => 'gestao_de_processos',
             ],
             [
                 'title' => 'Backup/Restore de Database',
-                'url' => 'backups',
+                'route' => 'backups',
             ],
             [
                 'title' => 'Logs de Acessos',
-                'url' => 'logs-acessos',
+                'route' => 'logs_de_acessos',
             ],
             [
                 'title' => 'Páginas Visitadas',
-                'url' => 'paginas-visitadas',
+                'route' => 'paginas_visitadas',
             ],
             [
                 'title' => 'Termos de Uso/Consentimento',
-                'url' => 'termos-de-uso-consentimento',
+                'route' => 'documentos_termos',
             ],
         ],
     ],

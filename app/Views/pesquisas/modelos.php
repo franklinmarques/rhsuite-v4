@@ -22,16 +22,18 @@
                         class="fa fa-plus" data-bs-toggle="modal" data-bs-target="#modalModelo"></i> Modelo
             </button>
         </div>
-        <table id="table_modelos" class="table align-middle table-striped table-sm mt-3 w-100">
-            <thead>
-            <tr>
-                <th scope="col">Nome</th>
-                <th scope="col">Tipo</th>
-                <th scope="col" class="text-center">Ações</th>
-            </tr>
-            </thead>
-            <tbody class="table-group-divider align-top"></tbody>
-        </table>
+        <div class="table-responsive">
+            <table id="table_modelos" class="table align-middle table-striped table-sm mt-3 w-100">
+                <thead>
+                <tr>
+                    <th scope="col">Nome</th>
+                    <th scope="col">Tipo</th>
+                    <th scope="col" class="text-center">Ações</th>
+                </tr>
+                </thead>
+                <tbody class="table-group-divider align-top"></tbody>
+            </table>
+        </div>
     </div>
 </section>
 <?= $this->endSection() ?>
@@ -47,13 +49,13 @@
             <div class="modal-body">
                 <form action="#" id="form_modelo" class="row">
                     <div class="col-12 mb-3">
-                        <label for="nome" class="form-label">Nome <i class="text-danger">*</i></label>
-                        <input type="text" class="form-control" name="nome" id="nome">
+                        <label for="nome" class="form-label">Nome</label>
+                        <input type="text" class="form-control" name="nome" id="nome" required>
                         <div class="invalid-feedback"></div>
                     </div>
                     <div class="col-12 mb-3">
-                        <label for="tipo" class="form-label">Tipo <i class="text-danger">*</i></label>
-                        <?= form_dropdown('tipo', $tipos, '', 'id="tipo" class="form-select"') ?>
+                        <label for="tipo" class="form-label">Tipo</label>
+                        <?= form_dropdown('tipo', $tipos, '', 'id="tipo" class="form-select" required') ?>
                         <div class="invalid-feedback"></div>
                     </div>
                     <div class="col-12 mb-3">

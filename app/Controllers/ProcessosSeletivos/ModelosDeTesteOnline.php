@@ -119,24 +119,16 @@ class ModelosDeTesteOnline extends BaseController
             ->where('id', session('id_empresa'))
             ->get()
             ->getRow();
-        $sql = "SELECT null AS id,
-                       a.id AS id_modelo,
-                       a.tipo,
-                       null,
-                       null,
-                       a.aleatorizacao,
-                       null AS data_envio,
-                       a.nome,
-                       a.tipo,
-                       NULL AS instrucoes,
-                       NULL AS minutos_duracao,
-                       NULL AS titulo
-                FROM recrutamento_modelos a
-                INNER JOIN usuarios b ON
-                           b.id = a.id_empresa
-                WHERE b.id = '$empresa->id' AND 
-                      a.id = '$id'";
-        $data['teste'] = db_connect()->query($sql)->getRow();
+        $data['teste'] = db_connect()
+            ->table('recrutamento_modelos a')
+            ->select('NULL AS id, a.id AS id_modelo, a.tipo, NULL, NULL', false)
+            ->select('a.aleatorizacao, NULL AS data_envio, a.nome, a.tipo', false)
+            ->select('NULL AS instrucoes, NULL AS minutos_duracao, NULL AS titulo', false)
+            ->join('usuarios b', 'b.id = a.id_empresa')
+            ->where('a.id', $id)
+            ->where('a.id_empresa', session('id_empresa'))
+            ->get()
+            ->getRow();
         if (empty($data['teste'])) {
             redirect(url_to('/'));
         }
@@ -162,30 +154,20 @@ class ModelosDeTesteOnline extends BaseController
         $total = 0;
 
         foreach ($perguntas as $pergunta) {
-            if ($tipo != 'C') {
-                $sql = "SELECT a.id,
-                           a.alternativa,
-                           a.peso,
-                           NULL AS resposta
-                    FROM recrutamento_alternativas a
-                    INNER JOIN recrutamento_perguntas b ON
-                               b.id = a.id_pergunta
-                    WHERE b.id = '$pergunta->id'";
-            } else {
-                $sql = "SELECT a.id,
-                           a.alternativa,
-                           a.peso,
-                           NULL AS resposta
-                    FROM recrutamento_alternativas a
-                    INNER JOIN recrutamento_perguntas b ON
-                               b.id_modelo = a.id_modelo
-                    WHERE b.id = '$pergunta->id'";
-            }
-            if ($data['teste']->aleatorizacao === 'A' or $data['teste']->aleatorizacao === 'T') {
-                $sql .= ' ORDER BY RAND()';
-            }
-
-            $rows = $db->query($sql)->getResult();
+            $rows = db_connect()
+                ->table('recrutamento_alternativas a')
+                ->select('a.id, a.alternativa, a.peso, NULL AS resposta', false)
+                ->when($tipo == 'C', static function ($query) {
+                    $query->join('recrutamento_perguntas b', 'b.id_modelo = a.id_modelo');
+                }, static function ($query) {
+                    $query->join('recrutamento_perguntas b', 'b.id = a.id_pergunta');
+                })
+                ->where('b.id', $pergunta->id)
+                ->when(in_array($data['teste']->aleatorizacao, ['A', 'T']), static function ($query) {
+                    $query->orderBy('', 'RANDOM');
+                })
+                ->get()
+                ->getResult();
 
             $respostas = '';
             foreach ($rows as $row) {

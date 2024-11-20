@@ -66,7 +66,7 @@ class RelatoriosDeGestao extends BaseController
 
     private function listar(?string $mesAnoInicio, ?string $mesAnoTermino): false|string|ResultInterface
     {
-        $qb = db_connect()
+        return db_connect()
             ->table('requisicoes_pessoal a')
             ->select('a.id, a.data_abertura, a.selecionador')
             ->select(['IFNULL(b.nome, a.cargo_funcao_alternativo) AS cargo, a.numero_vagas'], false)
@@ -99,14 +99,15 @@ class RelatoriosDeGestao extends BaseController
             ->join('requisicoes_pessoal_candidatos g', 'g.id_requisicao = a.id', 'left')
             ->join('recrutamento_usuarios h', 'h.id = g.id_usuario', 'left')
             ->join('deficiencias i', 'i.id = h.deficiencia', 'left')
-            ->join('recrutamento_google j', 'j.id = g.id_usuario_banco', 'left');
-        if ($mesAnoInicio) {
-            $qb->where('a.data_abertura >=', $mesAnoInicio . '-01');
-        }
-        if ($mesAnoTermino) {
-            $qb->where('a.data_abertura <=', date('Y-m-t', strtotime($mesAnoTermino . '-01')));
-        }
-        return $qb->groupBy(['a.id', 'g.id'])->get();
+            ->join('recrutamento_google j', 'j.id = g.id_usuario_banco', 'left')
+            ->when($mesAnoInicio, static function ($query, $mesAnoInicio) {
+                $query->where('a.data_abertura >=', $mesAnoInicio . '-01');
+            })
+            ->when($mesAnoTermino, static function ($query, $mesAnoTermino) {
+                $query->where('a.data_abertura <=', date('Y-m-t', strtotime($mesAnoTermino . '-01')));
+            })
+            ->groupBy(['a.id', 'g.id'])
+            ->get();
     }
 
     public function exportarXlsx(): string

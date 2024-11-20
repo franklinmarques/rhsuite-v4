@@ -84,7 +84,7 @@
             <div class="modal-body">
                 <form action="#" id="form_fonte" class="row">
                     <div class="col-12 mb-3">
-                        <label for="nome" class="form-label">Nome da fonte <i class="text-danger">*</i></label>
+                        <label for="nome" class="form-label">Nome da fonte</label>
                         <input type="text" class="form-control" name="nome" id="nome" required>
                         <div class="invalid-feedback"></div>
                     </div>
@@ -110,14 +110,14 @@
             <div class="modal-body">
                 <form action="#" id="form_aprovador" class="row">
                     <div class="col-12 mb-3">
-                        <label for="cargo" class="form-label">Filtrar por cargo <i class="text-danger">*</i></label>
+                        <label for="cargo" class="form-label">Filtrar por cargo</label>
                         <select id="cargo" name="cargoo" class="form-select" required>
                             <option value="">selecione...</option>
                         </select>
                         <div class="invalid-feedback"></div>
                     </div>
                     <div class="col-12 mb-3">
-                        <label for="id_usuario" class="form-label">Aprovador(a) <i class="text-danger">*</i></label>
+                        <label for="id_usuario" class="form-label">Aprovador(a)</label>
                         <select id="id_usuario" name="id_usuario" class="form-select" required>
                             <option value="">selecione...</option>
                         </select>

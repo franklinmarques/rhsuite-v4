@@ -47,13 +47,13 @@
             <div class="modal-body">
                 <form action="#" id="form_usuario" class="row">
                     <div class="col-12 col-md-6 mb-3">
-                        <label for="titulo" class="form-label">Título <i class="text-danger">*</i></label>
-                        <input type="text" class="form-control" name="titulo" id="titulo">
+                        <label for="titulo" class="form-label">Título</label>
+                        <input type="text" class="form-control" name="titulo" id="titulo" required>
                         <div class="invalid-feedback"></div>
                     </div>
                     <div class="col-12 col-md-6 mb-3">
-                        <label for="produzido_por" class="form-label">Produzido por <i class="text-danger">*</i></label>
-                        <input type="text" class="form-control" name="produzido_por" id="produzido_por">
+                        <label for="produzido_por" class="form-label">Produzido por</label>
+                        <input type="text" class="form-control" name="produzido_por" id="produzido_por" required>
                         <div class="invalid-feedback"></div>
                     </div>
                     <div class="col-12 col-md-6 mb-3">
@@ -72,50 +72,49 @@
                         <div class="invalid-feedback"></div>
                     </div>
                     <div class="col-12 col-md-6 mb-3">
-                        <label for="link" class="form-label">Link <i class="text-danger">*</i></label>
-                        <input type="text" class="form-control" name="link" id="link">
+                        <label for="link" class="form-label">Link</label>
+                        <input type="text" class="form-control" name="link" id="link" required>
                         <div class="invalid-feedback"></div>
                     </div>
                     <div class="col-12 col-md-6 mb-3">
-                        <label for="disciplina" class="form-label">Disciplina <i class="text-danger">*</i></label>
-                        <input type="text" class="form-control" name="disciplina" id="disciplina">
+                        <label for="disciplina" class="form-label">Disciplina</label>
+                        <input type="text" class="form-control" name="disciplina" id="disciplina" required>
                         <div class="invalid-feedback"></div>
                     </div>
                     <div class="col-12 col-md-6 mb-3">
-                        <label for="ano_serie" class="form-label">Ano/série <i class="text-danger">*</i></label>
-                        <input type="text" class="form-control" name="ano_serie" id="ano_serie">
+                        <label for="ano_serie" class="form-label">Ano/série</label>
+                        <input type="text" class="form-control" name="ano_serie" id="ano_serie" required>
                         <div class="invalid-feedback"></div>
                     </div>
                     <div class="col-12 col-md-6 mb-3">
-                        <label for="tema_curricular" class="form-label">Tema curricular <i
-                                    class="text-danger">*</i></label>
-                        <input type="text" class="form-control" name="tema_curricular" id="tema_curricular">
+                        <label for="tema_curricular" class="form-label">Tema curricular</label>
+                        <input type="text" class="form-control" name="tema_curricular" id="tema_curricular" required>
                         <div class="invalid-feedback"></div>
                     </div>
                     <div class="col-12 col-md-6 mb-3">
-                        <label for="uso" class="form-label">Uso <i class="text-danger">*</i></label>
-                        <input type="text" class="form-control" name="uso" id="uso">
+                        <label for="uso" class="form-label">Uso</label>
+                        <input type="text" class="form-control" name="uso" id="uso" required>
                         <div class="invalid-feedback"></div>
                     </div>
                     <div class="col-12 col-md-6 mb-3">
-                        <label for="licenca" class="form-label">Licença <i class="text-danger">*</i></label>
-                        <input type="text" class="form-control" name="licenca" id="licenca">
+                        <label for="licenca" class="form-label">Licença</label>
+                        <input type="text" class="form-control" name="licenca" id="licenca" required>
                         <div class="invalid-feedback"></div>
                     </div>
                     <div class="col-12 col-md-6 mb-3">
-                        <label for="descricao" class="form-label">Descrição <i class="text-danger">*</i></label>
-                        <textarea type="text" class="form-control" name="descricao" id="descricao"></textarea>
+                        <label for="descricao" class="form-label">Descrição</label>
+                        <textarea type="text" class="form-control" name="descricao" id="descricao" required></textarea>
                         <div class="invalid-feedback"></div>
                     </div>
                     <div class="col-12 col-md-6 mb-3">
                         <?php if (request()->getUserAgent()->getPlatform() == 'Mac OS X'): ?>
-                            <label for="tags" class="form-label">Tags <i>(separe os valores com vírgula ou RETURN)</i><i
-                                        class="text-danger">*</i></label>
+                            <label for="tags" class="form-label">Tags <i>(separe os valores com vírgula ou
+                                    RETURN)</i></label>
                         <?php else: ?>
-                            <label for="tags" class="form-label">Tags <i>(separe os valores com vírgula ou ENTER)</i><i
-                                        class="text-danger">*</i></label>
+                            <label for="tags" class="form-label">Tags <i>(separe os valores com vírgula ou
+                                    ENTER)</i></label>
                         <?php endif; ?>
-                        <textarea type="text" class="form-control" name="tags" id="tags"></textarea>
+                        <textarea type="text" class="form-control" name="tags" id="tags" required></textarea>
                         <div class="invalid-feedback"></div>
                     </div>
                 </form>

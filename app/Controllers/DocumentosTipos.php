@@ -4,7 +4,7 @@ namespace App\Controllers;
 
 use App\Cells\ActionCell;
 use App\Entities\DocumentoTipoEntity;
-use App\Enums\DocumentoTipo\CategoriaEnum;
+use App\Enums\DocumentoTipo\TipoEnum;
 use App\Libraries\DataTables;
 use App\Models\DocumentoTipoModel;
 use CodeIgniter\HTTP\ResponseInterface;
@@ -13,7 +13,7 @@ class DocumentosTipos extends BaseController
 {
     public function index(): string
     {
-        return view('documento_tipos', ['categorias' => CategoriaEnum::labels()]);
+        return view('documento_tipos', ['categorias' => TipoEnum::labels()]);
     }
 
     public function list(): ResponseInterface
@@ -21,7 +21,7 @@ class DocumentosTipos extends BaseController
         $sql = (new DocumentoTipoModel)
             ->builder()
             ->select('id')
-            ->select(CategoriaEnum::dbCase('categoria'))
+            ->select(TipoEnum::dbCase('categoria'))
             ->select('descricao')
             ->getCompiledSelect();
         $output = (new DataTables)->query($sql);

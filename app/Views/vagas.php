@@ -29,11 +29,13 @@
             seus dados serão utilizados exclusivamente em processos de recrutamento e seleção, segundo Política de
             Privacidade disponibilizada em nosso site. Ao acionar o botão "Cadastrar Currículo" você estará dando seu
             consentimento para utilizarmos seus dados para este fim. </p>
-        <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#modal_recuperacao_senha">Recuperar
-            senha
-        </button>
-        <a class="btn btn-default" href="<?= url_to('vagas.novo_candidato') ?>">Cadastrar currículo</a>
-        <a class="btn btn-default" href="<?= url_to('login') ?>">Entrar no portal do candidato</a>
+        <?php if (!session()->has('logado')): ?>
+            <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#modal_recuperacao_senha">Recuperar
+                senha
+            </button>
+            <a class="btn btn-default" href="<?= url_to('vagas.novo_candidato') ?>">Cadastrar currículo</a>
+            <a class="btn btn-default" href="<?= url_to('login') ?>">Entrar no portal do candidato</a>
+        <?php endif; ?>
 
         <table id="table_vagas" class="table table-striped table-bordered table-sm mt-4 w-100">
             <thead>
@@ -64,9 +66,9 @@
                 <form action="#" id="form_recuperacao_senha" class="row" x-data="{}">
                     <p>Digite abaixo o seu endereço de e-mail para receber o token de redefinição da sua senha.</p>
                     <div class="row mb-3">
-                        <label for="email" class="col-auto col-form-label text-end">E-mail <i class="text-danger">*</i></label>
+                        <label for="email" class="col-auto col-form-label text-end">E-mail</label>
                         <div class="col">
-                            <input type="text" name="email" class="form-control" id="email">
+                            <input type="text" name="email" class="form-control" id="email" required>
                             <div class="invalid-feedback"></div>
                         </div>
                     </div>
@@ -292,9 +294,13 @@
         return false;
     }
 
-    window.candidatar = (url) => {
-        $('#url_cadastro').prop('href', url);
-        modalCandidaturaVaga.show();
+    window.candidatar = (url, isLogged) => {
+        if (isLogged) {
+            window.open(url, '_self');
+        } else {
+            $('#url_cadastro').prop('href', url);
+            modalCandidaturaVaga.show();
+        }
     };
 
     window.solicitarAjuda = () => {

@@ -42,8 +42,8 @@ class Vagas extends BaseController
                     title: 'Detalhes da vaga',
                     text: 'Detalhes'
                 ) .
-                ActionCell::call(
-                    onclick: "candidatar('" . url_to('vagas.candidatar', $row->codigo) . "')",
+                ActionCell::run(
+                    onclick: "candidatar('" . url_to('vagas.candidatar', $row->codigo) . "', " . session()->has('logado') . ")",
                     title: 'Candidatar-se!',
                     text: 'Candidatar-se!'
                 ),

@@ -238,8 +238,7 @@ use App\Enums\Usuario\TipoEnum;
             <div class="modal-body">
                 <form action="#" id="form_senha" class="row">
                     <div class="col-12 mb-3">
-                        <label for="inputPassword" class="form-label">Senha atual <i
-                                    class="text-danger">*</i></label>
+                        <label for="inputPassword" class="form-label">Senha atual</label>
                         <div class="input-group">
                             <input type="text" name="senha" class="form-control new-password" id="inputPassword"
                                    aria-describedby="inputPassword-addon" required>
@@ -250,8 +249,7 @@ use App\Enums\Usuario\TipoEnum;
                         <div class="invalid-feedback"></div>
                     </div>
                     <div class="col-12 mb-3">
-                        <label for="inputNewPassword" class="form-label">Nova senha <i
-                                    class="text-danger">*</i></label>
+                        <label for="inputNewPassword" class="form-label">Nova senha</label>
                         <div class="input-group">
                             <input type="text" name="nova_senha" class="form-control new-password"
                                    id="inputNewPassword" aria-describedby="inputNewPassword-addon" required>
@@ -262,8 +260,7 @@ use App\Enums\Usuario\TipoEnum;
                         <div class="invalid-feedback"></div>
                     </div>
                     <div class="col-12 mb-3">
-                        <label for="inputPasswordConfirmation" class="form-label">Confirmação da nova senha <i
-                                    class="text-danger">*</i></label>
+                        <label for="inputPasswordConfirmation" class="form-label">Confirmação da nova senha</label>
                         <div class="input-group">
                             <input type="text" name="confirmacao_nova_senha" class="form-control new-password"
                                    id="inputPasswordConfirmation"

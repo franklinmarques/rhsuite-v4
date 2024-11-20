@@ -8,9 +8,29 @@ use CodeIgniter\Router\RouteCollection;
 
 $routes->group('', ['filter' => 'empresa'], static function ($routes) {
 
-    // Scheduler-Atividades
-    $routes->view('scheduler-atividades', 'manutencao');
-    $routes->view('processos-atividades', 'manutencao');
+    $routes->group('atividades', ['namespace' => 'App\Controllers\Atividades'], static function ($routes) {
+        // Scheduler-Atividades
+        $routes->group('scheduler', static function ($routes) {
+            $routes->get('/', 'Scheduler::index', ['as' => 'scheduler_de_atividades']);
+            $routes->post('listar', 'Scheduler::list', ['as' => 'scheduler_de_atividades.list']);
+            $routes->post('criar', 'Scheduler::create', ['as' => 'scheduler_de_atividades.create']);
+            $routes->get('editar/(:num)', 'Scheduler::edit/$1', ['as' => 'scheduler_de_atividades.edit']);
+            $routes->put('atualizar/(:num)', 'Scheduler::update/$1', ['as' => 'scheduler_de_atividades.update']);
+            $routes->delete('excluir/(:num)', 'Scheduler::delete/$1', ['as' => 'scheduler_de_atividades.delete']);
+            $routes->get('visualizar-documentos/(:num)', 'Scheduler::showDocuments/$1', ['as' => 'scheduler_de_atividades.show_documents']);
+            $routes->get('imprimir', 'Scheduler::print/$1', ['as' => 'scheduler_de_atividades.print']);
+        });
+
+        // Processos de atividades
+        $routes->group('processos', ['namespace' => 'App\Controllers\Atividades\Processos'], static function ($routes) {
+            $routes->get('/', 'Home::index', ['as' => 'processos_de_atividades']);
+            $routes->post('listar', 'Home::list', ['as' => 'processos_de_atividades.list']);
+            $routes->post('criar', 'Home::create', ['as' => 'processos_de_atividades.create']);
+            $routes->get('editar/(:num)', 'Home::edit/$1', ['as' => 'processos_de_atividades.edit']);
+            $routes->put('atualizar/(:num)', 'Home::update/$1', ['as' => 'processos_de_atividades.update']);
+            $routes->delete('excluir/(:num)', 'Home::delete/$1', ['as' => 'processos_de_atividades.delete']);
+        });
+    });
 
     // Estrutura Organizacional
     $routes->group('departamentos-areas-setores', static function ($routes) {
@@ -56,12 +76,19 @@ $routes->group('', ['filter' => 'empresa'], static function ($routes) {
         $routes->get('editar/(:num)', 'Home::edit/$1', ['as' => 'requisicoes_de_pessoal.edit']);
         $routes->put('atualizar/(:num)', 'Home::update/$1', ['as' => 'requisicoes_de_pessoal.update']);
         $routes->delete('excluir/(:num)', 'Home::delete/$1', ['as' => 'requisicoes_de_pessoal.delete']);
+        $routes->post('informar-pendencia/(:num)', 'Home::informarPendencia/$1', ['as' => 'requisicoes_de_pessoal.informar_pendencia']);
         $routes->get('editar-status/(:num)', 'Home::editStatus/$1', ['as' => 'requisicoes_de_pessoal.edit_status']);
         $routes->post('salvar-status/(:num)', 'Home::saveStatus/$1', ['as' => 'requisicoes_de_pessoal.save_status']);
         $routes->post('publicar-vaga/(:num)', 'Home::publicarVaga/$1', ['as' => 'requisicoes_de_pessoal.publicar_vaga']);
         $routes->post('listar-aprovados', 'Home::listAprovados', ['as' => 'requisicoes_de_pessoal.list_aprovados']);
-        $routes->get('processo-seletivo/(:num)', 'Home::delete/$1', ['as' => 'requisicoes_de_pessoal.processo_seletivo']);
-        $routes->get('relatorio/(:num)', 'Home::delete/$1', ['as' => 'requisicoes_de_pessoal.relatorio']);
+        $routes->get('relatorio/(:num)', 'Home::print/$1', ['as' => 'requisicoes_de_pessoal.relatorio']);
+        $routes->get('recuperar-dados-da-requisicao/(:num)', 'Home::RecuperarDados/$1', ['as' => 'requisicoes_de_pessoal.recuperar_dados_da_requisicao']);
+        $routes->get('relatorio-selecao/(:num)', 'Home::relatorioSelecao/$1', ['as' => 'requisicoes_de_pessoal.relatorio_selecao']);
+
+        $routes->group('processo-seletivo', ['namespace' => 'App\Controllers\RequisicoesDePessoal\ProcessoSeletivo'], static function ($routes) {
+            $routes->get('(:num)', 'Home::index/$1', ['as' => 'processo_seletivo']);
+            $routes->post('listar/(:num)', 'Home::list/$1', ['as' => 'processo_seletivo.list']);
+        });
 
         $routes->group('relatorio-consolidado', ['namespace' => 'App\Controllers\RequisicoesDePessoal'], static function ($routes) {
             $routes->get('/', 'RelatorioConsolidado::index', ['as' => 'requisicoes_de_pessoal.relatorio_consolidado']);
@@ -70,266 +97,509 @@ $routes->group('', ['filter' => 'empresa'], static function ($routes) {
     });
 
     // Processos Seletivos
-    $routes->group('processos-seletivos', static function ($routes) {
+    $routes->group('processos-seletivos', ['namespace' => 'App\Controllers\ProcessosSeletivos'], static function ($routes) {
         $routes->group('modelos-de-teste', static function ($routes) {
-            $routes->get('/', 'ProcessosSeletivos\ModelosDeTesteOnline::index', ['as' => 'processos_seletivos.modelos_de_teste']);
-            $routes->post('listar', 'ProcessosSeletivos\ModelosDeTesteOnline::list', ['as' => 'processos_seletivos.modelos_de_teste.list']);
-            $routes->post('criar', 'ProcessosSeletivos\ModelosDeTesteOnline::create', ['as' => 'processos_seletivos.modelos_de_teste.create']);
-            $routes->get('editar/(:num)', 'ProcessosSeletivos\ModelosDeTesteOnline::edit/$1', ['as' => 'processos_seletivos.modelos_de_teste.edit']);
-            $routes->put('atualizar/(:num)', 'ProcessosSeletivos\ModelosDeTesteOnline::update/$1', ['as' => 'processos_seletivos.modelos_de_teste.update']);
-            $routes->delete('excluir/(:num)', 'ProcessosSeletivos\ModelosDeTesteOnline::delete/$1', ['as' => 'processos_seletivos.modelos_de_teste.delete']);
+            $routes->get('/', 'ModelosDeTesteOnline::index', ['as' => 'modelos_de_testes_online']);
+            $routes->post('listar', 'ModelosDeTesteOnline::list', ['as' => 'modelos_de_testes_online.list']);
+            $routes->post('criar', 'ModelosDeTesteOnline::create', ['as' => 'modelos_de_testes_online.create']);
+            $routes->get('editar/(:num)', 'ModelosDeTesteOnline::edit/$1', ['as' => 'modelos_de_testes_online.edit']);
+            $routes->put('atualizar/(:num)', 'ModelosDeTesteOnline::update/$1', ['as' => 'modelos_de_testes_online.update']);
+            $routes->delete('excluir/(:num)', 'ModelosDeTesteOnline::delete/$1', ['as' => 'modelos_de_testes_online.delete']);
         });
         $routes->group('emails-de-apoio', static function ($routes) {
-            $routes->get('/', 'ProcessosSeletivos\EmailsDeApoio::index', ['as' => 'processos_seletivos.emails_de_apoio']);
-            $routes->post('listar', 'ProcessosSeletivos\EmailsDeApoio::list', ['as' => 'processos_seletivos.emails_de_apoio.list']);
-            $routes->post('criar', 'ProcessosSeletivos\EmailsDeApoio::create', ['as' => 'processos_seletivos.emails_de_apoio.create']);
-            $routes->get('editar/(:num)', 'ProcessosSeletivos\EmailsDeApoio::edit/$1', ['as' => 'processos_seletivos.emails_de_apoio.edit']);
-            $routes->put('atualizar/(:num)', 'ProcessosSeletivos\EmailsDeApoio::update/$1', ['as' => 'processos_seletivos.emails_de_apoio.update']);
-            $routes->delete('excluir/(:num)', 'ProcessosSeletivos\EmailsDeApoio::delete/$1', ['as' => 'processos_seletivos.emails_de_apoio.delete']);
+            $routes->get('/', 'EmailsDeApoio::index', ['as' => 'emails_de_apoio']);
+            $routes->post('listar', 'EmailsDeApoio::list', ['as' => 'emails_de_apoio.list']);
+            $routes->post('criar', 'EmailsDeApoio::create', ['as' => 'emails_de_apoio.create']);
+            $routes->get('editar/(:num)', 'EmailsDeApoio::edit/$1', ['as' => 'emails_de_apoio.edit']);
+            $routes->put('atualizar/(:num)', 'EmailsDeApoio::update/$1', ['as' => 'emails_de_apoio.update']);
+            $routes->delete('excluir/(:num)', 'EmailsDeApoio::delete/$1', ['as' => 'emails_de_apoio.delete']);
         });
+
+        $routes->group('banco-de-candidatos', static function ($routes) {
+            $routes->get('/', 'Candidatos::index', ['as' => 'banco_de_candidatos']);
+        });
+
         $routes->group('questoes', static function ($routes) {
-            $routes->get('/', 'ProcessosSeletivos\ModelosDeTesteOnline::index', ['as' => 'recrutamento.questoes']);
-            $routes->post('instrucoes', 'ProcessosSeletivos\ModelosDeTesteOnline::list', ['as' => 'recrutamento.questoes.instrucoes']);
-            $routes->post('texto', 'ProcessosSeletivos\ModelosDeTesteOnline::createCargo', ['as' => 'recrutamento.questoes.texto']);
-            $routes->get('eneagrama', 'ProcessosSeletivos\ModelosDeTesteOnline::editCargo/$1', ['as' => 'recrutamento.questoes.eneagrama']);
-            $routes->get('jung', 'ProcessosSeletivos\ModelosDeTesteOnline::editCargo/$1', ['as' => 'recrutamento.questoes.jung']);
-            $routes->get('lifo', 'ProcessosSeletivos\ModelosDeTesteOnline::editCargo/$1', ['as' => 'recrutamento.questoes.lifo']);
-            $routes->get('entrevistas', 'ProcessosSeletivos\ModelosDeTesteOnline::editCargo/$1', ['as' => 'recrutamento.questoes.entrevistas']);
-            $routes->get('preferencias', 'ProcessosSeletivos\ModelosDeTesteOnline::editCargo/$1', ['as' => 'recrutamento.questoes.preferencias']);
-            $routes->get('imprimir', 'ProcessosSeletivos\ModelosDeTesteOnline::editCargo/$1', ['as' => 'recrutamento.questoes.imprimir']);
+            $routes->get('/', 'Home\ModelosDeTesteOnline::index', ['as' => 'recrutamento.questoes']);
+            $routes->post('instrucoes', 'Home\ModelosDeTesteOnline::list', ['as' => 'recrutamento.questoes.instrucoes']);
+            $routes->post('texto', 'Home\ModelosDeTesteOnline::createCargo', ['as' => 'recrutamento.questoes.texto']);
+            $routes->get('eneagrama', 'Home\ModelosDeTesteOnline::editCargo/$1', ['as' => 'recrutamento.questoes.eneagrama']);
+            $routes->get('jung', 'Home\ModelosDeTesteOnline::editCargo/$1', ['as' => 'recrutamento.questoes.jung']);
+            $routes->get('lifo', 'Home\ModelosDeTesteOnline::editCargo/$1', ['as' => 'recrutamento.questoes.lifo']);
+            $routes->get('entrevistas', 'Home\ModelosDeTesteOnline::editCargo/$1', ['as' => 'recrutamento.questoes.entrevistas']);
+            $routes->get('preferencias', 'Home\ModelosDeTesteOnline::editCargo/$1', ['as' => 'recrutamento.questoes.preferencias']);
+            $routes->get('imprimir', 'Home\ModelosDeTesteOnline::editCargo/$1', ['as' => 'recrutamento.questoes.imprimir']);
         });
+
+        $routes->group('gestao-de-vagas', static function ($routes) {
+            $routes->get('/', 'GestaoDeVagas::index', ['as' => 'gestao_de_vagas']);
+            $routes->post('listar', 'GestaoDeVagas::list', ['as' => 'gestao_de_vagas.list']);
+            $routes->get('nova', 'GestaoDeVagas::new', ['as' => 'gestao_de_vagas.new']);
+            $routes->post('criar', 'GestaoDeVagas::create', ['as' => 'gestao_de_vagas.create']);
+            $routes->get('editar/(:num)', 'GestaoDeVagas::edit/$1', ['as' => 'gestao_de_vagas.edit']);
+            $routes->get('buscar-funcoes', 'GestaoDeVagas::searchFuncoes', ['as' => 'gestao_de_vagas.search_funcoes']);
+            $routes->get('buscar-cidades', 'GestaoDeVagas::searchCidades', ['as' => 'gestao_de_vagas.search_cidades']);
+            $routes->put('atualizar/(:num)', 'GestaoDeVagas::update/$1', ['as' => 'gestao_de_vagas.update']);
+            $routes->delete('excluir/(:num)', 'GestaoDeVagas::delete/$1', ['as' => 'gestao_de_vagas.delete']);
+        });
+
         $routes->group('fontes-aprovadores', static function ($routes) {
-            $routes->get('/', 'ProcessosSeletivos\FontesAprovadores::index', ['as' => 'processos_seletivos.fontes_aprovadores']);
-            $routes->post('listar-fontes', 'ProcessosSeletivos\FontesAprovadores::listFontes', ['as' => 'processos_seletivos.fontes_aprovadores.list_fontes']);
-            $routes->post('listar-aprovadores', 'ProcessosSeletivos\FontesAprovadores::listAprovadores', ['as' => 'processos_seletivos.fontes_aprovadores.list_aprovadores']);
-            $routes->post('criar-fonte', 'ProcessosSeletivos\FontesAprovadores::createFonte', ['as' => 'processos_seletivos.fontes_aprovadores.create_fonte']);
-            $routes->get('editar-fonte/(:num)', 'ProcessosSeletivos\FontesAprovadores::editFonte/$1', ['as' => 'processos_seletivos.fontes_aprovadores.edit_fonte']);
-            $routes->put('atualizar-fonte/(:num)', 'ProcessosSeletivos\FontesAprovadores::updateFonte/$1', ['as' => 'processos_seletivos.fontes_aprovadores.update_fonte']);
-            $routes->delete('excluir-fonte/(:num)', 'ProcessosSeletivos\FontesAprovadores::deleteFonte/$1', ['as' => 'processos_seletivos.fontes_aprovadores.delete_fonte']);
-            $routes->get('novo-aprovador', 'ProcessosSeletivos\FontesAprovadores::newAprovador', ['as' => 'processos_seletivos.fontes_aprovadores.new_aprovador']);
-            $routes->get('buscar-aprovadores', 'ProcessosSeletivos\FontesAprovadores::searchAprovadores', ['as' => 'processos_seletivos.fontes_aprovadores.search_aprovadores']);
-            $routes->post('criar-aprovador', 'ProcessosSeletivos\FontesAprovadores::createAprovador', ['as' => 'processos_seletivos.fontes_aprovadores.create_aprovador']);
-            $routes->delete('excluir-aprovador/(:num)', 'ProcessosSeletivos\FontesAprovadores::deleteAprovador/$1', ['as' => 'processos_seletivos.fontes_aprovadores.delete_aprovador']);
+            $routes->get('/', 'FontesAprovadores::index', ['as' => 'fontes_aprovadores']);
+            $routes->post('listar-fontes', 'FontesAprovadores::listFontes', ['as' => 'fontes_aprovadores.list_fontes']);
+            $routes->post('listar-aprovadores', 'FontesAprovadores::listAprovadores', ['as' => 'fontes_aprovadores.list_aprovadores']);
+            $routes->post('criar-fonte', 'FontesAprovadores::createFonte', ['as' => 'fontes_aprovadores.create_fonte']);
+            $routes->get('editar-fonte/(:num)', 'FontesAprovadores::editFonte/$1', ['as' => 'fontes_aprovadores.edit_fonte']);
+            $routes->put('atualizar-fonte/(:num)', 'FontesAprovadores::updateFonte/$1', ['as' => 'fontes_aprovadores.update_fonte']);
+            $routes->delete('excluir-fonte/(:num)', 'FontesAprovadores::deleteFonte/$1', ['as' => 'fontes_aprovadores.delete_fonte']);
+            $routes->get('novo-aprovador', 'FontesAprovadores::newAprovador', ['as' => 'fontes_aprovadores.new_aprovador']);
+            $routes->get('buscar-aprovadores', 'FontesAprovadores::searchAprovadores', ['as' => 'fontes_aprovadores.search_aprovadores']);
+            $routes->post('criar-aprovador', 'FontesAprovadores::createAprovador', ['as' => 'fontes_aprovadores.create_aprovador']);
+            $routes->delete('excluir-aprovador/(:num)', 'FontesAprovadores::deleteAprovador/$1', ['as' => 'fontes_aprovadores.delete_aprovador']);
         });
 
         $routes->group('relatorios-de-gestao', static function ($routes) {
-            $routes->get('/', 'ProcessosSeletivos\RelatoriosDeGestao::index', ['as' => 'processos_seletivos.relatorios_de_gestao']);
-            $routes->post('listar', 'ProcessosSeletivos\RelatoriosDeGestao::list', ['as' => 'processos_seletivos.relatorios_de_gestao.list']);
-            $routes->get('exportar-xlsx', 'ProcessosSeletivos\RelatoriosDeGestao::exportarXlsx', ['as' => 'processos_seletivos.relatorios_de_gestao.export_xlsx']);
+            $routes->get('/', 'RelatoriosDeGestao::index', ['as' => 'relatorios_de_gestao']);
+            $routes->post('listar', 'RelatoriosDeGestao::list', ['as' => 'relatorios_de_gestao.list']);
+            $routes->get('exportar-xlsx', 'RelatoriosDeGestao::exportarXlsx', ['as' => 'relatorios_de_gestao.export_xlsx']);
         });
 
         $routes->group('textos-de-emails-de-apoio', static function ($routes) {
-            $routes->get('/', 'ProcessosSeletivos\TextosDeEmailsDeApoio::index', ['as' => 'processos_seletivos.textos_emails_de_apoio']);
-            $routes->post('listar', 'ProcessosSeletivos\TextosDeEmailsDeApoio::list', ['as' => 'processos_seletivos.textos_emails_de_apoio.list']);
-            $routes->post('criar', 'ProcessosSeletivos\TextosDeEmailsDeApoio::create', ['as' => 'processos_seletivos.textos_emails_de_apoio.create']);
-            $routes->get('editar/(:num)', 'ProcessosSeletivos\TextosDeEmailsDeApoio::edit/$1', ['as' => 'processos_seletivos.textos_emails_de_apoio.edit']);
-            $routes->put('atualizar/(:num)', 'ProcessosSeletivos\TextosDeEmailsDeApoio::update/$1', ['as' => 'processos_seletivos.textos_emails_de_apoio.update']);
-            $routes->delete('excluir/(:num)', 'ProcessosSeletivos\TextosDeEmailsDeApoio::delete/$1', ['as' => 'processos_seletivos.textos_emails_de_apoio.delete']);
+            $routes->get('/', 'TextosDeEmailsDeApoio::index', ['as' => 'textos_de_emails_de_apoio']);
+            $routes->post('listar', 'TextosDeEmailsDeApoio::list', ['as' => 'textos_de_emails_de_apoio.list']);
+            $routes->post('criar', 'TextosDeEmailsDeApoio::create', ['as' => 'textos_de_emails_de_apoio.create']);
+            $routes->get('editar/(:num)', 'TextosDeEmailsDeApoio::edit/$1', ['as' => 'textos_de_emails_de_apoio.edit']);
+            $routes->put('atualizar/(:num)', 'TextosDeEmailsDeApoio::update/$1', ['as' => 'textos_de_emails_de_apoio.update']);
+            $routes->delete('excluir/(:num)', 'TextosDeEmailsDeApoio::delete/$1', ['as' => 'textos_de_emails_de_apoio.delete']);
         });
     });
 
-    $routes->group('gestao-de-vagas', static function ($routes) {
-        $routes->get('/', 'GestaoDeVagas::index', ['as' => 'gestao_de_vagas.modelos']);
-        $routes->post('listar', 'GestaoDeVagas::list', ['as' => 'gestao_de_vagas.list']);
-        $routes->get('nova', 'GestaoDeVagas::new', ['as' => 'gestao_de_vagas.new']);
-        $routes->post('criar', 'GestaoDeVagas::create', ['as' => 'gestao_de_vagas.create']);
-        $routes->get('editar/(:num)', 'GestaoDeVagas::edit/$1', ['as' => 'gestao_de_vagas.edit']);
-        $routes->get('buscar-funcoes', 'GestaoDeVagas::searchFuncoes', ['as' => 'gestao_de_vagas.search_funcoes']);
-        $routes->get('buscar-cidades', 'GestaoDeVagas::searchCidades', ['as' => 'gestao_de_vagas.search_cidades']);
-        $routes->put('atualizar/(:num)', 'GestaoDeVagas::update/$1', ['as' => 'gestao_de_vagas.update']);
-        $routes->delete('excluir/(:num)', 'GestaoDeVagas::delete/$1', ['as' => 'gestao_de_vagas.delete']);
+    // Job Descriptor
+    $routes->group('job-descriptor', ['namespace' => 'App\Controllers\JobDescriptor'], static function ($routes) {
+        $routes->get('/', 'Home::index', ['as' => 'job_descriptor']);
     });
 
-    // Job Descriptor
-    $routes->view('job-descriptor', 'manutencao');
-
     // Gestão de Pessoas
-    $routes->view('colaboradores', 'manutencao');
-    $routes->view('colaboradores/importacao', 'manutencao');
-    $routes->view('gestao-de-pessoal', 'manutencao');
-    $routes->view('colaboradores/exames-periodicos', 'manutencao');
-    $routes->view('colaboradores/afastamentos', 'manutencao');
-    $routes->view('colaboradores/admissoes', 'manutencao');
-    $routes->view('colaboradores/demissoes', 'manutencao');
-    $routes->view('colaboradores/documentos', 'manutencao');
-    $routes->view('colaboradores/aniversariantes', 'manutencao');
-    $routes->view('alocacoes-de-treinamentos', 'manutencao');
-    $routes->view('avaliacoes-de-experiencia', 'manutencao');
-    $routes->view('avaliacoes-periodicas', 'manutencao');
-    $routes->view('pdi', 'manutencao');
+    $routes->group('gestao-de-pessoas', ['namespace' => 'App\Controllers\GestaoDePessoas'], static function ($routes) {
+        $routes->group('colaboradores', static function ($routes) {
+            $routes->get('/', 'Home::index', ['as' => 'colaboradores']);
+        });
 
-//    $routes->view('modelos-de-testes-online', 'manutencao');
-//    $routes->view('emails-de-apoio', 'manutencao');
-//    $routes->view('banco-de-candidatos', 'manutencao');
-//    $routes->view('vagas-publicadas', 'manutencao');
-//    $routes->view('visualizar-vagas-publicadas', 'manutencao');
-//    $routes->view('fontes-aprovadores', 'manutencao');
-//    $routes->view('relatorios-de-gestao', 'manutencao');
-//    $routes->view('texto-de-email-de-apoio', 'manutencao');
+        $routes->group('importacao', static function ($routes) {
+            $routes->get('/', 'Home::index', ['as' => 'importacao_de_colaboradores']);
+        });
 
-    // Programas de Capacitação
-    $routes->view('treinamentos', 'manutencao');
-    $routes->view('treinamentos-de-clientes', 'manutencao');
-    $routes->view('pilulas-de-conhecimento', 'manutencao');
+        $routes->group('exames-periodicos', static function ($routes) {
+            $routes->get('/', 'Home::index', ['as' => 'exames_periodicos']);
+        });
+
+        $routes->group('afastamentos', static function ($routes) {
+            $routes->get('/', 'Home::index', ['as' => 'afastamentos']);
+        });
+
+        $routes->group('admissoes', static function ($routes) {
+            $routes->get('/', 'Home::index', ['as' => 'admissoes']);
+        });
+
+        $routes->group('demissoes', static function ($routes) {
+            $routes->get('/', 'Home::index', ['as' => 'demissoes']);
+        });
+
+        $routes->group('documentos', static function ($routes) {
+            $routes->get('/', 'Home::index', ['as' => 'documentos']);
+        });
+
+        $routes->group('alocacoes-de-treinamentos', static function ($routes) {
+            $routes->get('/', 'Home::index', ['as' => 'alocacoes_de_treinamentos']);
+        });
+
+        $routes->group('avaliacoes-de-experiencia', static function ($routes) {
+            $routes->get('/', 'Home::index', ['as' => 'avaliacoes_de_experiencia']);
+        });
+
+        $routes->group('avaliacoes-periodicas', static function ($routes) {
+            $routes->get('/', 'Home::index', ['as' => 'avaliacoes_periodicas']);
+        });
+
+        $routes->group('pdi', static function ($routes) {
+            $routes->get('/', 'Home::index', ['as' => 'pdi']);
+        });
+    });
+
+    $routes->group('treinamentos', ['namespace' => 'App\Controllers\Cursos'], static function ($routes) {
+        $routes->get('/', 'Home::index', ['as' => 'treinamentos']);
+
+        $routes->group('treinamentos-de-clientes', static function ($routes) {
+            $routes->get('/', 'Home::index', ['as' => 'treinamentos_de_clientes']);
+        });
+
+        $routes->group('pilulas-de-conhecimento', static function ($routes) {
+            $routes->get('/', 'Home::index', ['as' => 'pilulas_de_conhecimento']);
+        });
+    });
 
     $routes->view('documentos-corporativos', 'manutencao');
 
     // Ferramentas de Assessment
-    $routes->view('modelos-de-pesquisa-assessment', 'manutencao');
-    $routes->view('personalidade-eneagrama', 'manutencao');
-    $routes->view('personalidade-jung', 'manutencao');
-    $routes->view('personalidade-estilos-lifo', 'manutencao');
+    $routes->group('assessment', ['namespace' => 'App\Controllers\Assessment'], static function ($routes) {
+        $routes->group('modelos', static function ($routes) {
+            $routes->get('/', 'Home::index', ['as' => 'modelos_de_assessment']);
+        });
 
-    $routes->view('mapeamento-de-competencias', 'manutencao');
-    $routes->view('avaliacoes-de-competencias', 'manutencao');
-    $routes->view('modelos-de-avaliacoes', 'manutencao');
-    $routes->view('avaliacoes-por-periodo-de-experiencia', 'manutencao');
-    $routes->view('avaliacoes-periodicas-de-desempenho', 'manutencao');
+        $routes->group('personalidade', static function ($routes) {
+            $routes->group('eneagrama', static function ($routes) {
+                $routes->get('/', 'Home::index', ['as' => 'personalidade_eneagrama']);
+            });
 
-    $routes->group('pesquisas', static function ($routes) {
+            $routes->group('jung', static function ($routes) {
+                $routes->get('/', 'Home::index', ['as' => 'personalidade_jung']);
+            });
+
+            $routes->group('estilos-lifo', static function ($routes) {
+                $routes->get('/', 'Home::index', ['as' => 'personalidade_estilos_lifo']);
+            });
+        });
+    });
+
+    $routes->group('competencias', static function ($routes) {
+        $routes->group('mapeamento', static function ($routes) {
+            $routes->get('/', 'GestaoDePessoas\Home::index', ['as' => 'mapeamento_de_competencias']);
+        });
+
+        $routes->group('personalidade-eneagrama', static function ($routes) {
+            $routes->get('/', 'GestaoDePessoas\Home::index', ['as' => 'avaliacoes_de_competencias']);
+        });
+
+        $routes->group('personalidade-jung', static function ($routes) {
+            $routes->get('/', 'GestaoDePessoas\Home::index', ['as' => 'modelos_de_avaliacoes']);
+        });
+
+        $routes->group('personalidade-estilos-lifo', static function ($routes) {
+            $routes->get('/', 'GestaoDePessoas\Home::index', ['as' => 'avaliacoes_por_periodo_de_experiencia']);
+        });
+
+        $routes->group('avaliacoes-periodicas-de-desempenho', static function ($routes) {
+            $routes->get('/', 'GestaoDePessoas\Home::index', ['as' => 'avaliacoes_periodicas_de_desempenho']);
+        });
+    });
+
+    $routes->group('pesquisas', ['namespace' => 'App\Controllers\Pesquisas'], static function ($routes) {
         $routes->group('clima', static function ($routes) {
-            $routes->get('/', 'Pesquisas\Clima::index', ['as' => 'pesquisas.clima']);
-            $routes->post('listar', 'Pesquisas\Clima::list', ['as' => 'pesquisas.clima.list']);
-            $routes->get('editar/(:num)', 'Pesquisas\Clima::edit/$1', ['as' => 'pesquisas.clima.edit']);
-            $routes->post('criar', 'Pesquisas\Clima::create', ['as' => 'pesquisas.clima.create']);
-            $routes->put('atualizar/(:num)', 'Pesquisas\Clima::update/$1', ['as' => 'pesquisas.clima.update']);
-            $routes->delete('excluir/(:num)', 'Pesquisas\Clima::delete/$1', ['as' => 'pesquisas.clima.delete']);
-            $routes->get('participantes/(:num)', 'Pesquisas\Clima::participantes/$1', ['as' => 'pesquisas.clima.participantes']);
+            $routes->get('/', 'Clima::index', ['as' => 'pesquisas_de_clima']);
+            $routes->post('listar', 'Clima::list', ['as' => 'pesquisas_de_clima.list']);
+            $routes->get('editar/(:num)', 'Clima::edit/$1', ['as' => 'pesquisas_de_clima.edit']);
+            $routes->post('criar', 'Clima::create', ['as' => 'pesquisas_de_clima.create']);
+            $routes->put('atualizar/(:num)', 'Clima::update/$1', ['as' => 'pesquisas_de_clima.update']);
+            $routes->delete('excluir/(:num)', 'Clima::delete/$1', ['as' => 'pesquisas_de_clima.delete']);
+            $routes->get('participantes/(:num)', 'Clima::participantes/$1', ['as' => 'pesquisas_de_clima.participantes']);
+        });
+
+        $routes->group('perfil', static function ($routes) {
+            $routes->get('/', 'Perfil::index', ['as' => 'pesquisas_de_perfil']);
         });
 
         $routes->group('modelos', static function ($routes) {
-            $routes->get('/', 'Pesquisas\Modelos::index', ['as' => 'pesquisas.modelos']);
-            $routes->post('listar', 'Pesquisas\Modelos::list', ['as' => 'pesquisas.modelos.list']);
-            $routes->post('criar', 'Pesquisas\Modelos::create', ['as' => 'pesquisas.modelos.create']);
-            $routes->get('editar/(:num)', 'Pesquisas\Modelos::edit/$1', ['as' => 'pesquisas.modelos.edit']);
-            $routes->put('atualizar/(:num)', 'Pesquisas\Modelos::update/$1', ['as' => 'pesquisas.modelos.update']);
-            $routes->delete('excluir/(:num)', 'Pesquisas\Modelos::delete/$1', ['as' => 'pesquisas.modelos.delete']);
-            $routes->get('instrucoes/(:num)', 'Pesquisas\Modelos::instrucoes/$1', ['as' => 'pesquisas.modelos.instrucoes']);
+            $routes->get('/', 'Modelos::index', ['as' => 'modelos_de_pesquisas']);
+            $routes->post('listar', 'Modelos::list', ['as' => 'pesquisas.modelos.list']);
+            $routes->post('criar', 'Modelos::create', ['as' => 'pesquisas.modelos.create']);
+            $routes->get('editar/(:num)', 'Modelos::edit/$1', ['as' => 'pesquisas.modelos.edit']);
+            $routes->put('atualizar/(:num)', 'Modelos::update/$1', ['as' => 'pesquisas.modelos.update']);
+            $routes->delete('excluir/(:num)', 'Modelos::delete/$1', ['as' => 'pesquisas.modelos.delete']);
+            $routes->get('instrucoes/(:num)', 'Modelos::instrucoes/$1', ['as' => 'pesquisas.modelos.instrucoes']);
 
-            $routes->get('personalidade/(:num)', 'Pesquisas\Modelos::instrucoes/$1', ['as' => 'pesquisas.personalidade']);
-            $routes->get('jung/(:num)', 'Pesquisas\Modelos::instrucoes/$1', ['as' => 'pesquisas.jung']);
-            $routes->get('jung/estilos/(:num)', 'Pesquisas\Modelos::instrucoes/$1', ['as' => 'pesquisas.jung.estilos']);
-            $routes->get('lifo/estilos/(:num)', 'Pesquisas\Modelos::instrucoes/$1', ['as' => 'pesquisas.lifo.estilos']);
-            $routes->get('alternativas/(:num)', 'Pesquisas\Modelos::instrucoes/$1', ['as' => 'pesquisas.alternativas']);
-            $routes->get('orientacoes/(:num)', 'Pesquisas\Modelos::instrucoes/$1', ['as' => 'pesquisas.orientacoes']);
+            $routes->get('personalidade/(:num)', 'Modelos::instrucoes/$1', ['as' => 'pesquisas.personalidade']);
+            $routes->get('jung/(:num)', 'Modelos::instrucoes/$1', ['as' => 'pesquisas.jung']);
+            $routes->get('jung/estilos/(:num)', 'Modelos::instrucoes/$1', ['as' => 'pesquisas.jung.estilos']);
+            $routes->get('lifo/estilos/(:num)', 'Modelos::instrucoes/$1', ['as' => 'pesquisas.lifo.estilos']);
+            $routes->get('alternativas/(:num)', 'Modelos::instrucoes/$1', ['as' => 'pesquisas.alternativas']);
+            $routes->get('orientacoes/(:num)', 'Modelos::instrucoes/$1', ['as' => 'pesquisas.orientacoes']);
         });
+
         $routes->group('questoes', static function ($routes) {
-            $routes->get('(:num)', 'Pesquisas\Questoes::index/$1', ['as' => 'pesquisas.questoes']);
-            $routes->post('listar/(:num)', 'Pesquisas\Questoes::list/$1', ['as' => 'pesquisas.questoes.list']);
-            $routes->get('nova/(:num)', 'Pesquisas\Questoes::new/$1', ['as' => 'pesquisas.questoes.new']);
-            $routes->post('criar/(:num)', 'Pesquisas\Questoes::create/$1', ['as' => 'pesquisas.questoes.create']);
-            $routes->get('editar/(:num)', 'Pesquisas\Questoes::edit/$1', ['as' => 'pesquisas.questoes.edit']);
-            $routes->put('atualizar/(:num)', 'Pesquisas\Questoes::update/$1', ['as' => 'pesquisas.questoes.update']);
-            $routes->delete('excluir/(:num)', 'Pesquisas\Questoes::delete/$1', ['as' => 'pesquisas.questoes.delete']);
+            $routes->get('(:num)', 'Questoes::index/$1', ['as' => 'pesquisas.questoes']);
+            $routes->post('listar/(:num)', 'Questoes::list/$1', ['as' => 'pesquisas.questoes.list']);
+            $routes->get('nova/(:num)', 'Questoes::new/$1', ['as' => 'pesquisas.questoes.new']);
+            $routes->post('criar/(:num)', 'Questoes::create/$1', ['as' => 'pesquisas.questoes.create']);
+            $routes->get('editar/(:num)', 'Questoes::edit/$1', ['as' => 'pesquisas.questoes.edit']);
+            $routes->put('atualizar/(:num)', 'Questoes::update/$1', ['as' => 'pesquisas.questoes.update']);
+            $routes->delete('excluir/(:num)', 'Questoes::delete/$1', ['as' => 'pesquisas.questoes.delete']);
 
-            $routes->post('listar-categoria/(:num)', 'Pesquisas\Questoes::listCategoria/$1', ['as' => 'pesquisas.questoes.list_categorias']);
-            $routes->post('criar-categoria/(:num)', 'Pesquisas\Questoes::createCategoria/$1', ['as' => 'pesquisas.questoes.create_categoria']);
-            $routes->get('editar-categoria/(:num)', 'Pesquisas\Questoes::editCategoria/$1', ['as' => 'pesquisas.questoes.edit_categoria']);
-            $routes->put('atualizar-categoria/(:num)', 'Pesquisas\Questoes::updateCategoria/$1', ['as' => 'pesquisas.questoes.update_categoria']);
-            $routes->delete('excluir-categoria/(:num)', 'Pesquisas\Questoes::deleteCategoria/$1', ['as' => 'pesquisas.questoes.delete_categoria']);
+            $routes->post('listar-categoria/(:num)', 'Questoes::listCategoria/$1', ['as' => 'pesquisas.questoes.list_categorias']);
+            $routes->post('criar-categoria/(:num)', 'Questoes::createCategoria/$1', ['as' => 'pesquisas.questoes.create_categoria']);
+            $routes->get('editar-categoria/(:num)', 'Questoes::editCategoria/$1', ['as' => 'pesquisas.questoes.edit_categoria']);
+            $routes->put('atualizar-categoria/(:num)', 'Questoes::updateCategoria/$1', ['as' => 'pesquisas.questoes.update_categoria']);
+            $routes->delete('excluir-categoria/(:num)', 'Questoes::deleteCategoria/$1', ['as' => 'pesquisas.questoes.delete_categoria']);
 
-            $routes->post('listar-resposta/(:num)', 'Pesquisas\Questoes::listRespostas/$1', ['as' => 'pesquisas.questoes.list_respostas']);
-            $routes->get('editar-respostas/(:num)', 'Pesquisas\Questoes::editRespostas/$1', ['as' => 'pesquisas.questoes.edit_respostas']);
-            $routes->put('salvar-respostas/(:num)', 'Pesquisas\Questoes::saveRespostas/$1', ['as' => 'pesquisas.questoes.save_respostas']);
+            $routes->post('listar-resposta/(:num)', 'Questoes::listRespostas/$1', ['as' => 'pesquisas.questoes.list_respostas']);
+            $routes->get('editar-respostas/(:num)', 'Questoes::editRespostas/$1', ['as' => 'pesquisas.questoes.edit_respostas']);
+            $routes->put('salvar-respostas/(:num)', 'Questoes::saveRespostas/$1', ['as' => 'pesquisas.questoes.save_respostas']);
 
         });
     });
 
-    $routes->view('pesquisa-de-clima-organizacional', 'manutencao');
-    $routes->view('pesquisa-de-perfil-profissional', 'manutencao');
-    $routes->view('modelos-de-pesquisa-assessment', 'manutencao');
+    $routes->group('facilities', ['namespace' => 'App\Controllers\Facilities'], static function ($routes) {
+        $routes->group('itens-de-vistoria-manutencao', static function ($routes) {
+            $routes->get('/', 'Pesquisas\Questoes::index/$1', ['as' => 'facilities_itens_de_vistoria_manutencao']);
+        });
 
-    $routes->group('facilities', static function ($routes) {
-        $routes->view('itens-de-vistoria-manutencao', 'manutencao');
-        $routes->view('cadastro-estrutural', 'manutencao');
-        $routes->view('modelos-de-vistoria-manutencao', 'manutencao');
-        $routes->view('vistorias', 'manutencao');
-        $routes->view('manutencoes', 'manutencao');
-        $routes->view('contas-mensais-de-facilities', 'manutencao');
-        $routes->view('fornecedores', 'manutencao');
+        $routes->group('cadastro-estrutural', static function ($routes) {
+            $routes->get('/', 'Pesquisas\Questoes::index/$1', ['as' => 'facilities_cadastro_estrutural']);
+        });
 
-        $routes->view('ordens-de-servico', 'manutencao');
+        $routes->group('modelos-de-vistoria-manutencao', static function ($routes) {
+            $routes->get('/', 'Pesquisas\Questoes::index/$1', ['as' => 'facilities_modelos_de_vistoria_manutencao']);
+        });
+
+        $routes->group('vistorias', static function ($routes) {
+            $routes->get('/', 'Pesquisas\Questoes::index/$1', ['as' => 'facilities_vistorias']);
+        });
+
+        $routes->group('manutencoes', static function ($routes) {
+            $routes->get('/', 'Pesquisas\Questoes::index/$1', ['as' => 'facilities_manutencoes']);
+        });
+
+        $routes->group('contas-mensais', static function ($routes) {
+            $routes->get('/', 'Pesquisas\Questoes::index/$1', ['as' => 'facilities_contas_mensais']);
+        });
+
+        $routes->group('fornecedores', static function ($routes) {
+            $routes->get('/', 'Pesquisas\Questoes::index/$1', ['as' => 'facilities_fornecedores']);
+        });
+
+        $routes->group('ordens-de-servico', static function ($routes) {
+            $routes->get('/', 'Pesquisas\Questoes::index/$1', ['as' => 'facilities_ordens_de_servico']);
+        });
     });
 
-    $routes->group('icom', static function ($routes) {
-        $routes->view('produtos', 'manutencao');
-        $routes->view('clientes', 'manutencao');
-        $routes->view('propostas', 'manutencao');
-        $routes->view('contratos', 'manutencao');
-        $routes->view('modelos-de-propostas', 'manutencao');
+    $routes->group('servicos-terceirizados', ['namespace' => 'App\Controllers\ServicosTerceirizados'], static function ($routes) {
+        $routes->group('apontamentos', static function ($routes) {
+            $routes->get('/', 'Pesquisas\Questoes::index/$1', ['as' => 'servicos_terceirizados_apontamentos']);
+        });
+
+        $routes->group('requisicoes-de-pessoal', static function ($routes) {
+            $routes->get('/', 'Pesquisas\Questoes::index/$1', ['as' => 'servicos_terceirizados_requisicoes_de_pessoal']);
+        });
     });
 
-    $routes->view('relatorios-de-gestao', 'manutencao');
+    $routes->group('papd', ['namespace' => 'App\Controllers\Papd'], static function ($routes) {
+        $routes->group('pacientes', static function ($routes) {
+            $routes->get('/', 'Pesquisas\Questoes::index/$1', ['as' => 'papd_pacientes']);
+        });
 
-    $routes->view('pj/colaboradores', 'manutencao');
+        $routes->group('atividades-deficiencias', static function ($routes) {
+            $routes->get('/', 'Pesquisas\Questoes::index/$1', ['as' => 'papd_atividades_deficiencias']);
+        });
 
-    $routes->view('dimensionamento/estruturas-processos', 'manutencao');
-    $routes->view('dimensionamento/equipes', 'manutencao');
-    $routes->view('dimensionamento/crono-analises', 'manutencao');
-    $routes->view('dimensionamento/plano-de-trabalho', 'manutencao');
+        $routes->group('relatorio-de-medicao-individual', static function ($routes) {
+            $routes->get('/', 'Pesquisas\Questoes::index/$1', ['as' => 'papd_relatorio_de_medicao_individual']);
+        });
 
-    $routes->view('st/apontamentos', 'manutencao');
-    $routes->view('requisicoes-de-pessoal/st', 'manutencao');
+        $routes->group('relatorio-de-medicao-equipe', static function ($routes) {
+            $routes->get('/', 'Pesquisas\Questoes::index/$1', ['as' => 'papd_relatorio_de_medicao_equipe']);
+        });
 
-    $routes->view('cd/apontamentos', 'manutencao');
-    $routes->view('requisicoes-de-pessoal/cd', 'manutencao');
+        $routes->group('relatorio-de-medicao-consolidado', static function ($routes) {
+            $routes->get('/', 'Pesquisas\Questoes::index/$1', ['as' => 'papd_relatorio_de_medicao_consolidado']);
+        });
 
-    $routes->view('ei/apontamentos', 'manutencao');
-    $routes->view('requisicoes-de-pessoal/ei', 'manutencao');
+        $routes->group('requisicoes-de-pessoal', static function ($routes) {
+            $routes->get('/', 'Pesquisas\Questoes::index/$1', ['as' => 'papd_requisicoes_de_pessoal']);
+        });
+    });
 
-    $routes->view('papd/pacientes', 'manutencao');
-    $routes->view('papd/atividades-deficiencias', 'manutencao');
-    $routes->view('papd/relatorio-de-medicao-individual', 'manutencao');
-    $routes->view('papd/relatorio-de-medicao-equipe', 'manutencao');
-    $routes->view('papd/relatorio-de-medicao-consolidado', 'manutencao');
-    $routes->view('requisicoes-de-pessoal/papd', 'manutencao');
+    $routes->group('icom', ['namespace' => 'App\Controllers\Icom'], static function ($routes) {
+        $routes->group('apontamentos', static function ($routes) {
+            $routes->get('/', 'Pesquisas\Questoes::index/$1', ['as' => 'icom_apontamentos']);
+        });
 
-    $routes->view('cdh/apontamentos', 'manutencao');
-    $routes->view('requisicoes-de-pessoal/cdh', 'manutencao');
+        $routes->group('requisicoes-de-pessoal', static function ($routes) {
+            $routes->get('/', 'Pesquisas\Questoes::index/$1', ['as' => 'icom_requisicoes_de_pessoal']);
+        });
 
-    $routes->view('icom/sessoes-de-libras', 'manutencao');
-    $routes->view('icom/produtos', 'manutencao');
-    $routes->view('icom/clientes', 'manutencao');
+        $routes->group('recursos-de-apoio-sp', static function ($routes) {
+            $routes->get('/', 'Pesquisas\Questoes::index/$1', ['as' => 'icom_recursos_de_apoio_sp']);
+        });
 
-    $routes->view('icom/apontamentos', 'manutencao');
-    $routes->view('requisicoes-de-pessoal/icom', 'manutencao');
-    $routes->view('icom/recursos-de-apoio-sp', 'manutencao');
-    $routes->view('icom/recursos-de-apoio-op', 'manutencao');
-    $routes->view('icom/pesos', 'manutencao');
-    $routes->view('icom/parametros-comportamentais', 'manutencao');
-    $routes->view('icom/parametros-de-qualidade', 'manutencao');
-    $routes->view('icom/parametros-de-infraestrutura', 'manutencao');
-    $routes->view('icom/parametros-quantitativos', 'manutencao');
+        $routes->group('recursos-de-apoio-op', static function ($routes) {
+            $routes->get('/', 'Pesquisas\Questoes::index/$1', ['as' => 'icom_recursos_de_apoio_op']);
+        });
 
-    $routes->view('adm-fin/apontamentos', 'manutencao');
-    $routes->view('requisicoes-de-pessoal/adm-fin', 'manutencao');
+        $routes->group('pesos', static function ($routes) {
+            $routes->get('/', 'Pesquisas\Questoes::index/$1', ['as' => 'icom_pesos']);
+        });
 
-    $routes->view('gexec/apontamentos', 'manutencao');
-    $routes->view('requisicoes-de-pessoal/gexec', 'manutencao');
+        $routes->group('parametros-comportamentais', static function ($routes) {
+            $routes->get('/', 'Pesquisas\Questoes::index/$1', ['as' => 'icom_parametros_comportamentais']);
+        });
 
-    $routes->view('gestao-de-processos', 'manutencao');
-    $routes->view('backups', 'manutencao');
-    $routes->view('logs-acessos', 'manutencao');
-    $routes->view('paginas-visitadas', 'manutencao');
-    $routes->view('termos-de-uso-consentimento', 'manutencao');
+        $routes->group('parametros-de-qualidade', static function ($routes) {
+            $routes->get('/', 'Pesquisas\Questoes::index/$1', ['as' => 'icom_parametros_de_qualidade']);
+        });
 
-    $routes->view('analises-ife', 'manutencao');
-    $routes->view('analises-efe', 'manutencao');
-    $routes->view('analises-cfe', 'manutencao');
-    $routes->view('analises-swot', 'manutencao');
-    $routes->view('analises-concorrencia-multicriterios', 'manutencao');
-    $routes->view('analises-percepcao-grupos', 'manutencao');
-    $routes->view('analises-adl', 'manutencao');
-    $routes->view('analises-lucratividade', 'manutencao');
-    $routes->view('analises-ge', 'manutencao');
-    $routes->view('analises-estrutura-das-industrias', 'manutencao');
-    $routes->view('analises-forcas-competitivas', 'manutencao');
-    $routes->view('analises-elasticidade', 'manutencao');
-    $routes->view('analises-equilibrio', 'manutencao');
-    $routes->view('analises-tomada-de-decisao', 'manutencao');
-    $routes->view('analises-maturidade-digital', 'manutencao');
-    $routes->view('analises-bcg', 'manutencao');
-    $routes->view('analises-portifolio', 'manutencao');
-    $routes->view('analises-industrias', 'manutencao');
-    $routes->view('analises-grupos', 'manutencao');
+        $routes->group('parametros-de-infraestrutura', static function ($routes) {
+            $routes->get('/', 'Pesquisas\Questoes::index/$1', ['as' => 'icom_parametros_de_infraestrutura']);
+        });
+
+        $routes->group('parametros-quantitativos', static function ($routes) {
+            $routes->get('/', 'Pesquisas\Questoes::index/$1', ['as' => 'icom_parametros_quantitativos']);
+        });
+    });
+
+    $routes->group('analises', static function ($routes) {
+        $routes->group('ife', ['namespace' => 'App\Controllers\Analises\Ife'], static function ($routes) {
+            $routes->get('/', 'Home::index', ['as' => 'analises_ife']);
+            $routes->post('listar', 'Home::list', ['as' => 'analises_ife.list']);
+            $routes->post('criar', 'Home::create', ['as' => 'analises_ife.create']);
+            $routes->get('editar/(:num)', 'Home::edit/$1', ['as' => 'analises_ife.edit']);
+            $routes->put('atualizar/(:num)', 'Home::update/$1', ['as' => 'analises_ife.update']);
+            $routes->delete('excluir/(:num)', 'Home::delete/$1', ['as' => 'analises_ife.delete']);
+
+            $routes->group('ambientes', static function ($routes) {
+                $routes->get('(:num)', 'PontosFortesXPontosFracos::index/$1', ['as' => 'analises_ife.ambientes']);
+                $routes->post('listar/(:num)', 'PontosFortesXPontosFracos::list/$1', ['as' => 'analises_ife.ambientes.list']);
+                $routes->post('criar', 'PontosFortesXPontosFracos::create', ['as' => 'analises_ife.ambientes.create']);
+                $routes->get('editar/(:num)', 'PontosFortesXPontosFracos::edit/$1', ['as' => 'analises_ife.ambientes.edit']);
+                $routes->put('atualizar/(:num)', 'PontosFortesXPontosFracos::update/$1', ['as' => 'analises_ife.ambientes.update']);
+                $routes->delete('excluir/(:num)', 'PontosFortesXPontosFracos::delete/$1', ['as' => 'analises_ife.ambientes.delete']);
+            });
+        });
+
+        $routes->group('efe', ['namespace' => 'App\Controllers\Analises\Efe'], static function ($routes) {
+            $routes->get('/', 'Home::index', ['as' => 'analises_efe']);
+            $routes->post('listar', 'Home::list', ['as' => 'analises_efe.list']);
+            $routes->post('criar', 'Home::create', ['as' => 'analises_efe.create']);
+            $routes->get('editar/(:num)', 'Home::edit/$1', ['as' => 'analises_efe.edit']);
+            $routes->put('atualizar/(:num)', 'Home::update/$1', ['as' => 'analises_efe.update']);
+            $routes->delete('excluir/(:num)', 'Home::delete/$1', ['as' => 'analises_efe.delete']);
+        });
+
+        $routes->group('cfe', ['namespace' => 'App\Controllers\Analises\Cfe'], static function ($routes) {
+            $routes->get('/', 'Home::index', ['as' => 'analises_cfe']);
+            $routes->post('listar', 'Home::list', ['as' => 'analises_cfe.list']);
+            $routes->post('criar', 'Home::create', ['as' => 'analises_cfe.create']);
+            $routes->get('editar/(:num)', 'Home::edit/$1', ['as' => 'analises_cfe.edit']);
+            $routes->put('atualizar/(:num)', 'Home::update/$1', ['as' => 'analises_cfe.update']);
+            $routes->delete('excluir/(:num)', 'Home::delete/$1', ['as' => 'analises_cfe.delete']);
+        });
+
+        $routes->group('swot', ['namespace' => 'App\Controllers\Analises\Swot'], static function ($routes) {
+            $routes->get('/', 'Home::index', ['as' => 'analises_swot']);
+            $routes->post('listar', 'Home::list', ['as' => 'analises_swot.list']);
+            $routes->post('criar', 'Home::create', ['as' => 'analises_swot.create']);
+            $routes->get('editar/(:num)', 'Home::edit/$1', ['as' => 'analises_swot.edit']);
+            $routes->put('atualizar/(:num)', 'Home::update/$1', ['as' => 'analises_swot.update']);
+            $routes->delete('excluir/(:num)', 'Home::delete/$1', ['as' => 'analises_swot.delete']);
+
+            $routes->group('consolidacoes', static function ($routes) {
+                $routes->get('(:num)', 'Consolidacoes::index/$1', ['as' => 'analises_swot.consolidacoes']);
+            });
+        });
+
+        $routes->group('multicriterios', ['namespace' => 'App\Controllers\Analises\Multicriterios'], static function ($routes) {
+            $routes->get('/', 'Home::index', ['as' => 'analises_multicriterios']);
+            $routes->post('listar', 'Home::list', ['as' => 'analises_multicriterios.list']);
+            $routes->post('criar', 'Home::create', ['as' => 'analises_multicriterios.create']);
+            $routes->get('editar/(:num)', 'Home::edit/$1', ['as' => 'analises_multicriterios.edit']);
+            $routes->put('atualizar/(:num)', 'Home::update/$1', ['as' => 'analises_multicriterios.update']);
+            $routes->delete('excluir/(:num)', 'Home::delete/$1', ['as' => 'analises_multicriterios.delete']);
+        });
+
+        $routes->group('percepcao', ['namespace' => 'App\Controllers\Analises\Percepcao'], static function ($routes) {
+            $routes->get('/', 'Home::index', ['as' => 'analises_percepcao']);
+            $routes->post('listar', 'Home::list', ['as' => 'analises_percepcao.list']);
+            $routes->post('criar', 'Home::create', ['as' => 'analises_percepcao.create']);
+            $routes->get('editar/(:num)', 'Home::edit/$1', ['as' => 'analises_percepcao.edit']);
+            $routes->put('atualizar/(:num)', 'Home::update/$1', ['as' => 'analises_percepcao.update']);
+            $routes->delete('excluir/(:num)', 'Home::delete/$1', ['as' => 'analises_percepcao.delete']);
+        });
+
+        $routes->group('adl', ['namespace' => 'App\Controllers\Analises\Adl'], static function ($routes) {
+            $routes->get('/', 'Home::index', ['as' => 'analises_adl']);
+            $routes->post('listar', 'Home::list', ['as' => 'analises_adl.list']);
+            $routes->post('criar', 'Home::create', ['as' => 'analises_adl.create']);
+            $routes->get('editar/(:num)', 'Home::edit/$1', ['as' => 'analises_adl.edit']);
+            $routes->put('atualizar/(:num)', 'Home::update/$1', ['as' => 'analises_adl.update']);
+            $routes->delete('excluir/(:num)', 'Home::delete/$1', ['as' => 'analises_adl.delete']);
+        });
+
+        $routes->group('lucratividade', ['namespace' => 'App\Controllers\Analises\Lucratividade'], static function ($routes) {
+            $routes->get('/', 'Home::index', ['as' => 'analises_lucratividade']);
+            $routes->post('listar', 'Home::list', ['as' => 'analises_lucratividade.list']);
+            $routes->post('criar', 'Home::create', ['as' => 'analises_lucratividade.create']);
+            $routes->get('editar/(:num)', 'Home::edit/$1', ['as' => 'analises_lucratividade.edit']);
+            $routes->put('atualizar/(:num)', 'Home::update/$1', ['as' => 'analises_lucratividade.update']);
+            $routes->delete('excluir/(:num)', 'Home::delete/$1', ['as' => 'analises_lucratividade.delete']);
+        });
+
+        $routes->group('ge', ['namespace' => 'App\Controllers\Analises\Ge'], static function ($routes) {
+            $routes->get('/', 'Home::index', ['as' => 'analises_ge']);
+            $routes->post('listar', 'Home::list', ['as' => 'analises_ge.list']);
+            $routes->post('criar', 'Home::create', ['as' => 'analises_ge.create']);
+            $routes->get('editar/(:num)', 'Home::edit/$1', ['as' => 'analises_ge.edit']);
+            $routes->put('atualizar/(:num)', 'Home::update/$1', ['as' => 'analises_ge.update']);
+            $routes->delete('excluir/(:num)', 'Home::delete/$1', ['as' => 'analises_ge.delete']);
+        });
+
+        $routes->view('estrutura-das-industrias', 'manutencao', ['as' => 'analises_estrutura_das_industrias']);
+
+        $routes->view('forcas-competitivas', 'manutencao', ['as' => 'analises_forcas_competitivas']);
+
+        $routes->view('elasticidade', 'manutencao', ['as' => 'analises_elasticidade']);
+
+        $routes->view('equilibrio', 'manutencao', ['as' => 'analises_equilibrio']);
+
+        $routes->view('tomada-de-decisao', 'manutencao', ['as' => 'analises_tomada_de_decisao']);
+
+        $routes->view('maturidade-digital', 'manutencao', ['as' => 'analises_maturidade_digital']);
+
+        $routes->view('bcg', 'manutencao', ['as' => 'analises_bcg']);
+
+        $routes->view('portifolio', 'manutencao', ['as' => 'analises_portifolio']);
+
+        $routes->view('industriais', 'manutencao', ['as' => 'analises_industrias']);
+
+        $routes->view('grupos', 'manutencao', ['as' => 'analises_grupos']);
+    });
+
+    $routes->group('plataforma', ['namespace' => 'App\Controllers\Plataforma'], static function ($routes) {
+        $routes->group('gestao-de-processos', static function ($routes) {
+            $routes->get('/', 'GestaoDeProcessos::index', ['as' => 'gestao_de_processos']);
+            $routes->post('listar', 'GestaoDeProcessos::list', ['as' => 'gestao_de_processos.list']);
+            $routes->post('criar', 'GestaoDeProcessos::create', ['as' => 'gestao_de_processos.create']);
+            $routes->get('editar/(:num)', 'GestaoDeProcessos::edit/$1', ['as' => 'gestao_de_processos.edit']);
+            $routes->put('atualizar/(:num)', 'GestaoDeProcessos::update/$1', ['as' => 'gestao_de_processos.update']);
+            $routes->delete('excluir/(:num)', 'GestaoDeProcessos::delete/$1', ['as' => 'gestao_de_processos.delete']);
+        });
+        $routes->group('backups', static function ($routes) {
+            $routes->get('/', 'Backups::index', ['as' => 'backups']);
+            $routes->post('listar', 'Backups::list', ['as' => 'backups.list']);
+            $routes->post('criar', 'Backups::create', ['as' => 'backups.create']);
+            $routes->get('editar/(:num)', 'Backups::edit/$1', ['as' => 'backups.edit']);
+            $routes->put('atualizar/(:num)', 'Backups::update/$1', ['as' => 'backups.update']);
+            $routes->delete('excluir/(:num)', 'Backups::delete/$1', ['as' => 'backups.delete']);
+        });
+        $routes->group('logs-de-acessos', static function ($routes) {
+            $routes->get('/', 'LogsDeAcessos::index', ['as' => 'logs_de_acessos']);
+            $routes->post('listar', 'LogsDeAcessos::list', ['as' => 'logs_de_acessos.list']);
+            $routes->get('detalhes/(:num)', 'LogsDeAcessos::show/$1', ['as' => 'logs_de_acessos.show']);
+            $routes->put('atualizar/(:num)', 'LogsDeAcessos::show/$1', ['as' => 'logs_de_acessos.refresh']);
+            $routes->delete('excluir/(:num)', 'LogsDeAcessos::delete/$1', ['as' => 'logs_de_acessos.delete']);
+            $routes->delete('excluir-todos', 'LogsDeAcessos::deleteAll', ['as' => 'logs_de_acessos.delete_all']);
+        });
+        $routes->group('paginas-visitadas', static function ($routes) {
+            $routes->get('/', 'PaginasVisitadas::index', ['as' => 'paginas_visitadas']);
+            $routes->post('listar', 'PaginasVisitadas::list', ['as' => 'paginas_visitadas.list']);
+            $routes->put('excluir/(:num)', 'PaginasVisitadas::delete/$1', ['as' => 'paginas_visitadas.delete']);
+            $routes->delete('excluir-todos', 'PaginasVisitadas::deleteAll', ['as' => 'paginas_visitadas.delete_all']);
+        });
+        $routes->group('documentos-termos', static function ($routes) {
+            $routes->get('/', 'DocumentosTermos::index', ['as' => 'documentos_termos']);
+            $routes->post('listar', 'DocumentosTermos::list', ['as' => 'documentos_termos.list']);
+            $routes->post('criar', 'DocumentosTermos::create', ['as' => 'documentos_termos.create']);
+            $routes->get('editar/(:num)', 'DocumentosTermos::edit/$1', ['as' => 'documentos_termos.edit']);
+            $routes->put('atualizar/(:num)', 'DocumentosTermos::update/$1', ['as' => 'documentos_termos.update']);
+            $routes->delete('excluir/(:num)', 'DocumentosTermos::delete/$1', ['as' => 'documentos_termos.delete']);
+            $routes->get('visualizar/(:num)', 'DocumentosTermos::show/$1', ['as' => 'documentos_termos.show']);
+        });
+    });
+
 });

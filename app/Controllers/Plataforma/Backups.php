@@ -1,9 +1,10 @@
 <?php
 
-namespace App\Controllers;
+namespace App\Controllers\Plataforma;
 
+use App\Controllers\BaseController;
 use App\Entities\Abcbr304ProcessoEntity;
-use App\Enums\DocumentoTipo\CategoriaEnum;
+use App\Enums\DocumentoTipo\TipoEnum;
 use App\Libraries\DataTables;
 use App\Models\Abcbr304ProcessoModel;
 use CodeIgniter\Exceptions\PageNotFoundException;
@@ -13,7 +14,7 @@ class Backups extends BaseController
 {
     public function index(): string
     {
-        return view('backups');
+        return view('plataforma/backups');
     }
 
     public function list(): ResponseInterface
@@ -25,7 +26,7 @@ class Backups extends BaseController
             ->getCompiledSelect();
         $output = (new DataTables)->query($sql);
         $data = [];
-        $categorias = CategoriaEnum::labels();
+        $categorias = TipoEnum::labels();
         foreach ($output->data as $row) {
             $data[] = [
                 $row->id,

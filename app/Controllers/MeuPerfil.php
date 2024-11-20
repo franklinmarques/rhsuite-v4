@@ -8,6 +8,7 @@ use App\Enums\Usuario\TipoPessoaEnum;
 use App\Enums\Usuario\TipoTelaInicialEnum;
 use App\Libraries\Auth;
 use CodeIgniter\API\ResponseTrait;
+use CodeIgniter\Database\Exceptions\DataException;
 use CodeIgniter\HTTP\RedirectResponse;
 use CodeIgniter\HTTP\ResponseInterface;
 use ReflectionException;
@@ -67,15 +68,19 @@ class MeuPerfil extends BaseController
             return $this->response->setStatusCode(400)->setJSON('Perfil não encontrado.');
         }
         $data->syncOriginal()->fill($this->request->getPost());
-        if (!$auth->model->update($data->id, $data)) {
-            return $this->response->setStatusCode(422)->setJSON($auth->model->errors());
+        try {
+            if (!$auth->model->update($data->id, $data)) {
+                return $this->response->setStatusCode(422)->setJSON($auth->model->errors());
+            }
+            return $this->response->setStatusCode(200)->setJSON([
+                'message' => 'Perfil atualizado com sucesso!',
+                'nome' => session('nome'),
+                'foto' => session('foto'),
+                'nomeEmpresa' => session('nome_empresa'),
+                'logomarca' => session('logomarca'),
+            ]);
+        } catch (DataException) {
+            return $this->response->setStatusCode(204);
         }
-        return $this->response->setStatusCode(200)->setJSON([
-            'message' => 'Perfil atualizado com sucesso!',
-            'nome' => session('nome'),
-            'foto' => session('foto'),
-            'nomeEmpresa' => session('nome_empresa'),
-            'logomarca' => session('logomarca'),
-        ]);
     }
 }

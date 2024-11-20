@@ -53,7 +53,7 @@
             <div class="modal-body">
                 <form action="#" id="form_departamento" class="row">
                     <div class="col-12 mb-3">
-                        <label for="nome" class="form-label">Nome <i class="text-danger">*</i></label>
+                        <label for="nome" class="form-label">Nome</label>
                         <input type="text" class="form-control" name="nome" id="nome" required>
                         <div class="invalid-feedback"></div>
                     </div>
@@ -85,7 +85,7 @@
                                disabled>
                     </div>
                     <div class="col-12 mb-3">
-                        <label for="nome_area" class="form-label">Nome <i class="text-danger">*</i></label>
+                        <label for="nome_area" class="form-label">Nome</label>
                         <input type="text" class="form-control" name="nome" id="nome_area" required>
                         <div class="invalid-feedback"></div>
                     </div>
@@ -120,7 +120,7 @@
                         <input type="text" class="form-control" name="nome_area" id="nome_area_area" disabled>
                     </div>
                     <div class="col-12 mb-3">
-                        <label for="nome_setor" class="form-label">Nome <i class="text-danger">*</i></label>
+                        <label for="nome_setor" class="form-label">Nome</label>
                         <input type="text" class="form-control" name="nome" id="nome_setor" required>
                         <div class="invalid-feedback"></div>
                     </div>

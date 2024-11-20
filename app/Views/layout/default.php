@@ -32,10 +32,9 @@ use Mihatori\CodeigniterVite\Vite;
             <section class="wrapper">
                 <div data-simplebar class="content-body">
                     <?= $this->renderSection('content') ?>
-                    <div id="toast-container" class="toast-container position-fixed top-0 mt-4 mt-md-5 end-0 p-3">
-                    </div>
                     <?= $this->include('layout/scrollspy') ?>
             </section>
+            <div id="toast-container" class="toast-container position-fixed top-0 mt-4 mt-md-5 end-0 p-3"></div>
         </section>
         <?= $this->renderSection('modal') ?>
     </section>

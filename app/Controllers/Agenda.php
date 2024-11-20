@@ -62,14 +62,13 @@ class Agenda extends BaseController
         $idArea = $this->request->getGet('area');
         $idUsuarioReferenciado = $this->request->getGet('id_usuario_referenciado');
 
-        $qb = db_connect()
+        $areas = db_connect()
             ->table('empresa_areas a')
             ->select('a.id, a.nome')
-            ->join('empresa_departamentos b', 'b.id = a.id_departamento');
-        if ($idEmpresa) {
-            $qb->where('b.id_empresa', $idEmpresa);
-        }
-        $areas = $qb
+            ->join('empresa_departamentos b', 'b.id = a.id_departamento')
+            ->when($idEmpresa, static function ($qb, $idEmpresa) {
+                $qb->where('b.id_empresa', $idEmpresa);
+            })
             ->where('b.id', $idDepto)
             ->orderBy('a.nome')
             ->get()

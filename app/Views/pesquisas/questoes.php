@@ -30,31 +30,35 @@ use App\Entities\PesquisaModeloEntity;
         </div>
         <div class="row">
             <div class="col">
-                <table id="table_questoes" class="table align-middle table-striped table-sm mt-3 w-100">
-                    <thead>
-                    <tr>
-                        <th scope="col">Categoria</th>
-                        <th scope="col">Editar categoria</th>
-                        <th scope="col">Pergunta</th>
-                        <th scope="col" class="text-center">Ações</th>
-                    </tr>
-                    </thead>
-                    <tbody class="table-group-divider align-top"></tbody>
-                </table>
+                <div class="table-responsive">
+                    <table id="table_questoes" class="table align-middle table-striped table-sm mt-3 w-100">
+                        <thead>
+                        <tr>
+                            <th scope="col">Categoria</th>
+                            <th scope="col">Editar categoria</th>
+                            <th scope="col">Pergunta</th>
+                            <th scope="col" class="text-center">Ações</th>
+                        </tr>
+                        </thead>
+                        <tbody class="table-group-divider align-top"></tbody>
+                    </table>
+                </div>
             </div>
             <div class="col">
                 <button class="btn btn-primary" onclick="editRespostas()"><i
                             class="fa fa-pencil"></i> Respostas
                 </button>
-                <table id="table_respostas" class="table align-middle table-striped table-sm mt-2 w-100">
-                    <thead>
-                    <tr>
-                        <th scope="col">Resposta</th>
-                        <th scope="col" class="text-left">Peso</th>
-                    </tr>
-                    </thead>
-                    <tbody class="table-group-divider align-top"></tbody>
-                </table>
+                <div class="table-responsive">
+                    <table id="table_respostas" class="table align-middle table-striped table-sm mt-2 w-100">
+                        <thead>
+                        <tr>
+                            <th scope="col">Resposta</th>
+                            <th scope="col" class="text-left">Peso</th>
+                        </tr>
+                        </thead>
+                        <tbody class="table-group-divider align-top"></tbody>
+                    </table>
+                </div>
             </div>
         </div>
     </div>
@@ -72,8 +76,8 @@ use App\Entities\PesquisaModeloEntity;
             <div class="modal-body">
                 <form action="#" id="form_categoria" class="row">
                     <div class="col-12 mb-3">
-                        <label for="categoria" class="form-label">Nome categoria <i class="text-danger">*</i></label>
-                        <input type="text" class="form-control" name="categoria" id="categoria">
+                        <label for="categoria" class="form-label">Nome categoria</label>
+                        <input type="text" class="form-control" name="categoria" id="categoria" required>
                         <div class="invalid-feedback"></div>
                     </div>
                 </form>
@@ -97,16 +101,15 @@ use App\Entities\PesquisaModeloEntity;
             <div class="modal-body">
                 <form action="#" id="form_pergunta" class="row">
                     <div class="col-12 mb-3">
-                        <label for="pergunta_categoria" class="form-label">Categoria <i
-                                    class="text-danger">*</i></label>
-                        <select name="categoria" id="pergunta_categoria" class="form-select">
+                        <label for="pergunta_categoria" class="form-label">Categoria</label>
+                        <select name="categoria" id="pergunta_categoria" class="form-select" required>
                             <option value="">selecione...</option>
                         </select>
                         <div class="invalid-feedback"></div>
                     </div>
                     <div class="col-12 mb-3">
-                        <label for="pergunta" class="form-label">Pergunta <i class="text-danger">*</i></label>
-                        <textarea id="pergunta" name="pergunta" class="form-control" rows="2"></textarea>
+                        <label for="pergunta" class="form-label">Pergunta</label>
+                        <textarea id="pergunta" name="pergunta" class="form-control" rows="2" required></textarea>
                         <div class="invalid-feedback"></div>
                     </div>
                 </form>

@@ -1,0 +1,81 @@
+<?php
+
+namespace App\Controllers\Analises\Cfe;
+
+use App\Cells\ActionCell;
+use App\Controllers\BaseController;
+use App\Entities\AnaliseCfeEntity;
+use App\Libraries\DataTables;
+use App\Models\AnaliseCfeModel;
+use CodeIgniter\HTTP\ResponseInterface;
+
+class Home extends BaseController
+{
+    public function index(): string
+    {
+        return view('analises/cfe/home');
+    }
+
+    public function list(): ResponseInterface
+    {
+        $sql = (new AnaliseCfeModel)
+            ->builder()
+            ->select('nome, data, id, descricao')
+            ->select(["DATE_FORMAT(data, '%d/%m/%Y') AS data_de"], false)
+            ->where('id_empresa', session('id_empresa'))
+            ->getCompiledSelect();
+        $output = (new DataTables(['search' => ['nome', 'descricao']]))->query($sql);
+        $data = [];
+        foreach ($output->data as $row) {
+            $data[] = [
+                $row->nome,
+                $row->data_de,
+                ActionCell::edit(
+                    onclick: "editAnaliseCfe('" . url_to('analises_cfe.edit', $row->id ?? 0) . "')",
+                    title: 'Editar análise CFE'
+                ) .
+                ActionCell::delete(
+                    onclick: "deleteAnaliseCfe('" . url_to('analises_cfe.delete', $row->id ?? 0) . "', '$row->nome')",
+                    title: 'Excluir análise CFE'
+                ) .
+                ActionCell::goTo(
+                    href: url_to('analises_cfe.edit', $row->id),
+                    title: 'Fatores chave',
+                    text: 'Fatores chave'
+                ) .
+                ActionCell::goTo(
+                    href: url_to('analises_cfe.edit', $row->id),
+                    title: 'Peso/impacto',
+                    text: 'Peso/impacto'
+                ) .
+                ActionCell::goTo(
+                    href: url_to('analises_cfe.edit', $row->id),
+                    title: 'Consolidação CFE',
+                    text: 'Consolidação CFE'
+                ),
+            ];
+        }
+        $output->data = $data;
+        return $this->response->setJSON($output);
+    }
+
+    public function edit(int $id): ResponseInterface
+    {
+        return $this->baseEdit(new AnaliseCfeModel, $id, 'Análise CFE não encontrada.');
+    }
+
+    public function create(): ResponseInterface
+    {
+        return $this->baseCreate(new AnaliseCfeModel, new AnaliseCfeEntity, 'Análise CFE criada com sucesso.');
+    }
+
+    public function update(int $id): ResponseInterface
+    {
+        return $this->baseUpdate(new AnaliseCfeModel, $id, 'Análise CFE atualizada com sucesso.', 'Análise CFE não encontrada.');
+    }
+
+    public function delete(int $id): ResponseInterface
+    {
+        return $this->baseDelete(new AnaliseCfeModel, $id, 'Análise CFE excluída com sucesso.');
+    }
+}

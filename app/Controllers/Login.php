@@ -3,7 +3,6 @@
 namespace App\Controllers;
 
 use App\Libraries\Auth;
-use CodeIgniter\I18n\Time;
 use ReflectionException;
 
 class Login extends BaseController

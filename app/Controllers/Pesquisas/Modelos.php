@@ -40,7 +40,6 @@ class Modelos extends BaseController
             TipoEnum::ORIENTACOES->value => 'pesquisas.lifo.estilos',
         ];
         foreach ($output->data as $row) {
-            $urlEstilo = $urlsEstilo[$row->tipo] ?? '/';
             $data[] = [
                 $row->nome,
                 $tipos[$row->tipo] ?? null,
@@ -68,7 +67,7 @@ class Modelos extends BaseController
                     disabled: $row->exclusao_bloqueada
                 ) .
                 ActionCell::goTo(
-                    href: url_to($urlEstilo, $row->id),
+                    href: url_to($urlEstilo = $urlsEstilo[$row->tipo] ?? '/', $row->id),
                     title: 'Configurar estilos',
                     text: 'Estilos',
                     icon: 'list',
