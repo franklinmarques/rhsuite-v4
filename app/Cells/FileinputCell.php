@@ -12,6 +12,7 @@ class FileinputCell extends Cell
     protected ?string $url = '';
     protected ?string $value = '';
     protected ?string $accept = '';
+    protected ?bool $required = false;
 
     public function getNameProperty(): string
     {
@@ -49,5 +50,10 @@ class FileinputCell extends Cell
             'video' => 'video/*',
             default => '',
         };
+    }
+
+    public function getRequiredProperty(): bool
+    {
+        return $this->required ?? false;
     }
 }

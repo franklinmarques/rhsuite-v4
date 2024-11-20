@@ -71,7 +71,7 @@ class ActionCell
     }
 
     /**
-     * Cria botão azul sem ícone.
+     * Cria botão padrão sem ícone.
      *
      * @param string $onclick
      * @param string $title
@@ -171,7 +171,7 @@ class ActionCell
     private static function setEvent(string $event, string $onclick, string $title, string $text, bool $disabled): string
     {
         $btn = match ($event) {
-            'call', 'run', 'new', 'show', 'edit' => 'btn-primary',
+            'call', 'new', 'show', 'edit' => 'btn-primary',
             'update' => 'btn-success',
             'warning' => 'btn-warning',
             'delete' => 'btn-danger',

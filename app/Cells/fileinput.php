@@ -5,6 +5,7 @@
  * @var string $path
  * @var string $value
  * @var string $accept
+ * @var bool $required
  */
 ?>
 <div>
@@ -22,7 +23,8 @@
                     <span class="fileinput-new">Selecionar imagem</span>
                     <span class="fileinput-exists">Trocar imagem</span>
                     <input type="hidden" value="<?= $value ?>" name="<?= $name ?>">
-                    <input type="file" name="<?= $name ?>" accept="<?= $accept ?>">
+                    <input type="file"
+                           name="<?= $name ?>"<?= ($accept ? " accept=\"$accept\"" : 'image/*') . ($required ? ' required' : '') ?>>
                 </div>
                 <a role="button" class="btn btn-outline-secondary fileinput-exists" data-reset="fileinput">Manter
                     original</a>
@@ -44,7 +46,8 @@
                     <span class="fileinput-new">Selecionar <?= $type ?></span>
                     <span class="fileinput-exists">Trocar <?= $type ?></span>
                     <input type="hidden" value="<?= $value ?>" name="<?= $name ?>">
-                    <input type="file" name="<?= $name ?>"<?= $accept ? " accept=\"$accept\"" : '' ?>>
+                    <input type="file"
+                           name="<?= $name ?>"<?= ($accept ? " accept=\"$accept\"" : '') . ($required ? ' required' : '') ?>>
                 </div>
             </div>
             <div class="form-control" data-trigger="fileinput">
