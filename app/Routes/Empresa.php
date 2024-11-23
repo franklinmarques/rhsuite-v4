@@ -176,6 +176,7 @@ $routes->group('', ['filter' => 'empresa'], static function ($routes) {
     // Job Descriptor
     $routes->group('job-descriptor', ['namespace' => 'App\Controllers\JobDescriptor'], static function ($routes) {
         $routes->get('/', 'Home::index', ['as' => 'job_descriptor']);
+        $routes->post('listar', 'Home::list', ['as' => 'job_descriptor.list']);
     });
 
     // Gestão de Pessoas

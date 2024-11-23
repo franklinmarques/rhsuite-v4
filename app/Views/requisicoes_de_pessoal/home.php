@@ -166,7 +166,7 @@ use App\Enums\Usuario\TipoEnum;
             <div class="modal-body">
                 <form action="#" id="form_requisicao_de_pessoal">
                     <input type="hidden" name="numero" value="">
-                    <div class="row align-items-end">
+                    <div class="row align-items-start">
                         <div class="col-2 mb-3">
                             <label for="id" class="form-label">N&ordm; da requisição</label>
                             <input type="text" class="form-control" name="id" id="id" readonly required>
@@ -176,7 +176,7 @@ use App\Enums\Usuario\TipoEnum;
                             <?= form_dropdown('requisicao_confidencial', ConfidencialEnum::dropdown(), '', 'id="requisicao_confidencial" class="form-select" required') ?>
                             <div class="invalid-feedback"></div>
                         </div>
-                        <div class="col mb-3">
+                        <div class="col mb-3 pt-4">
                             <div class="float-end">
                                 <button type="button" class="btn btn-success" disabled id="btnAprovarContratacao1"
                                         onclick="aprovarContratacao()">Aprovar contratação
@@ -202,7 +202,7 @@ use App\Enums\Usuario\TipoEnum;
                             <div class="invalid-feedback"></div>
                         </div>
                     </div>
-                    <div class="row align-items-end">
+                    <div class="row align-items-start">
                         <div class="col-auto mb-3">
                             <label for="tipo_vaga" class="form-label">Tipo de vaga</label>
                             <?= form_dropdown('tipo_vaga', TipoVagaEnum::dropdown(), '', 'id="tipo_vaga" class="form-select" required') ?>
@@ -214,7 +214,7 @@ use App\Enums\Usuario\TipoEnum;
                                    id="data_abertura" required>
                             <div class="invalid-feedback"></div>
                         </div>
-                        <div class="col-auto mb-3">
+                        <div class="col-auto mb-3 pt-4">
                             <div class="form-check">
                                 <input class="form-check-input" type="checkbox" value="1" name="vagas_deficiente"
                                        id="vagas_deficiente">
@@ -248,7 +248,7 @@ use App\Enums\Usuario\TipoEnum;
                         </div>
                     </div>
                     <?php if (session('tipo') != TipoEnum::FUNCIONARIO->value): ?>
-                        <div class="row align-items-end">
+                        <div class="row align-items-start">
                             <div class="col-auto mb-3">
                                 <label for="estagio" class="form-label">Estágio</label>
                                 <?= form_dropdown('estagio', EstagioEnum::dropdown(), '', 'id="estagio" class="form-select" required') ?>
@@ -259,7 +259,7 @@ use App\Enums\Usuario\TipoEnum;
                                 <?= form_dropdown('status', StatusEnum::dropdown(), '', 'id="status" class="form-select" required') ?>
                                 <div class="invalid-feedback"></div>
                             </div>
-                            <div class="col-auto mb-3">
+                            <div class="col-auto mb-3 pt-4">
                                 <button type="button" class="btn btn-success" disabled id="btnAprovarContratacao2"
                                         onclick="aprovarContratacao()">Aprovar contratação
                                 </button>
@@ -422,19 +422,19 @@ use App\Enums\Usuario\TipoEnum;
                             </select>
                             <div class="invalid-feedback"></div>
                         </div>
-                        <div class="row align-items-end">
+                        <div class="row align-items-start">
                             <div class="col-3 mb-3">
                                 <label for="data_aprovacao" class="form-label">Data de aprovação</label>
                                 <input type="text" class="form-control text-center flatpickr" name="data_aprovacao"
                                        id="data_aprovacao">
                                 <div class="invalid-feedback"></div>
                             </div>
-                            <div class="col-auto mb-3">
+                            <div class="col-auto mb-3 pt-4">
                                 <button type="button" class="btn btn-success" disabled id="btnAprovarContratacao"
                                         onclick="aprovarContratacao()">Aprovar contratação
                                 </button>
                             </div>
-                            <div class="col-auto mb-3">
+                            <div class="col-auto mb-3 pt-4">
                                 <div class="form-check">
                                     <input class="form-check-input" type="checkbox" value="1" name="possui_indicacao"
                                            id="possui_indicacao">

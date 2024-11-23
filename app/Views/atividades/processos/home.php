@@ -107,18 +107,26 @@ use App\Cells\FileinputCell;
                 </div>
             </form>
         </div>
+        <div class="alert alert-info my-3">
+            <p>* ID - Identificador | * ST - Status: [ NF - Não-finalizado; DL - Próximo à data limite; L - Limite
+                expirado; F - Finalizado ] | * TP - Tipo: [ G - Gestão; O - Operação ] | * PR - Prioridade: [ AL - Alta;
+                MD - Média; BX - Baixa
+                ] </p>
+        </div>
         <div class="table-responsive">
-            <table id="table_processos" class="table table-striped table-bordered table-sm align-middle mt-3 w-100">
+            <table id="table_processos" class="table table-striped table-bordered table-sm align-middle w-100">
                 <thead>
                 <tr>
-                    <th scope="col" class="text-end">#</th>
+                    <th scope="col" class="text-end"><abbr title="Identificador">ID</abbr> <span
+                                class="text-primary">*</span></th>
                     <th scope="col" class="text-end">Processo</th>
                     <th scope="col" class="text-center">Cliente/solicitante</th>
                     <th scope="col">Descrição</th>
                     <th scope="col">Próximos passos</th>
                     <th scope="col" class="text-center">Pendências</th>
-                    <th scope="col" nowrap="">PR <span class="text-primary">*</span></th>
-                    <th scope="col" nowrap="">ST <span class="text-primary">*</span></th>
+                    <th scope="col" nowrap=""><abbr title="Prioridade">PR</abbr> <span class="text-primary">*</span>
+                    </th>
+                    <th scope="col" nowrap=""><abbr title="Status">ST</abbr> <span class="text-primary">*</span></th>
                     <th scope="col">Responsável execução</th>
                     <th scope="col">Data de cadastro</th>
                     <th scope="col">Data limite</th>

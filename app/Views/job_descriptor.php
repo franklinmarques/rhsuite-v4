@@ -10,7 +10,7 @@
             </span>
     </header>
     <div class="card-body">
-        <div class="row-cols-auto mb-5">
+        <div class="row-cols-auto mb-3">
             <button id="new_office" class="btn btn-sm btn-primary" onclick="addCargo()"><i
                         class="fa fa-plus" data-bs-toggle="modal" data-bs-target="#modalCargo"></i> Cargo
             </button>
@@ -27,7 +27,7 @@
                     <th scope="col">Cargo</th>
                     <th scope="col">Função</th>
                     <th scope="col">CBO</th>
-                    <th scope="col" class="text-center">Ações</th>
+                    <th scope="col" class="text-center">Ação</th>
                     <th scope="col">Versão</th>
                     <th scope="col" class="text-center">Ações</th>
                 </tr>

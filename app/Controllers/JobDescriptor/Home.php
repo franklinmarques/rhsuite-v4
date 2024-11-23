@@ -18,19 +18,19 @@ class Home extends BaseController
         parse_str($this->request->getPost('busca'), $busca);
         $sql = db_connect()
             ->table('empresa_cargos a')
-            ->select('a.nome AS cargo, b.nome AS funcao', false)
-            ->select(["CONCAT(a.familia_cbo, '-', b.ocupacao_cbo) AS cbo"], false)
-            ->select('c.id, , c.versao, c.data, a.id AS id_cargo, b.id AS id_funcao', false)
+            ->select('a.nome AS cargo, b.nome AS funcao')
+            ->select(["CONCAT(a.familia_cbo, '-', b.ocupacao_cbo) AS cbo"])
+            ->select('c.id, , c.versao, c.data, a.id AS id_cargo, b.id AS id_funcao')
             ->join('empresa_funcoes b', 'b.id_cargo = a.id')
             ->join('job_descriptor c', 'c.id_cargo = a.id AND c.id_funcao = b.id', 'left')
             ->where('a.id_empresa', session('id_empresa'))
-            ->when($busca['cargo'], static function ($qb, $cargo) {
+            ->when($busca['cargo'] ?? null, static function ($qb, $cargo) {
                 $qb->where('a.nome', $cargo);
             })
-            ->when($busca['funcao'], static function ($qb, $funcao) {
+            ->when($busca['funcao'] ?? null, static function ($qb, $funcao) {
                 $qb->where('b.nome', $funcao);
             })
-            ->when($busca['versao'], static function ($qb, $versao) {
+            ->when($busca['versao'] ?? null, static function ($qb, $versao) {
                 $qb->where('c.id', $versao);
             })
             ->orderBy('a.nome', 'asc')

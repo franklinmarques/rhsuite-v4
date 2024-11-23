@@ -36,8 +36,7 @@ use App\Enums\Usuario\TipoEnum;
         <?= form_open('meu-perfil', ['id' => 'form', 'data-aviso' => 'alert', 'class' => 'form-horizontal ajax-upload'], ['id' => "$auth->id"]); ?>
         <?= csrf_field(); ?>
         <div class="mb-3 row">
-            <label for="email" class="col-sm-2 col-form-label d-flex justify-content-end">Email <i
-                        class="text-danger"> *</i></label>
+            <label for="email" class="col-sm-2 col-form-label d-flex justify-content-end">Email&nbsp;</label>
             <div class="col">
                 <input type="email" class="form-control" id="email" name="email" value="<?= $auth->email ?>" required>
                 <div class="invalid-feedback"></div>
@@ -49,8 +48,7 @@ use App\Enums\Usuario\TipoEnum;
             </div>
         </div>
         <div class="mb-3 row">
-            <label for="nome" class="col-sm-2 col-form-label d-flex justify-content-end">Nome <i class="text-danger">
-                    *</i></label>
+            <label for="nome" class="col-sm-2 col-form-label d-flex justify-content-end">Nome&nbsp;</label>
             <div class="col-sm-10">
                 <input type="text" class="form-control" id="nome" name="nome" value="<?= $auth->nome ?>" required>
                 <div class="invalid-feedback"></div>

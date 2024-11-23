@@ -7,6 +7,7 @@ use App\Controllers\BaseController;
 use App\Entities\AtividadeSchedulerEntity;
 use App\Libraries\DataTables;
 use App\Models\AtividadeSchedulerModel;
+use CodeIgniter\Database\BaseBuilder;
 use CodeIgniter\HTTP\ResponseInterface;
 use Mpdf\Mpdf;
 use Mpdf\MpdfException;
@@ -22,8 +23,9 @@ class Scheduler extends BaseController
         ]);
     }
 
-    private function getData(?array $dias, ?array $meses): string
+    private function getQueryBuilderData(): BaseBuilder
     {
+        $method = strtolower($this->request->getMethod());
         return db_connect()
             ->table('atividades_scheduler')
             ->select(['dia, LPAD(semana, 2, 0) AS semana'])
@@ -32,19 +34,17 @@ class Scheduler extends BaseController
             ->select('documento_1, documento_2, documento_3, id')
             ->where('id_empresa', session('id_empresa'))
             ->groupStart()
-            ->whereIn('dia', $dias ?? [0])
-            ->orWhereIn('mes', $meses ?? [0])
+            ->whereIn('dia', $this->request->fetchGlobal($method, 'dias') ?? [0])
+            ->orWhereIn('mes', $this->request->fetchGlobal($method, 'meses') ?? [0])
             ->groupEnd()
             ->when(session('tipo') === 'empresa', static function ($query) {
                 $query->where('id_usuario', session('id'));
-            })
-            ->getCompiledSelect();
+            });
     }
 
     public function list(): ResponseInterface
     {
-        $sql = $this->getData($this->request->getPost('dias'), $this->request->getPost('meses'));
-        $output = (new DataTables)->query($sql);
+        $output = (new DataTables)->query($this->getQueryBuilderData()->getCompiledSelect());
         $data = [];
         foreach ($output->data as $row) {
             $data[] = [
@@ -103,11 +103,11 @@ class Scheduler extends BaseController
         }
         $gView = 'https://docs.google.com/gview?embedded=true&url=';
         $data = [
-            'iframe_documento_1' => $gView . convert_accented_characters(
+            'documento_1' => $gView . convert_accented_characters(
                     $row->documento_1 ? base_url($row->documento_1->getClientPath()) : 'undefined'),
-            'iframe_documento_2' => $gView . convert_accented_characters(
+            'documento_2' => $gView . convert_accented_characters(
                     $row->documento_2 ? base_url($row->documento_2->getClientPath()) : 'undefined'),
-            'iframe_documento_3' => $gView . convert_accented_characters(
+            'documento_3' => $gView . convert_accented_characters(
                     $row->documento_3 ? base_url($row->documento_3->getClientPath()) : 'undefined'),
         ];
         return $this->response->setJSON($data);
@@ -118,8 +118,7 @@ class Scheduler extends BaseController
      */
     public function print(): ?string
     {
-        $sql = $this->getData($this->request->getGet('dias'), $this->request->getGet('meses'));
-        $data = db_connect()->query($sql)->getResult();
+        $data = $this->getQueryBuilderData()->get()->getResult();
         $stylesheet = '#scheduler thead th { font-size: 12px; padding: 4px 0px; text-align: center; font-weight: normal; } ';
         $stylesheet .= '#scheduler thead tr, #frequencia tbody tr { border-width: 5px; border-color: #ddd; } ';
         $stylesheet .= '#scheduler tbody tr td { font-size: 12px; padding: 4px; 0px; } ';

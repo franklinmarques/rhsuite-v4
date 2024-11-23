@@ -46,7 +46,7 @@ use App\Entities\PesquisaModeloEntity;
             </div>
             <div class="col">
                 <button class="btn btn-primary" onclick="editRespostas()"><i
-                            class="fa fa-pencil"></i> Respostas
+                            class="fa fa-pencil"></i> Respostasˆ
                 </button>
                 <div class="table-responsive">
                     <table id="table_respostas" class="table align-middle table-striped table-sm mt-2 w-100">

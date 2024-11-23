@@ -36,11 +36,11 @@ class EsqueciMinhaSenha extends BaseController
             return $this->response->setJSON(['message' => $user->model()->errors()]);
         }
         $nome = in_array($user->tipo, ['administrador', 'empresa']) ? $user->tipo : $user->nome;
-        $nomeEmpresa = $user->empresa->nome ?? getenv('app.name');
+        $nomeEmpresa = $user->empresa->nome ?? env('app.name');
         $saudacao = $user->sexo == 'M' ? 'Prezado' : ($user->sexo == 'F' ? 'Prezada' : 'Prezado(a)');
         $urlRedefinicaoSenha = url_to('redefinicao_de_senha') . '?token=' . $user->token;
         $emailService = (new Email)
-            ->setFrom(getenv('app.mail.system'), getenv('app.name'))
+            ->setFrom(getenv('app.mail.system'), env('app.name'))
             ->setTo($email)
             ->setSubject("$nomeEmpresa - Redefinição de senha")
             ->setMessage(view('email_redefinicao_de_senha', [

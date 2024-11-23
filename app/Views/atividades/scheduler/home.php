@@ -162,45 +162,47 @@ use App\Cells\FileinputCell;
     <div class="modal-dialog modal-xl">
         <div class="modal-content">
             <div class="modal-header">
-                <h4 class="modal-title fw-normal w-100">Adicionar função</h4>
+                <h4 class="modal-title fw-normal w-100">Visualizar documentos</h4>
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
             <div class="modal-body">
                 <ul class="nav nav-tabs" id="myTab" role="tablist">
                     <li class="nav-item" role="presentation">
-                        <button id="documento_1_tab" data-bs-toggle="tab" data-bs-target="#documento_1" type="button"
-                                role="tab" aria-controls="home-tab-pane" aria-selected="true" class="nav-link active">
+                        <button id="btn_documento_1_tab" data-bs-toggle="tab" data-bs-target="#tab_documento_1"
+                                type="button" role="tab" aria-controls="home-tab-pane" aria-selected="true"
+                                class="nav-link active">
                             Documento 1
                         </button>
                     </li>
                     <li class="nav-item" role="presentation">
-                        <button id="documento_2_tab" data-bs-toggle="tab" data-bs-target="#documento_2" type="button"
-                                role="tab" aria-controls="profile-tab-pane" aria-selected="false" class="nav-link">
+                        <button id="btn_documento_2_tab" data-bs-toggle="tab" data-bs-target="#tab_documento_2"
+                                type="button" role="tab" aria-controls="profile-tab-pane" aria-selected="false"
+                                class="nav-link">
                             Documento 2
                         </button>
                     </li>
                     <li class="nav-item" role="presentation">
-                        <button id="documento_3_tab" data-bs-toggle="tab" data-bs-target="#documento_3" type="button"
-                                role="tab" aria-controls="contact-tab-pane" aria-selected="false" class="nav-link">
+                        <button id="btn_documento_3_tab" data-bs-toggle="tab" data-bs-target="#tab_documento_3"
+                                type="button" role="tab" aria-controls="contact-tab-pane" aria-selected="false"
+                                class="nav-link">
                             Documento 3
                         </button>
                     </li>
                 </ul>
-                <div class="tab-content" id="myTabContent">
-                    <div id="documento_1" role="tabpanel" aria-labelledby="documento_1_tab" tabindex="0"
+                <div class="tab-content pt-4" id="myTabContent">
+                    <div id="tab_documento_1" role="tabpanel" aria-labelledby="btn_documento_1_tab" tabindex="0"
                          class="tab-pane fade show active">
-                        <iframe id="iframe_documento_2" src="" width="100%" height="450px" allowfullscreen></iframe>
+                        <iframe id="documento_1" src="" width="100%" height="450px" allowfullscreen></iframe>
                     </div>
-                    <div id="documento_2" role="tabpanel" aria-labelledby="documento_2_tab" tabindex="0"
+                    <div id="tab_documento_2" role="tabpanel" aria-labelledby="btn_documento_2_tab" tabindex="0"
                          class="tab-pane fade">
-                        <iframe id="iframe_documento_2" src="" width="100%" height="450px" allowfullscreen></iframe>
+                        <iframe id="documento_2" src="" width="100%" height="450px" allowfullscreen></iframe>
                     </div>
-                    <div id="documento_3" role="tabpanel" aria-labelledby="documento_3_tab" tabindex="0"
+                    <div id="tab_documento_3" role="tabpanel" aria-labelledby="btn_documento_3_tab" tabindex="0"
                          class="tab-pane fade">
-                        <iframe id="iframe_documento_2" src="" width="100%" height="450px" allowfullscreen></iframe>
+                        <iframe id="documento_3" src="" width="100%" height="450px" allowfullscreen></iframe>
                     </div>
                 </div>
-
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Fechar</button>
@@ -321,13 +323,9 @@ use App\Cells\FileinputCell;
             type: 'GET',
             dataType: 'json',
             success: json => {
-                $('#documento_1').attr('src', json?.documento_1);
-                $('#documento_2').attr('src', json?.documento_2);
-                $('#documento_3').attr('src', json?.documento_3);
-                // POG para renderização de conteúdo no iframe em abas dentro da modal
-                $('#modal_processo .nav-tabs li:eq(2) a').tab('show');
-                $('#modal_processo .nav-tabs li:eq(1) a').tab('show');
-                $('#modal_processo .nav-tabs li:eq(0) a').tab('show');
+                $('#documento_1').prop('src', json.documento_1);
+                $('#documento_2').prop('src', json.documento_2);
+                $('#documento_3').prop('src', json.documento_3);
                 modalDocumentos.show('');
             }
         });
