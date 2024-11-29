@@ -161,15 +161,12 @@ use App\Cells\FileinputCell;
     const modalProcesso = new bootstrap.Modal('#modal_processo');
 
     const tableProcessos = new DataTable('#table_processos', {
-        processing: true,
-        serverSide: true,
         order: [],
         iDisplayLength: -1,
         lengthChange: false,
         searching: false,
         ajax: {
-            url: '<?= url_to('gestao_de_processos.list') ?>',
-            type: 'POST'
+            url: '<?= url_to('gestao_de_processos.list') ?>'
         },
         columnDefs: [
             {

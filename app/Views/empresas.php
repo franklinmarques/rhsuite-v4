@@ -44,12 +44,9 @@ use App\Enums\Usuario\EmpresaStatusEnum;
 <?= $this->section('scripts') ?>
 <script type="module">
     const tableEmpresas = new DataTable('#table_empresas', {
-        processing: true,
-        serverSide: true,
         order: [[0, 'asc']],
         ajax: {
-            url: '<?= url_to('empresas.list') ?>',
-            type: 'POST'
+            url: '<?= url_to('empresas.list') ?>'
         },
         columnDefs: [
             {

@@ -46,18 +46,18 @@ use App\Cells\FileinputCell;
             </div>
         </div>
         <div class="collapse mt-3" id="collapseFiltro">
-            <form action="#" id="form_filtro">
+            <form action="<?= url_to('processos_de_atividades.filters') ?>" id="form_filtro">
                 <div class="card card-body">
                     <div class="row">
                         <div class="col mb-3">
                             <label for="filtro_departamento" class="form-label">Departamento</label>
-                            <select id="filtro_departamento" name="departamento" class="form-select">
+                            <select id="filtro_departamento" name="departamento" class="form-select" form="form_filtro">
                                 <option value="">Todos</option>
                             </select>
                         </div>
                         <div class="col mb-3">
                             <label for="filtro_area" class="form-label">Área</label>
-                            <select id="filtro_area" name="area" class="form-select">
+                            <select id="filtro_area" name="area" class="form-select" form="form_filtro">
                                 <option value="">Todas</option>
                             </select>
                         </div>
@@ -220,17 +220,14 @@ use App\Cells\FileinputCell;
     const tableProcessos = new DataTable('#table_processos', {
         iDisplayLength: -1,
         lengthMenu: [[5, 10, 25, 50, 100, 500, 1000, -1], [5, 10, 25, 50, 100, 500, 1000, 'Todos']],
-        processing: true,
-        serverSide: true,
         searching: false,
         bLengthChange: false,
         order: [[1, 'desc']],
         ajax: {
             url: '<?= url_to('processos_de_atividades.list') ?>',
-            type: 'POST',
             timeout: 90000,
             data: function (d) {
-                d.filtro = filtro.serializeData();
+                d.filtro = filtro.getUrlParams();
                 return d;
             },
             dataSrc: function (json) {
@@ -308,7 +305,7 @@ use App\Cells\FileinputCell;
                 targets: [0, 6, 7, 9, 10, 11]
             },
             {
-                className: 'text-nowrap',
+                className: 'text-center text-nowrap',
                 orderable: false,
                 searchable: false,
                 targets: 12

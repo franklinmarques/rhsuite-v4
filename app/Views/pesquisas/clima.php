@@ -94,12 +94,9 @@
     });
 
     const tablePesquisas = new DataTable('#table_pesquisas', {
-        processing: true,
-        serverSide: true,
         order: [[0, 'asc']],
         ajax: {
-            url: '<?= url_to('pesquisas.clima.list') ?>',
-            type: 'POST'
+            url: '<?= url_to('pesquisas.clima.list') ?>'
         },
         columnDefs: [
             {

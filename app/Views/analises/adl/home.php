@@ -118,11 +118,8 @@ use App\Enums\AnaliseAdl\TipoEnum;
     });
 
     const tableAnalisesAdl = new DataTable('#table_analises_adl', {
-        processing: true,
-        serverSide: true,
         ajax: {
-            url: '<?= url_to('analises_adl.list') ?>',
-            type: 'POST'
+            url: '<?= url_to('analises_adl.list') ?>'
         },
         columnDefs: [
             {

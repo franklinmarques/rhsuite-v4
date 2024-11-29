@@ -4,12 +4,16 @@ namespace App\Controllers\Plataforma;
 
 use App\Cells\ActionCell;
 use App\Controllers\BaseController;
+use App\Controllers\FiltersTrait;
 use App\Libraries\DataTables;
 use App\Models\AcessoSistemaModel;
+use CodeIgniter\Database\BaseBuilder;
 use CodeIgniter\HTTP\ResponseInterface;
 
 class LogsDeAcessos extends BaseController
 {
+    use FiltersTrait;
+
     public function index(): string
     {
         $data = $this->getQueryParams();
@@ -17,10 +21,9 @@ class LogsDeAcessos extends BaseController
         return view('plataforma/logs_de_acessos', ['totalFilters' => $totalFilters]);
     }
 
-    public function list(): ResponseInterface
+    protected function getAllQueryBuilderData(): BaseBuilder
     {
-        parse_str($this->request->getPost('filtro'), $filtro);
-        $qb = db_connect()
+        return db_connect()
             ->table('acesso_sistema a')
             ->select('a.id, b.nome, a.data_acesso, a.data_saida')
             ->select(["DATE_FORMAT(a.data_acesso, '%d/%m/%Y &nbsp; %H:%i:%s') AS data_hora_acesso"])
@@ -37,7 +40,11 @@ class LogsDeAcessos extends BaseController
             ->where('a.id_usuario', session('id'))
             ->orWhere('b.id_empresa', session('id_empresa'))
             ->groupEnd();
+    }
 
+    protected function setFilters(BaseBuilder $qb): array
+    {
+        parse_str($this->request->getPost('filtro'), $filtro);
         $departamentos = db_connect()->newQuery()
             ->select('s.departamento')
             ->fromSubquery($qb, 's')
@@ -47,15 +54,15 @@ class LogsDeAcessos extends BaseController
         $areas = db_connect()->newQuery()
             ->select('s.area')
             ->fromSubquery($qb, 's')
-            ->where('s.departamento', $filtro['departamento'] ?? 0)
+            ->where('s.departamento', $filtro['departamento'] ?? false)
             ->groupBy('s.area')
             ->orderBy('s.area', 'ASC')
             ->get()->getResultArray();
         $setores = db_connect()->newQuery()
             ->select('s.setor')
             ->fromSubquery($qb, 's')
-            ->where('s.departamento', $filtro['departamento'] ?? 0)
-            ->where('s.area', $filtro['area'] ?? 0)
+            ->where('s.departamento', $filtro['departamento'] ?? null)
+            ->where('s.area', $filtro['area'] ?? null)
             ->groupBy('s.setor')
             ->orderBy('s.setor', 'ASC')
             ->get()->getResultArray();
@@ -68,11 +75,29 @@ class LogsDeAcessos extends BaseController
         $funcoes = db_connect()->newQuery()
             ->select('s.funcao')
             ->fromSubquery($qb, 's')
-            ->where('s.cargo', $filtro['cargo'] ?? 0)
+            ->where('s.cargo', $filtro['cargo'] ?? null)
             ->groupBy('s.funcao')
             ->orderBy('s.funcao', 'ASC')
             ->get()->getResultArray();
+        $departamentos = array_column($departamentos, 'departamento', 'departamento');
+        $areas = array_column($areas, 'area', 'area');
+        $setores = array_column($setores, 'setor', 'setor');
+        $cargos = array_column($cargos, 'cargo', 'cargo');
+        $funcoes = array_column($funcoes, 'funcao', 'funcao');
+        return [
+            'departamento' => form_dropdown('', ['' => 'Todos'] + $departamentos, $filtro['departamento'] ?? ''),
+            'area' => form_dropdown('', ['' => 'Todas'] + $areas, $filtro['area'] ?? ''),
+            'setor' => form_dropdown('', ['' => 'Todos'] + $setores, $filtro['setor'] ?? ''),
+            'cargo' => form_dropdown('', ['' => 'Todos'] + $cargos, $filtro['cargo'] ?? ''),
+            'funcao' => form_dropdown('', ['' => 'Todas'] + $funcoes, $filtro['funcao'] ?? ''),
+        ];
+    }
 
+    public function list(): ResponseInterface
+    {
+        parse_str($this->request->getPost('filtro'), $filtro);
+        $qb = $this->getAllQueryBuilderData();
+        $dropdown = $this->setFilters($qb);
         $sql = $qb
             ->when($filtro['departamento'] ?? null, static function ($query, $departamento) {
                 $query->where('c.nome', $departamento);
@@ -112,18 +137,7 @@ class LogsDeAcessos extends BaseController
             ];
         }
         $output->data = $data;
-        $departamentos = array_unique(array_column($departamentos, 'departamento', 'departamento'));
-        $areas = array_unique(array_column($areas, 'area', 'area'));
-        $setores = array_unique(array_column($setores, 'setor', 'setor'));
-        $cargos = array_unique(array_column($cargos, 'cargo', 'cargo'));
-        $funcoes = array_unique(array_column($funcoes, 'funcao', 'funcao'));
-        $output->dropdowns = [
-            'departamento' => form_dropdown('', ['' => 'Todos'] + $departamentos, $filtro['departamento'] ?? ''),
-            'area' => form_dropdown('', ['' => 'Todas'] + $areas, $filtro['area'] ?? ''),
-            'setor' => form_dropdown('', ['' => 'Todos'] + $setores, $filtro['setor'] ?? ''),
-            'cargo' => form_dropdown('', ['' => 'Todos'] + $cargos, $filtro['cargo'] ?? ''),
-            'funcao' => form_dropdown('', ['' => 'Todas'] + $funcoes, $filtro['funcao'] ?? ''),
-        ];
+        $output->dropdown = $dropdown;
         return $this->response->setJSON($output);
     }
 

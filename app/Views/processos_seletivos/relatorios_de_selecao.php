@@ -130,14 +130,11 @@
     const filtro = new SearchFilter('#btnFiltro', () => tableRelatoriosDeGestao.draw());
 
     const tableRelatoriosDeGestao = new DataTable('#table_relatorios_de_gestao', {
-        processing: true,
-        serverSide: true,
         iDisplayLength: 250,
         lengthMenu: [[5, 10, 25, 50, 100, 250, 500, -1], [5, 10, 25, 50, 100, 250, 500, 'Todos']],
         order: [[0, 'desc']],
         ajax: {
             url: '<?= url_to('relatorios_de_gestao.list') ?>',
-            type: 'POST',
             data: d => {
                 d.mes_ano_inicio = $('#mes_ano_inicio').val();
                 d.mes_ano_termino = $('#mes_ano_termino').val();

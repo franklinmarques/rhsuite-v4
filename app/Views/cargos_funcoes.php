@@ -118,12 +118,9 @@
     const modalFuncao = new bootstrap.Modal('#modal_funcao');
 
     const tableCargosFuncoes = new DataTable('#table_cargos_funcoes', {
-        processing: true,
-        serverSide: true,
         order: [[0, 'asc'], [3, 'asc']],
         ajax: {
-            url: '<?= url_to('cargos_funcoes.list') ?>',
-            type: 'POST'
+            url: '<?= url_to('cargos_funcoes.list') ?>'
         },
         columnDefs: [
             {

@@ -140,12 +140,9 @@
     });
 
     const tableUsuarios = new DataTable('#table_usuarios', {
-        processing: true,
-        serverSide: true,
         order: [[0, 'asc']],
         ajax: {
-            url: '<?= url_to('usuarios.list') ?>',
-            type: 'POST'
+            url: '<?= url_to('usuarios.list') ?>'
         },
         columnDefs: [
             {

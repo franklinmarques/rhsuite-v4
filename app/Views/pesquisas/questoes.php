@@ -172,13 +172,10 @@ use App\Entities\PesquisaModeloEntity;
 
     const tableQuestoes = new DataTable('#table_questoes', {
         info: false,
-        processing: true,
-        serverSide: true,
         searching: false,
         order: [[0, 'asc']],
         ajax: {
-            url: '<?= url_to('pesquisas.questoes.list', $modelo->id) ?>',
-            type: 'POST'
+            url: '<?= url_to('pesquisas.questoes.list', $modelo->id) ?>'
         },
         columnDefs: [
             {

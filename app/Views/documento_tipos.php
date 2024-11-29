@@ -89,12 +89,9 @@
     const modalDocumentoTipo = new bootstrap.Modal('#modal_documento_tipo');
 
     const tableDocumentoTipo = new DataTable('#table_documento_tipos', {
-        processing: true,
-        serverSide: true,
         order: [[0, 'asc']],
         ajax: {
-            url: '<?= url_to('documento_tipos.list') ?>',
-            type: 'POST'
+            url: '<?= url_to('documento_tipos.list') ?>'
         },
         columnDefs: [
             {

@@ -140,12 +140,9 @@
     });
 
     const tableBiblioteca = new DataTable('#table_biblioteca', {
-        processing: true,
-        serverSide: true,
         order: [[0, 'asc']],
         ajax: {
-            url: '<?= url_to('biblioteca.list') ?>',
-            type: 'POST'
+            url: '<?= url_to('biblioteca.list') ?>'
         },
         columnDefs: [
             {

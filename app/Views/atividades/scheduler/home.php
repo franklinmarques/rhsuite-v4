@@ -220,12 +220,9 @@ use App\Cells\FileinputCell;
     const modalDocumentos = new bootstrap.Modal('#modal_documentos');
 
     const tableAtividades = new DataTable('#table_atividades', {
-        processing: true,
-        serverSide: true,
         order: [[0, 'asc']],
         ajax: {
             url: '<?= url_to('scheduler_de_atividades.list') ?>',
-            type: 'POST',
             data: d => {
                 d.dias = Array.from(document.getElementsByClassName('dia')).filter(el => el.checked).map(el => el.value);
                 d.meses = Array.from(document.getElementsByClassName('mes')).filter(el => el.checked).map(el => el.value);

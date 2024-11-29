@@ -117,14 +117,11 @@
     const modalFuncao = new bootstrap.Modal('#modal_funcao');
 
     const tableJobDescriptor = new DataTable('#table_job_descriptor', {
-        processing: true,
-        serverSide: true,
         iDisplayLength: 500,
         lengthMenu: [[5, 10, 25, 50, 100, 500], [5, 10, 25, 50, 100, 500]],
         order: [[0, 'asc'], [1, 'asc'], [2, 'asc'], [4, 'asc']],
         ajax: {
-            url: '<?= url_to('job_descriptor.list') ?>',
-            type: 'POST'
+            url: '<?= url_to('job_descriptor.list') ?>'
         },
         rowsGroup: [0, 1, 2],
         columnDefs: [

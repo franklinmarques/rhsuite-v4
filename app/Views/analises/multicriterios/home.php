@@ -108,11 +108,8 @@
     });
 
     const tableAnalisesMulticriterios = new DataTable('#table_analises_multicriterios', {
-        processing: true,
-        serverSide: true,
         ajax: {
-            url: '<?= url_to('analises_multicriterios.list') ?>',
-            type: 'POST'
+            url: '<?= url_to('analises_multicriterios.list') ?>'
         },
         columnDefs: [
             {

@@ -88,15 +88,12 @@ use App\Enums\DocumentoTermo\TipoEnum;
     const modalTermo = new bootstrap.Modal('#modal_termo');
 
     const tableTermos = new DataTable('#table_termos', {
-        processing: true,
-        serverSide: true,
         order: [],
         iDisplayLength: -1,
         lengthChange: false,
         searching: false,
         ajax: {
-            url: '<?= url_to('documentos_termos.list') ?>',
-            type: 'POST'
+            url: '<?= url_to('documentos_termos.list') ?>'
         },
         columnDefs: [
             {

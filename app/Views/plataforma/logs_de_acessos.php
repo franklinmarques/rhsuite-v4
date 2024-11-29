@@ -34,18 +34,19 @@
                 </div>
             </div>
             <div class="collapse mt-3" id="collapseFiltro">
-                <form action="#" id="form_filtro">
+                <form id="form_filtro" action="<?= url_to('logs_de_acessos.filters') ?>">
                     <div class="card card-body">
                         <div class="row row-cols-3">
                             <div class="col mb-3">
                                 <label for="filtro_departamento" class="form-label">Departamento</label>
-                                <select id="filtro_departamento" name="departamento" class="form-select">
+                                <select id="filtro_departamento" name="departamento" class="form-select"
+                                        form="form_filtro">
                                     <option value="">Todos</option>
                                 </select>
                             </div>
                             <div class="col mb-3">
                                 <label for="filtro_area" class="form-label">Área</label>
-                                <select id="filtro_area" name="area" class="form-select">
+                                <select id="filtro_area" name="area" class="form-select" form="form_filtro">
                                     <option value="">Todas</option>
                                 </select>
                             </div>
@@ -59,7 +60,7 @@
                         <div class="row row-cols-3">
                             <div class="col mb-3">
                                 <label for="filtro_cargo" class="form-label">Cargo</label>
-                                <select id="filtro_cargo" name="cargo" class="form-select">
+                                <select id="filtro_cargo" name="cargo" class="form-select" form="form_filtro">
                                     <option value="">Todos</option>
                                 </select>
                             </div>
@@ -193,6 +194,10 @@
         $('#quantidade_todos').trigger('change');
     });
 
+    $('#form_exclusao input[name="quantidade"]').on('change', function (el) {
+        $('#datas + .flatpickr').prop('disabled', el.currentTarget.value === '1');
+    });
+
     const fp = flatpickr('.flatpickr', {
         mode: 'range',
         dateFormat: 'Y-m-d',
@@ -202,28 +207,21 @@
         allowInput: true,
     });
 
-    $('#form_exclusao input[name="quantidade"]').on('change', function (el) {
-        $('#datas + .flatpickr').prop('disabled', el.currentTarget.value === '1');
-    });
-
     const filtro = new SearchFilter('#btnFiltro', () => tableLogsDeAcessos.draw());
 
     const tableLogsDeAcessos = new DataTable('#table_logs_de_acessos', {
         info: false,
-        processing: true,
-        serverSide: true,
         iDisplayLength: 1000,
         lengthMenu: [[5, 10, 25, 50, 100, 500, 1000, 1500, 2000, -1], [5, 10, 25, 50, 100, 500, 1000, 1500, 2000, 'Todos']],
         order: [[1, 'desc'], [2, 'desc']],
         ajax: {
             url: '<?= url_to('logs_de_acessos.list') ?>',
-            type: 'POST',
             data: function (d) {
-                d.filtro = filtro.serializeData();
+                d.filtro = filtro.getUrlParams();
                 return d;
             },
             dataSrc: json => {
-                filtro.fillForm(json.dropdowns);
+                filtro.fillForm(json.dropdown);
                 return json.data;
             }
         },

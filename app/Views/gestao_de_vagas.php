@@ -192,11 +192,8 @@
     const modalVaga = new bootstrap.Modal('#modal_vaga');
 
     const tableVagas = new DataTable('#table_vagas', {
-        processing: true,
-        serverSide: true,
         ajax: {
-            url: '<?= url_to('gestao_de_vagas.list') ?>',
-            type: 'POST'
+            url: '<?= url_to('gestao_de_vagas.list') ?>'
         },
         columnDefs: [
             {

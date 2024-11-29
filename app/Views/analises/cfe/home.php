@@ -106,11 +106,8 @@
     });
 
     const tableAnalisesCfe = new DataTable('#table_analises_cfe', {
-        processing: true,
-        serverSide: true,
         ajax: {
-            url: '<?= url_to('analises_cfe.list') ?>',
-            type: 'POST'
+            url: '<?= url_to('analises_cfe.list') ?>'
         },
         columnDefs: [
             {

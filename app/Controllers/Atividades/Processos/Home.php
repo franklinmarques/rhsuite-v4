@@ -2,16 +2,22 @@
 
 namespace App\Controllers\Atividades\Processos;
 
+use App\Cells\ActionCell;
 use App\Controllers\BaseController;
+use App\Controllers\FiltersTrait;
 use App\Entities\Abcbr304ProcessoEntity;
 use App\Enums\Atividade\PrioridadeEnum;
+use App\Enums\Atividade\StatusEnum;
 use App\Libraries\DataTables;
 use App\Models\Abcbr304ProcessoModel;
+use CodeIgniter\Database\BaseBuilder;
 use CodeIgniter\Exceptions\PageNotFoundException;
 use CodeIgniter\HTTP\ResponseInterface;
 
 class Home extends BaseController
 {
+    use FiltersTrait;
+
     public function index(): string
     {
         return view('atividades/processos/home', [
@@ -21,13 +27,9 @@ class Home extends BaseController
         ]);
     }
 
-    public function list(): ResponseInterface
+    protected function getAllQueryBuilderData(): BaseBuilder
     {
-        $id = session('id');
-
-        parse_str($this->request->getPost('filtro'), $post);
-
-        $qb = db_connect()->table('atividades AS a')
+        return db_connect()->table('atividades AS a')
             ->select('a.id, a.atividade, a.cliente_solicitante, a.observacoes')
             ->select('a.proximos_passos, a.pendencias, a.prioridade')
             ->select(["CASE WHEN a.status = 1 THEN '1'
@@ -66,6 +68,11 @@ class Home extends BaseController
             ->join('empresa_departamentos e', 'e.id = b.id_depto', 'left')
             ->join('empresa_areas f', 'f.id = b.id_area AND f.id_departamento = e.id', 'left')
             ->join('empresa_setores g', 'g.id = b.id_setor AND g.id_area = f.id', 'left');
+    }
+
+    protected function setFilters($qb): array
+    {
+        parse_str($this->request->getPost('filtro'), $post);
 
         $departamentos = db_connect()->newQuery()
             ->select('s.departamento')
@@ -80,7 +87,7 @@ class Home extends BaseController
             $areas = db_connect()->newQuery()
                 ->select('s.area')
                 ->fromSubquery($qb, 's')
-                ->where('s.departamento', $post['departamento'])
+                ->where('s.departamento', $post['departamento'] ?? null)
                 ->groupBy('s.area')
                 ->orderBy('s.area')
                 ->get()->getResultArray();
@@ -92,8 +99,8 @@ class Home extends BaseController
             $setores = db_connect()->newQuery()
                 ->select('s.setor')
                 ->fromSubquery($qb, 's')
-                ->where('s.departamento', $post['departamento'])
-                ->where('s.area', $post['area'])
+                ->where('s.departamento', $post['departamento'] ?? null)
+                ->where('s.area', $post['area'] ?? null)
                 ->groupBy('s.setor')
                 ->orderBy('s.setor')
                 ->get()->getResultArray();
@@ -135,22 +142,40 @@ class Home extends BaseController
         $clientesSolicitantes = array_column($clientesSolicitantes, 'cliente_solicitante', 'cliente_solicitante');
 
         $prioridades = db_connect()->newQuery()
-            ->select('s.prioridade')
+            ->select(PrioridadeEnum::dbCase('s.prioridade', 'prioridadeKey', true))
+            ->select(PrioridadeEnum::dbCase('s.prioridade'))
             ->fromSubquery($qb, 's')
             ->groupBy('s.prioridade')
             ->orderBy('s.prioridade')
             ->get()->getResultArray();
 
-        $prioridades = array_column($prioridades, 'prioridades', 'prioridades');
+        $prioridades = array_column($prioridades, 'prioridade', 'prioridadeKey');
 
         $status = db_connect()->newQuery()
-            ->select('s.status')
+            ->select(StatusEnum::dbCase('s.status', 'statusKey', true))
+            ->select(StatusEnum::dbCase('s.status'))
             ->fromSubquery($qb, 's')
             ->groupBy('s.status')
             ->orderBy('s.status')
             ->get()->getResultArray();
-        $status = array_column($status, 'status', 'status');
+        $status = array_column($status, 'status', 'statusKey');
 
+        return [
+            'departamento' => form_dropdown('', ['' => 'Todos'] + $departamentos, $post['departamento'] ?? ''),
+            'area' => form_dropdown('', ['' => 'Todas'] + $areas, $post['area'] ?? ''),
+            'setor' => form_dropdown('', ['' => 'Todos'] + $setores, $post['setor'] ?? ''),
+            'colaborador' => form_dropdown('', ['' => 'Todos'] + $colaboradores, $post['colaborador'] ?? ''),
+            'cliente_solicitante' => form_dropdown('', ['' => 'Todos'] + $clientesSolicitantes, $post['cliente_solicitante'] ?? ''),
+            'prioridade' => form_dropdown('', ['' => 'Todas'] + $prioridades, $post['prioridade'] ?? ''),
+            'status' => form_dropdown('', ['' => 'Todos'] + $status, $post['status'] ?? ''),
+        ];
+    }
+
+    public function list(): ResponseInterface
+    {
+        $qb = $this->getAllQueryBuilderData();
+        $dropdown = $this->setFilters($qb);
+        parse_str($this->request->getPost('filtro'), $post);
         $sql = $qb
             ->when($post['departamento'] ?? null, static function ($qb, $departamento) {
                 $qb->where('e.nome', $departamento);
@@ -194,15 +219,15 @@ class Home extends BaseController
                 }
             })
             ->when($post['colaborador'] ?? null, static function ($qb, $colaborador) {
-                if ($colaborador == session('nome')) {
-                    $qb->where('b.nome', session('nome'));
+                if ($colaborador == ($nome = session('nome'))) {
+                    $qb->where('b.nome', $nome);
                 } else {
                     $qb->where('d.nome', $colaborador);
                 }
             }, static function ($q) {
                 $q->groupStart()
-                    ->where('b.nome', session('nome'))
-                    ->orWhere('d.nome', session('nome'))
+                    ->where('b.nome', $nome = session('nome'))
+                    ->orWhere('d.nome', $nome)
                     ->groupEnd();
             })
             ->getCompiledSelect();
@@ -218,34 +243,12 @@ class Home extends BaseController
         $nivelAcessoPermitido = (in_array(session('nivel'), $niveisAcesso) or session('tipo') == 'empresa');
         $isMobile = $this->request->getUserAgent()->isMobile();
 
-        foreach ($output->data as $row) {
-            $acao = '';
-            $desabilitarBotoes = !$nivelAcessoPermitido && $row->status === '1';
+        $prioridades = PrioridadeEnum::initials();
+        $status = StatusEnum::initials();
+        $statusFinalizado = StatusEnum::FINALIZADO->value;
 
-            if (!$isMobile) {
-                if ($row->id_atividade_mae) {
-                    $acao .= '<button class="btn btn-sm btn-primary" title="Editar" onclick="editAtividadeFilha(\'' . $row->id . '\')"><i class="fa fa-pencil"></i></button> ';
-                } elseif ($desabilitarBotoes) {
-                    $acao .= '<button class="btn btn-sm btn-primary disabled"><i class="fa fa-pencil"></i></button> ';
-                } else {
-                    $acao .= '<button class="btn btn-sm btn-primary" title="Editar" onclick="editAtividadeMae(\'' . $row->id . '\')"><i class="fa fa-pencil"></i></button> ';
-                }
-                if ($row->id_atividade_mae or $desabilitarBotoes) {
-                    $acao .= ' <button class="btn btn-sm btn-primary disabled"><i class="fa fa-plus"></i></button>';
-                } else {
-                    $acao .= ' <button class="btn btn-sm btn-primary" title="Cadastrar atividade(s) filha(s)" onclick="addAtividadeFilha(\'' . $row->id . '\')"><i class="fa fa-plus"></i></button>';
-                }
-                if ($desabilitarBotoes) {
-                    $acao .= ' <button class="btn btn-sm btn-danger disabled" title="Excluir"><i class="fa fa-trash"></i></button>';
-                } else {
-                    $acao .= ' <button class="btn btn-sm btn-danger" title="Excluir" onclick="deleteAtividade(\'' . $row->id . '\')"><i class="fa fa-trash"></i></button>';
-                }
-            }
-            if ($desabilitarBotoes) {
-                $acao .= ' <button class="btn btn-sm btn-success disabled"><i class="fa fa-check"></i></button>';
-            } else {
-                $acao .= ' <button class="btn btn-sm btn-success" title="Finalizar" onclick="finalizaAtividade(\'' . $row->id . '\')"><i class="fa fa-check"></i></button>';
-            }
+        foreach ($output->data as $row) {
+            $desabilitarBotoes = !$nivelAcessoPermitido && $row->status == $statusFinalizado;
 
             $idMae = $row->id_atividade_mae ? '' : $row->id;
             $idFilha = $row->id_atividade_mae ? '<strong>(' . $row->id_atividade_mae . ' - ' . $row->nome_mae . ')</strong><br>' . $row->id . ' - ' : '';
@@ -257,31 +260,50 @@ class Home extends BaseController
                 $row->observacoes,
                 $row->proximos_passos,
                 $row->pendencias,
-                $row->prioridade,
-                $row->status,
+                $prioridades[$row->prioridade] ?? null,
+                $status[$row->status] ?? null,
                 $row->nome,
                 $row->data_cadastro_de,
                 $row->data_limite_de,
                 $row->data_fechamento_de,
-                $acao,
+                ($isMobile ? '' :
+                    ($row->id_atividade_mae ?
+                        ActionCell::edit(
+                            onclick: "editAtividadeFilha('" . url_to('processos_de_atividades.edit', $row->id) . "')",
+                            title: 'Editar atividade filha',
+                            disabled: $desabilitarBotoes
+                        ) :
+                        ActionCell::edit(
+                            onclick: "editAtividadeMae('" . url_to('processos_de_atividades.edit', $row->id) . "')",
+                            title: 'Editar atividade mãe'
+                        )
+                    ) .
+                    ($row->id_atividade_mae ? '' :
+                        ActionCell::new(
+                            onclick: "addAtividadeFilha('" . url_to('processos_de_atividades.edit', $row->id) . "')",
+                            title: 'Cadastrar atividade(s) filha(s)',
+                            disabled: $desabilitarBotoes
+                        )
+                    ) .
+                    ActionCell::delete(
+                        onclick: "deleteAtividade('" . url_to('requisicoes_de_pessoal.delete', $row->id) . "', $row->id)",
+                        title: 'Excluir atividade',
+                        disabled: $desabilitarBotoes
+                    )
+                ) .
+                ActionCell::update(
+                    onclick: "finalizaAtividade('" . $row->id . "', '$row->id')",
+                    title: 'Finalizar',
+                    text: '<i class="fa fa-check"></i></button>',
+                    disabled: $desabilitarBotoes
+                ),
                 $row->id_atividade_mae,
                 $row->id_usuario,
                 $row->possui_filha,
             ];
         }
-
         $output->data = $data;
-
-        $output->dropdown = [
-            'departamento' => form_dropdown('', ['' => 'Todos'] + $departamentos, $post['departamento'] ?? ''),
-            'area' => form_dropdown('', ['' => 'Todas'] + $areas, $post['area'] ?? ''),
-            'setor' => form_dropdown('', ['' => 'Todos'] + $setores, $post['setor'] ?? ''),
-            'colaborador' => form_dropdown('', ['' => 'Todos'] + $colaboradores, $post['colaborador'] ?? ''),
-            'cliente_solicitante' => form_dropdown('', ['' => 'Todos'] + $clientesSolicitantes, $post['cliente_solicitante'] ?? ''),
-            'prioridade' => form_dropdown('', ['' => 'Todas'] + $prioridades, $post['prioridade'] ?? ''),
-            'status' => form_dropdown('', ['' => 'Todos'] + $status, $post['status'] ?? ''),
-        ];
-
+        $output->dropdown = $dropdown;
         return $this->response->setJSON($output);
     }
 

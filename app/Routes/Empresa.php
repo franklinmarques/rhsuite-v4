@@ -24,6 +24,7 @@ $routes->group('', ['filter' => 'empresa'], static function ($routes) {
         // Processos de atividades
         $routes->group('processos', ['namespace' => 'App\Controllers\Atividades\Processos'], static function ($routes) {
             $routes->get('/', 'Home::index', ['as' => 'processos_de_atividades']);
+            $routes->post('atualizar-filtros', 'Home::getFilters', ['as' => 'processos_de_atividades.filters']);
             $routes->post('listar', 'Home::list', ['as' => 'processos_de_atividades.list']);
             $routes->post('criar', 'Home::create', ['as' => 'processos_de_atividades.create']);
             $routes->get('editar/(:num)', 'Home::edit/$1', ['as' => 'processos_de_atividades.edit']);
@@ -70,6 +71,7 @@ $routes->group('', ['filter' => 'empresa'], static function ($routes) {
     // Requisições de Pessoal
     $routes->group('requisicoes-de-pessoal', ['namespace' => 'App\Controllers\RequisicoesDePessoal'], static function ($routes) {
         $routes->get('/', 'Home::index', ['as' => 'requisicoes_de_pessoal']);
+        $routes->post('atualizar-filtro', 'Home::filters', ['as' => 'requisicoes_de_pessoal.filters']);
         $routes->post('listar', 'Home::list', ['as' => 'requisicoes_de_pessoal.list']);
         $routes->get('nova', 'Home::new', ['as' => 'requisicoes_de_pessoal.new']);
         $routes->post('criar', 'Home::create', ['as' => 'requisicoes_de_pessoal.create']);
@@ -580,6 +582,7 @@ $routes->group('', ['filter' => 'empresa'], static function ($routes) {
         });
         $routes->group('logs-de-acessos', static function ($routes) {
             $routes->get('/', 'LogsDeAcessos::index', ['as' => 'logs_de_acessos']);
+            $routes->post('atualizar-filtros', 'LogsDeAcessos::getFilters', ['as' => 'logs_de_acessos.filters']);
             $routes->post('listar', 'LogsDeAcessos::list', ['as' => 'logs_de_acessos.list']);
             $routes->get('detalhes/(:num)', 'LogsDeAcessos::show/$1', ['as' => 'logs_de_acessos.show']);
             $routes->put('atualizar/(:num)', 'LogsDeAcessos::show/$1', ['as' => 'logs_de_acessos.refresh']);

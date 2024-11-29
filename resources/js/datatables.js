@@ -4,7 +4,15 @@ import 'datatables-rowsgroup-kaihei777/dataTables.rowsGroup';
 
 window.DataTable = DataTable;
 window.dataTable = DataTable;
-$.extend($.fn.dataTable.defaults, {language: DataTablesLanguage});
+$.extend($.fn.dataTable.defaults, {
+    language: DataTablesLanguage,
+    processing: true,
+    serverSide: true,
+    ajax: {
+        global: false,
+        type: 'POST'
+    }
+});
 
 $(document).on('shown.bs.tab', () => {
     $.fn.dataTable.tables({visible: true, api: true}).columns.adjust();

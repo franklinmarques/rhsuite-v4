@@ -283,15 +283,12 @@
     const filtro = new SearchFilter('#btnFiltro', () => tableProcessosSeletivos.draw());
 
     const tableProcessosSeletivos = new DataTable('#table_processos_seletivos', {
-        processing: true,
-        serverSide: true,
         lengthChange: false,
         searching: false,
         iDisplayLength: -1,
         lengthMenu: [[5, 10, 25, 50, 100, -1], [5, 10, 25, 50, 100, 'Todos']],
         ajax: {
             url: '<?= url_to('processo_seletivo.list', $idRequisicaoDePessoal) ?>',
-            type: 'POST',
             data: d => {
                 d.candidato = $('#filtro_candidato').val();
                 d.status = $('#filtro_status').val();

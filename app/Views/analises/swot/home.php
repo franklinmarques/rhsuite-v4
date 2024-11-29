@@ -12,7 +12,8 @@
     <div class="card-body">
         <div class="row mb-3">
             <div class="col">
-                <button class="btn btn-sm btn-primary" onclick="addAnaliseSwot()"><i class="fa fa-plus"></i> Análise SWOT
+                <button class="btn btn-sm btn-primary" onclick="addAnaliseSwot()"><i class="fa fa-plus"></i> Análise
+                    SWOT
                 </button>
             </div>
             <div class="col-auto">
@@ -106,11 +107,8 @@
     });
 
     const tableAnalisesSwot = new DataTable('#table_analises_swot', {
-        processing: true,
-        serverSide: true,
         ajax: {
-            url: '<?= url_to('analises_swot.list') ?>',
-            type: 'POST'
+            url: '<?= url_to('analises_swot.list') ?>'
         },
         columnDefs: [
             {

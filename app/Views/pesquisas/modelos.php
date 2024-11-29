@@ -94,12 +94,9 @@
     });
 
     const tableModelos = new DataTable('#table_modelos', {
-        processing: true,
-        serverSide: true,
         order: [[0, 'asc']],
         ajax: {
-            url: '<?= url_to('pesquisas.modelos.list') ?>',
-            type: 'POST'
+            url: '<?= url_to('pesquisas.modelos.list') ?>'
         },
         columnDefs: [
             {

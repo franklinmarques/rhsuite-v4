@@ -149,13 +149,10 @@
     const modalAprovador = new bootstrap.Modal('#modal_aprovador');
 
     const tableFontes = new DataTable('#table_fontes', {
-        processing: true,
-        serverSide: true,
         lengthMenu: [[5, 10, 25, 50, 100, -1], [5, 10, 25, 50, 100, 'Todos']],
         iDisplayLength: 5,
         ajax: {
-            url: '<?= url_to('processos_seletivos.fontes_aprovadores.list_fontes') ?>',
-            type: 'POST'
+            url: '<?= url_to('processos_seletivos.fontes_aprovadores.list_fontes') ?>'
         },
         columnDefs: [
             {

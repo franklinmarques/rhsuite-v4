@@ -109,11 +109,8 @@ use App\Enums\AnaliseIfeAmbiente\StatusEnum;
     });
 
     const tableAnalisesIfe = new DataTable('#table_ambientes', {
-        processing: true,
-        serverSide: true,
         ajax: {
-            url: '<?= url_to('analises_ife.ambientes.list', $idAnalise) ?>',
-            type: 'POST'
+            url: '<?= url_to('analises_ife.ambientes.list', $idAnalise) ?>'
         },
         columnDefs: [
             {

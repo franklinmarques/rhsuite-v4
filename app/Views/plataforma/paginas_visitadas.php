@@ -180,16 +180,13 @@
 
     const tablePaginasVisitadas = $('#table_paginas_visitadas').DataTable({
         info: false,
-        processing: true,
-        serverSide: true,
         iDisplayLength: 500,
         lengthMenu: [[5, 10, 25, 50, 100, 500, 1000, 1500, 2000, -1], [5, 10, 25, 50, 100, 500, 1000, 1500, 2000, 'Todos']],
         order: [[5, 'desc']],
         ajax: {
             url: '<?= url_to('paginas_visitadas.list') ?>',
-            type: 'POST',
             data: d => {
-                d.filtro = filtro.serializeData();
+                d.filtro = filtro.getUrlParams();
                 return d;
             },
             dataSrc: json => {

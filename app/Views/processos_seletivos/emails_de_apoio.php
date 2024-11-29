@@ -97,11 +97,8 @@
     const modalEmailDeApoio = new bootstrap.Modal('#modal_email_de_apoio');
 
     const tableEmailsDeApoio = new DataTable('#table_emails_de_apoio', {
-        processing: true,
-        serverSide: true,
         ajax: {
-            url: '<?= url_to('processos_seletivos.emails_de_apoio.list') ?>',
-            type: 'POST'
+            url: '<?= url_to('processos_seletivos.emails_de_apoio.list') ?>'
         },
         columnDefs: [
             {

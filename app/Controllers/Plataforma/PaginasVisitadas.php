@@ -4,6 +4,7 @@ namespace App\Controllers\Plataforma;
 
 use App\Cells\ActionCell;
 use App\Controllers\BaseController;
+use App\Controllers\FiltersTrait;
 use App\Enums\Usuario\TipoVinculoEnum;
 use App\Libraries\DataTables;
 use App\Models\Abcbr304PaginaVisitadaModel;
@@ -11,11 +12,13 @@ use CodeIgniter\HTTP\ResponseInterface;
 
 class PaginasVisitadas extends BaseController
 {
+    use FiltersTrait;
+
     public function index(): string
     {
         $data = $this->getQueryParams();
         $totalFilters = count($data);
-        $data = $this->getFilters($data, ['inicio', 'termino']);
+        $this->addRequiredParams($data, ['inicio', 'termino']);
         $data['totalFilters'] = $totalFilters;
         return view('plataforma/paginas_visitadas', $data);
     }

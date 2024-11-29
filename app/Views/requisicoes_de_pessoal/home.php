@@ -870,16 +870,13 @@ use App\Enums\Usuario\TipoEnum;
         dom: "<'row'<'col-sm-4'l><'#dt_filtro.col-sm-4'><'col-sm-4'f>>" +
             "<'row'<'col-sm-12'tr>>" +
             "<'row'<'col-sm-5'i><'col-sm-7'p>>",
-        processing: true,
-        serverSide: true,
         iDisplayLength: 100,
         lengthMenu: [[5, 10, 25, 50, 100, 500, -1], [5, 10, 25, 50, 100, 500, 'Todos']],
         order: [[0, 'desc']],
         ajax: {
             url: '<?= url_to('requisicoes_de_pessoal.list') ?>',
-            type: 'POST',
             data: d => {
-                d.filtro = filtro.serializeData();
+                d.filtro = filtro.getUrlParams();
                 return d;
             },
             dataSrc: function (json) {

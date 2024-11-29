@@ -108,11 +108,8 @@
     });
 
     const tableAnalisesLucratividade = new DataTable('#table_analises_lucratividade', {
-        processing: true,
-        serverSide: true,
         ajax: {
-            url: '<?= url_to('analises_lucratividade.list') ?>',
-            type: 'POST'
+            url: '<?= url_to('analises_lucratividade.list') ?>'
         },
         columnDefs: [
             {

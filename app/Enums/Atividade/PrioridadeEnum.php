@@ -20,4 +20,13 @@ enum PrioridadeEnum: int
             self::ALTA => 'Alta',
         };
     }
+
+    public function initial(): string
+    {
+        return match ($this) {
+            self::BAIXA => 'BX',
+            self::MEDIA => 'MD',
+            self::ALTA => 'AL',
+        };
+    }
 }

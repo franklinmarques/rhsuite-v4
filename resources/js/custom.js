@@ -274,6 +274,22 @@ const SearchFilter = class {
         this.urlFiltro = window.location.origin + window.location.pathname;
         this.callback = callback;
 
+        if (!['#', undefined].includes(this.formFiltro.attributes.action)) {
+            this.filtro.querySelectorAll(`[form="${this.formFiltro.id}"]`).forEach(element => {
+                element.addEventListener('change', () => {
+                    $.ajax({
+                        url: this.formFiltro.action,
+                        type: 'POST',
+                        dataType: 'json',
+                        data: {filtro: this.serializeData()},
+                        success: json => {
+                            this.fillForm(json);
+                        }
+                    });
+                });
+            });
+        }
+
         ['show.bs.collapse', 'hide.bs.collapse'].forEach(eventName => this.filtro.addEventListener(eventName, event => {
             const badge = this.totalFilters > 0 ? ' <span class="badge rounded-pill text-bg-warning">' + this.totalFilters + '</span>' : '';
             if (event.type === 'show.bs.collapse') {
@@ -306,7 +322,16 @@ const SearchFilter = class {
         }));
     }
 
-    serializeData = () => decodeURI((new URLSearchParams(window.location.search)).toString());
+    serializeData = () => {
+        const formData = new FormData(this.formFiltro);
+        const q = [];
+        for (const [key, value] of Object.entries(Object.fromEntries(formData))) {
+            q.push(encodeURI(`${key}=${value}`));
+        }
+        return q.join('&');
+    };
+
+    getUrlParams = () => decodeURI((new URLSearchParams(window.location.search)).toString());
 
     fillForm = data => {
         for (const [key, value] of Object.entries(data)) {

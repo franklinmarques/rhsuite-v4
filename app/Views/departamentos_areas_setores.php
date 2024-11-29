@@ -145,14 +145,11 @@
     const modalSetor = new bootstrap.Modal('#modal_setor');
 
     const tableDepartamentosAreasSetores = new DataTable('#table_departamentos_areas_setores', {
-        processing: true,
-        serverSide: true,
         order: [[0, 'asc'], [2, 'asc'], [4, 'asc']],
         iDisplayLength: -1,
         lengthMenu: [[5, 10, 25, 50, 100, 500, -1], [5, 10, 25, 50, 100, 500, 'Todos']],
         ajax: {
-            url: '<?= url_to('departamentos_areas_setores.list') ?>',
-            type: 'POST'
+            url: '<?= url_to('departamentos_areas_setores.list') ?>'
         },
         columnDefs: [
             {

@@ -14,7 +14,8 @@
             <div class="col">
                 <button class="btn btn-sm btn-success" onclick="addProcesso()"><i class="fa fa-plus"></i> Gerar backup
                 </button>
-                <button class="btn btn-sm btn-success" onclick="addProcesso()"><i class="fa fa-upload"></i> Enviar backup
+                <button class="btn btn-sm btn-success" onclick="addProcesso()"><i class="fa fa-upload"></i> Enviar
+                    backup
                 </button>
             </div>
         </div>
@@ -41,12 +42,9 @@
 <script type="module">
     const tableBackups = $('#table_backups').DataTable({
         info: false,
-        processing: true,
-        serverSide: true,
         order: [[0, 'desc']],
         ajax: {
-            url: '<?= url_to('backups.list') ?>'',
-            type: 'POST'
+            url: '<?= url_to('backups.list') ?>'
         },
         columnDefs: [
             {

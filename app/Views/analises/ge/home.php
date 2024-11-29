@@ -118,11 +118,8 @@ use App\Enums\AnaliseGe\StatusEnum;
     });
 
     const tableAnalisesGe = new DataTable('#table_analises_ge', {
-        processing: true,
-        serverSide: true,
         ajax: {
-            url: '<?= url_to('analises_ge.list') ?>',
-            type: 'POST'
+            url: '<?= url_to('analises_ge.list') ?>'
         },
         columnDefs: [
             {

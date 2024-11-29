@@ -119,11 +119,8 @@ use App\Enums\AnalisePercepcao\TipoEnum;
     });
 
     const tableAnalisesPercepcao = new DataTable('#table_analises_percepcao', {
-        processing: true,
-        serverSide: true,
         ajax: {
-            url: '<?= url_to('analises_percepcao.list') ?>',
-            type: 'POST'
+            url: '<?= url_to('analises_percepcao.list') ?>'
         },
         columnDefs: [
             {

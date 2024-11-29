@@ -100,11 +100,8 @@
     const modalTeste = new bootstrap.Modal('#modal_teste');
 
     const tableTestes = new DataTable('#table_testes', {
-        processing: true,
-        serverSide: true,
         ajax: {
-            url: '<?= url_to('processos_seletivos.modelos_de_teste.list') ?>',
-            type: 'POST'
+            url: '<?= url_to('processos_seletivos.modelos_de_teste.list') ?>'
         },
         columnDefs: [
             {

@@ -11,6 +11,11 @@ trait EnumLabelsTrait
         return '';
     }
 
+    public function initial($gender = ''): string
+    {
+        return '';
+    }
+
     public static function dropdown(bool $large = true): array
     {
         return self::labels('', [null => $large ? 'selecione...' : '...']);
@@ -36,6 +41,14 @@ trait EnumLabelsTrait
         return $data;
     }
 
+    public static function initials($gender = '', array $data = []): array
+    {
+        foreach (self::cases() as $enum) {
+            $data[$enum->value] = $enum->initial($gender) ?: $enum->value;
+        }
+        return $data;
+    }
+
     public static function enums(): array
     {
         $data = [];
@@ -56,14 +69,14 @@ trait EnumLabelsTrait
         return null;
     }
 
-    public static function dbCase(string $field, string $alias = ''): string
+    public static function dbCase(string $field, string $alias = '', bool $asInitial = false): string
     {
         $rEnum = new ReflectionEnum(static::class);
         $rBackingTypeIsInt = (string)$rEnum->getBackingType() === 'int';
         $cases = ['CASE ' . str_replace('.', "`.`", "`$field`")];
         foreach (self::cases() as $enum) {
             $value = $rBackingTypeIsInt ? $enum->value : "'$enum->value'";
-            $label = is_numeric($label = $enum->label()) ? $label : "'$label'";
+            $label = is_numeric($label = $asInitial ? $enum->initial() : $enum->label()) ? $label : "'$label'";
             $cases[] = "WHEN $value THEN $label";
         }
         $field = str_contains($field, '.') ? substr(strrchr($field, '.'), 1) : $field;

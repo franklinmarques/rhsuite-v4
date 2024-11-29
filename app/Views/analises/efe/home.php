@@ -106,11 +106,8 @@
     });
 
     const tableAnalisesEfe = new DataTable('#table_analises_efe', {
-        processing: true,
-        serverSide: true,
         ajax: {
-            url: '<?= url_to('analises_efe.list') ?>',
-            type: 'POST'
+            url: '<?= url_to('analises_efe.list') ?>'
         },
         columnDefs: [
             {

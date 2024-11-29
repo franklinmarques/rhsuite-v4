@@ -4,6 +4,7 @@ namespace App\Controllers\RequisicoesDePessoal;
 
 use App\Cells\ActionCell;
 use App\Controllers\BaseController;
+use App\Controllers\FiltersTrait;
 use App\Entities\RequisicaoDePessoalEntity;
 use App\Enums\GestaoDeVaga\TipoVinculoEnum;
 use App\Enums\RequisicaoDePessoal\ConfidencialEnum;
@@ -26,11 +27,13 @@ use ReflectionException;
 
 class Home extends BaseController
 {
+    use FiltersTrait;
+
     public function index(?string $modulo = null): string
     {
         $data = $this->getQueryParams();
         $totalFilters = count($data);
-        $data = $this->getFilters($data, ['inicio', 'termino']);
+        $data = $this->addRequiredParams($data, ['inicio', 'termino']);
         $data['modulo'] = match ($modulo) {
             'cd' => ' - Cuidadores',
             'ei' => ' - Educação Inclusiva',

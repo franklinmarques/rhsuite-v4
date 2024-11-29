@@ -162,15 +162,12 @@
     const modalCandidaturaVaga = new bootstrap.Modal('#modal_candidatura_vaga');
 
     const tableVagas = new DataTable('#table_vagas', {
-        processing: true,
-        serverSide: true,
         lengthChange: false,
         searching: false,
         info: false,
         order: [[1, 'desc']],
         ajax: {
-            url: '<?= url_to('vagas.list') ?>',
-            type: 'POST'
+            url: '<?= url_to('vagas.list') ?>'
         },
         columnDefs: [
             {
