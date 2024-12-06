@@ -12,6 +12,7 @@ use CodeIgniter\I18n\Time;
  * @property int $id_empresa
  * @property string $nome
  * @property int $id_cargo
+ * @property int|null $id_funcao
  * @property string $descricao
  * @property Time $data_inicio
  * @property Time $data_termino
@@ -30,6 +31,7 @@ class CompetenciaEntity extends Entity
         'id_empresa' => 'int',
         'nome' => 'string',
         'id_cargo' => 'int',
+        'id_funcao' => '?int',
         'descricao' => 'string',
         'data_inicio' => 'datetime',
         'data_termino' => 'datetime',

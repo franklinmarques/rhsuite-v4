@@ -32,7 +32,7 @@
                     </button>
                 </div>
                 <div class="col-auto">
-                    <a id="xlsx" class="btn btn-sm btn-default" href="#" target="_blank">
+                    <a id="xlsx" class="btn btn-sm btn-primary" href="#" target="_blank">
                         <i class="fa fa-print"></i> Planilha .xlsx
                     </a>
                 </div>
@@ -76,7 +76,7 @@
                     <th rowspan="2" class="align-middle">Abertura</th>
                     <th rowspan="2" class="align-middle">Selecionador(a)</th>
                     <th rowspan="2" class="align-middle">Cargo da vaga</th>
-                    <th rowspan="2" class="align-middle">Total vagas</th>
+                    <th rowspan="2" class="align-middle">Total de vagas</th>
                     <th rowspan="2" class="align-middle">Departamento</th>
                     <th rowspan="2" class="align-middle">Área</th>
                     <th rowspan="2" class="align-middle">Setor</th>

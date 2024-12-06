@@ -2,9 +2,11 @@
 /**
  * @var array $estados
  * @var array $escolaridades
- * @var array $tiposDeVinculo
- * @var array $status
  */
+
+use App\Enums\GestaoDeVaga\StatusEnum;
+use App\Enums\GestaoDeVaga\TipoVinculoEnum;
+
 ?>
 
 <?= $this->extend('layout/default') ?>
@@ -73,7 +75,7 @@
                     </div>
                     <div class="col-4 mb-3">
                         <label for="status" class="form-label">Status</label>
-                        <?= form_dropdown('status', $status, '', 'id="status" class="form-select" required') ?>
+                        <?= form_dropdown('status', StatusEnum::dropdown(), '', 'id="status" class="form-select" required') ?>
                         <div class="invalid-feedback"></div>
                     </div>
                     <div class="col-4 mb-3">
@@ -143,7 +145,7 @@
                     </div>
                     <div class="col-6 mb-3">
                         <label for="tipo_vinculo" class="form-label">Tipo de vínculo</label>
-                        <?= form_dropdown('tipo_vinculo', $tiposDeVinculo, '', 'id="tipo_vinculo" class="form-select" required') ?>
+                        <?= form_dropdown('tipo_vinculo', TipoVinculoEnum::dropdown(), '', 'id="tipo_vinculo" class="form-select" required') ?>
                         <div class="invalid-feedback"></div>
                     </div>
                     <div class="col-6 mb-3">
@@ -326,7 +328,7 @@
     };
 
     window.deleteVaga = (url, label) => {
-        confirmDeletion('Deseja remover a vaga com código "' + label + '"?', () => {
+        confirmDeletion('Deseja remover a vaga de código "' + label + '"?', () => {
             $.ajax({
                 url: url,
                 type: 'DELETE',

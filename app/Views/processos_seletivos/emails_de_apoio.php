@@ -29,12 +29,12 @@
                    class="table align-middle table-striped table-sm mt-3 w-100">
                 <thead>
                 <tr class="table-secondary">
-                    <th class="text-center" colspan="2">E-mail</th>
+                    <th class="text-center" colspan="2">E-mail de apoio</th>
                     <th class="text-center" colspan="2">Colaborador(a)</th>
                     <th class="text-center" rowspan="2" scope="col">Ações</th>
                 </tr>
                 <tr>
-                    <th scope="col">Nome</th>
+                    <th scope="col">E-mail</th>
                     <th scope="col">Tipo</th>
                     <th scope="col">Nome</th>
                     <th scope="col">Tipo</th>
@@ -59,7 +59,9 @@
                 <form action="#" id="form_email_de_apoio" class="row">
                     <div class="col-12 mb-3">
                         <label for="email" class="form-label">E-mail</label>
-                        <input type="email" class="form-control" name="email" id="email" required>
+                        <input type="email" class="form-control" name="email" id="email"
+                               placeholder="Ex.: nome@exemplo.com"
+                               required>
                         <div class="invalid-feedback"></div>
                     </div>
                     <div class="col-12 mb-3">
@@ -98,7 +100,7 @@
 
     const tableEmailsDeApoio = new DataTable('#table_emails_de_apoio', {
         ajax: {
-            url: '<?= url_to('processos_seletivos.emails_de_apoio.list') ?>'
+            url: '<?= url_to('emails_de_apoio.list') ?>'
         },
         columnDefs: [
             {
@@ -153,10 +155,10 @@
         }
         let url, type;
         if (save_method === 'add') {
-            url = '<?= url_to('processos_seletivos.emails_de_apoio.create') ?>'
+            url = '<?= url_to('emails_de_apoio.create') ?>'
             type = 'POST';
         } else {
-            url = ('<?= url_to('processos_seletivos.emails_de_apoio.update', 0) ?>').replace('0', id_email_de_apoio);
+            url = ('<?= url_to('emails_de_apoio.update', 0) ?>').replace('0', id_email_de_apoio);
             type = 'PUT';
         }
         $.ajax({

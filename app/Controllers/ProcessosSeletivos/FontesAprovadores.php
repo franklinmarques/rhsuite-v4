@@ -31,11 +31,11 @@ class FontesAprovadores extends BaseController
             $data[] = [
                 $row->nome,
                 ActionCell::edit(
-                    onclick: "editFonte('" . url_to('processos_seletivos.fontes_aprovadores.edit_fonte', $row->id) . "')",
+                    onclick: "editFonte('" . url_to('fontes_aprovadores.edit_fonte', $row->id) . "')",
                     title: 'Editar fonte'
                 ) .
                 ActionCell::delete(
-                    onclick: "deleteFonte('" . url_to('processos_seletivos.fontes_aprovadores.delete_fonte', $row->id) . "', '$row->nome')",
+                    onclick: "deleteFonte('" . url_to('fontes_aprovadores.delete_fonte', $row->id) . "', '$row->nome')",
                     title: 'Excluir fonte'
                 ),
             ];
@@ -58,7 +58,7 @@ class FontesAprovadores extends BaseController
             $data[] = [
                 $row->nome,
                 ActionCell::delete(
-                    onclick: "deleteAprovador('" . url_to('processos_seletivos.fontes_aprovadores.delete_aprovador', $row->id_usuario) . "', '$row->nome')",
+                    onclick: "deleteAprovador('" . url_to('fontes_aprovadores.delete_aprovador', $row->id_usuario) . "', '$row->nome')",
                     title: 'Excluir aprovador(a)'
                 ),
             ];
@@ -89,41 +89,43 @@ class FontesAprovadores extends BaseController
 
     public function newAprovador(): ResponseInterface
     {
-        $cargos = db_connect()
-            ->table('usuarios a')
+        $cargos = db_connect()->table('usuarios a')
             ->select('DISTINCT(a.cargo) AS cargo', false)
             ->join('requisicoes_pessoal_aprovadores b', 'b.id_usuario = a.id', 'left')
             ->where('a.id_empresa', session('id_empresa'))
             ->where('a.tipo', 'funcionario')
             ->where('CHAR_LENGTH(a.cargo) >', 0)
-            ->where('b.id_usuario')
+            ->where('b.id_usuario', null)
             ->orderBy('a.cargo', 'asc')
-            ->get()
-            ->getResult();
-        $options['cargo'] = ['' => 'Todos'] + array_column($cargos, 'cargo', 'cargo');
-        $data['cargo'] = form_dropdown('cargo', $options['cargo'], '');
-        return $this->response->setJSON($data);
+            ->get()->getResultArray();
+        $cargos = array_column($cargos, 'cargo', 'cargo');
+        return $this->response->setJSON([
+            'cargo' => form_dropdown('', ['' => 'selecione...'] + $cargos),
+            'id_usuario' => form_dropdown('', $this->getAprovadores()),
+        ]);
     }
 
     public function searchAprovadores(): ResponseInterface
     {
-        $idUsuario = $this->request->getPost('id_usuario');
-        $usuarios = db_connect()
-            ->table('usuarios a')
+        return $this->response->setJSON([
+            'id_usuario' => form_dropdown('', $this->getAprovadores(), $this->request->getGet('id_usuario')),
+        ]);
+    }
+
+    private function getAprovadores(): array
+    {
+        $usuarios = db_connect()->table('usuarios AS a')
             ->select('a.id, a.nome')
             ->join('requisicoes_pessoal_aprovadores b', 'b.id_usuario = a.id', 'left')
             ->where('a.id_empresa', session('id_empresa'))
             ->where('a.tipo', 'funcionario')
-            ->where('b.id_usuario')
-            ->when($this->request->getPost('cargo'), static function ($query, $cargo) {
-                $query->where('a.cargo', $cargo);
+            ->where('b.id_usuario', null)
+            ->when($this->request->getGet('cargo'), static function ($q, $cargo) {
+                $q->where('a.cargo', $cargo);
             })
             ->orderBy('a.nome', 'asc')
-            ->get()
-            ->getResult();
-        $options['id_usuario'] = ['' => 'selecione...'] + array_column($usuarios, 'nome', 'id');
-        $data['id_usuario'] = form_dropdown('id_usuario', $options['id_usuario'], $idUsuario);
-        return $this->response->setJSON($data);
+            ->get()->getResultArray();
+        return ['' => 'selecione...'] + array_column($usuarios, 'nome', 'id');
     }
 
     public function createAprovador(): ResponseInterface

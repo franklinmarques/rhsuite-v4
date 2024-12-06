@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Controllers\ProcessosSeletivos;
+namespace App\Controllers\ProcessosSeletivos\ModelosDeTestesOnline;
 
 use App\Controllers\BaseController;
 use App\Entities\RecrutamentoPerguntaEntity;
@@ -9,7 +9,7 @@ use App\Models\RecrutamentoPerguntaModel;
 use CodeIgniter\Exceptions\PageNotFoundException;
 use CodeIgniter\HTTP\ResponseInterface;
 
-class ModelosDeTesteDissertativo extends BaseController
+class Texto extends BaseController
 {
     public function index(int $idModelo): string
     {
@@ -20,11 +20,11 @@ class ModelosDeTesteDissertativo extends BaseController
             ->where('a.id', $idModelo)
             ->whereIn('a.tipo', [TipoEnum::DIGITACAO->value, TipoEnum::INTERPRETACAO->value])
             ->get()
-            ->getRow();
+            ->getRowArray();
         if (!$data) {
             throw new PageNotFoundException('Modelo de teste não encontrado.');
         }
-        return view('processos_seletivos/modelos_de_teste_dissertativo', $data);
+        return view('processos_seletivos/modelos_de_testes_online/texto', $data);
     }
 
     public function salvar(): ResponseInterface
@@ -33,7 +33,7 @@ class ModelosDeTesteDissertativo extends BaseController
             return $this->baseCreate(new RecrutamentoPerguntaModel, new RecrutamentoPerguntaEntity, 'Texto criado com sucesso!');
         }
         if ($this->request->getPost('pergunta')) {
-            return $this->baseUpdate(new RecrutamentoPerguntaModel, $id, 'Texto atualizado com sucesso!', 'Erro ao atualizar texto!');
+            return $this->baseUpdate(new RecrutamentoPerguntaModel, $id, 'Texto atualizado com sucesso!', 'Erro ao atualizar texto.');
         }
         return $this->baseDelete(new RecrutamentoPerguntaModel, $id, 'Texto removido com sucesso!');
     }

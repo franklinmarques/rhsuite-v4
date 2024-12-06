@@ -111,7 +111,8 @@
                 <form action="#" id="form_aprovador" class="row">
                     <div class="col-12 mb-3">
                         <label for="cargo" class="form-label">Filtrar por cargo</label>
-                        <select id="cargo" name="cargoo" class="form-select" required>
+                        <select id="cargo" name="cargoo" class="form-select" onchange="filtrarAprovadorPorCargo()"
+                                required>
                             <option value="">selecione...</option>
                         </select>
                         <div class="invalid-feedback"></div>
@@ -152,7 +153,7 @@
         lengthMenu: [[5, 10, 25, 50, 100, -1], [5, 10, 25, 50, 100, 'Todos']],
         iDisplayLength: 5,
         ajax: {
-            url: '<?= url_to('processos_seletivos.fontes_aprovadores.list_fontes') ?>'
+            url: '<?= url_to('fontes_aprovadores.list_fontes') ?>'
         },
         columnDefs: [
             {
@@ -175,7 +176,7 @@
         lengthMenu: [[5, 10, 25, 50, 100, -1], [5, 10, 25, 50, 100, 'Todos']],
         iDisplayLength: 5,
         ajax: {
-            url: '<?= url_to('processos_seletivos.fontes_aprovadores.list_aprovadores') ?>',
+            url: '<?= url_to('fontes_aprovadores.list_aprovadores') ?>',
             type: 'POST'
         },
         columnDefs: [
@@ -223,7 +224,7 @@
 
     window.addAprovador = () => {
         $.ajax({
-            url: '<?= url_to('processos_seletivos.fontes_aprovadores.new_aprovador') ?>',
+            url: '<?= url_to('fontes_aprovadores.new_aprovador') ?>',
             type: 'GET',
             dataType: 'json',
             beforeSend: () => {
@@ -232,12 +233,27 @@
                 clearErrors('#form_aprovador');
             },
             success: json => {
-                fillForm('#form_aprovador', json);
+                $('#cargo').html($(json.cargo).html());
+                $('#id_usuario').html($(json.id_usuario).html());
                 $('#form_aprovador .modal-title').text('Novo aprovador de candidatos');
                 modalAprovador.show();
             }
         });
     };
+
+    window.filtrarAprovadorPorCargo = () => {
+        $.ajax({
+            url: '<?= url_to('fontes_aprovadores.search_aprovadores') ?>',
+            type: 'GET',
+            dataType: 'json',
+            data: {
+                cargo: $('#cargo').val()
+            },
+            success: json => {
+                $('#id_usuario').html($(json.id_usuario).html());
+            }
+        });
+    }
 
     window.saveFonte = () => {
         if (!formValidate('#form_fonte')) {
@@ -245,10 +261,10 @@
         }
         let url, type;
         if (Alpine.store('saveMethod') === 'add') {
-            url = '<?= url_to('processos_seletivos.fontes_aprovadores.create_fonte') ?>'
+            url = '<?= url_to('fontes_aprovadores.create_fonte') ?>'
             type = 'POST';
         } else {
-            url = ('<?= url_to('processos_seletivos.fontes_aprovadores.update_fonte', 0) ?>').replace('0', id_fonte);
+            url = ('<?= url_to('fontes_aprovadores.update_fonte', 0) ?>').replace('0', id_fonte);
             type = 'PUT';
         }
         $.ajax({
@@ -282,7 +298,7 @@
             return false;
         }
         $.ajax({
-            url: '<?= url_to('processos_seletivos.fontes_aprovadores.create_aprovador') ?>',
+            url: '<?= url_to('fontes_aprovadores.create_aprovador') ?>',
             type: 'POST',
             data: $('#form_aprovador').serialize(),
             dataType: 'json',

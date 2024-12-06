@@ -61,13 +61,14 @@
                     </div>
                     <div class="col-12 mb-3">
                         <label for="destino_email" class="form-label">Destino e-mail</label>
-                        <input type="email" class="form-control" name="destino_email" id="destino_email" required>
+                        <input type="email" class="form-control" name="destino_email" id="destino_email"
+                               placeholder="Ex.: nome@exemplo.com" required>
                         <div class="invalid-feedback"></div>
                     </div>
                     <div class="col-12 mb-3">
                         <label for="email_responsavel" class="form-label">E-mail responsável</label>
                         <input type="email" class="form-control" name="email_responsavel" id="email_responsavel"
-                               required>
+                               placeholder="Ex.: nome@exemplo.com" required>
                         <div class="invalid-feedback"></div>
                     </div>
                     <div class="col-12 mb-3">
@@ -97,7 +98,7 @@
 
     const tableTextosEmailsDeApoio = new DataTable('#table_textos_emails_de_apoio', {
         ajax: {
-            url: '<?= url_to('processos_seletivos.textos_emails_de_apoio.list') ?>'
+            url: '<?= url_to('textos_de_emails_de_apoio.list') ?>'
         },
         columnDefs: [
             {
@@ -120,7 +121,7 @@
         $('#form_texto_email_de_apoio')[0].reset();
         clearErrors('#form_texto_email_de_apoio');
         modalTextoEmailDeApoio.show();
-        $('#modal_texto_email_de_apoio .modal-title').text('Novo email de apoio');
+        $('#modal_texto_email_de_apoio .modal-title').text('Novo texto de e-mail de apoio');
     };
 
     window.editTextoEmailDeApoio = (url) => {
@@ -136,7 +137,7 @@
             success: json => {
                 fillForm('#form_texto_email_de_apoio', json);
                 id_texto_email_de_apoio = json.id;
-                $('#modal_texto_email_de_apoio .modal-title').text('Editar email de apoio');
+                $('#modal_texto_email_de_apoio .modal-title').text('Editar texto de e-mail de apoio');
                 modalTextoEmailDeApoio.show();
             }
         });
@@ -148,10 +149,10 @@
         }
         let url, type;
         if (save_method === 'add') {
-            url = '<?= url_to('processos_seletivos.textos_emails_de_apoio.create') ?>'
+            url = '<?= url_to('textos_de_emails_de_apoio.create') ?>'
             type = 'POST';
         } else {
-            url = ('<?= url_to('processos_seletivos.textos_emails_de_apoio.update', 0) ?>').replace('0', id_texto_email_de_apoio);
+            url = ('<?= url_to('textos_de_emails_de_apoio.update', 0) ?>').replace('0', id_texto_email_de_apoio);
             type = 'PUT';
         }
         $.ajax({

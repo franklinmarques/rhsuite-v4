@@ -1,11 +1,11 @@
 <?php
 
-namespace App\Controllers;
+namespace App\Controllers\ProcessosSeletivos;
 
 use App\Cells\ActionCell;
+use App\Controllers\BaseController;
 use App\Entities\GestaoDeVagaEntity;
 use App\Enums\GestaoDeVaga\StatusEnum;
-use App\Enums\GestaoDeVaga\TipoVinculoEnum;
 use App\Libraries\DataTables;
 use App\Models\EscolaridadeModel;
 use App\Models\EstadoModel;
@@ -19,11 +19,9 @@ class GestaoDeVagas extends BaseController
     {
         $estados = (new EstadoModel)->orderBy('estado')->asArray()->findAll();
         $escolaridades = (new EscolaridadeModel)->orderBy('nome')->asArray()->findAll();
-        return view('gestao_de_vagas', [
-            'status' => StatusEnum::dropdown(),
+        return view('processos_seletivos/gestao_de_vagas', [
             'estados' => ['' => 'selecione...'] + array_column($estados, 'estado', 'uf'),
             'escolaridades' => ['' => 'selecione...'] + array_column($escolaridades, 'nome', 'id'),
-            'tiposDeVinculo' => TipoVinculoEnum::dropdown(),
         ]);
     }
 
@@ -73,8 +71,8 @@ class GestaoDeVagas extends BaseController
             ->select(['IFNULL(MAX(codigo) + 1, 1) AS codigo'], false)
             ->get()
             ->getRow();
-        $data->requisicoes_pessoal = form_dropdown('', $this->gerRequisicoesDePessoal(), '');
-        $data->cargos = form_dropdown('', $this->getCargos(), '');
+        $data->requisicoes_pessoal = form_dropdown('', $this->gerRequisicoesDePessoal());
+        $data->cargos = form_dropdown('', $this->getCargos());
         $data->funcoes = form_dropdown('', ['' => 'selecione...']);
         return $this->response->setJSON($data);
     }
@@ -90,19 +88,11 @@ class GestaoDeVagas extends BaseController
         return $this->response->setJSON($data);
     }
 
-    public function create(): ResponseInterface
+    public function searchFuncoes(): ResponseInterface
     {
-        return $this->baseCreate(new GestaoDeVagaModel, new GestaoDeVagaEntity, 'Vaga criada com sucesso!');
-    }
-
-    public function update(int $codigo): ResponseInterface
-    {
-        return $this->baseUpdate(new GestaoDeVagaModel, $codigo, 'Vaga atualizada com sucesso!', 'Vaga não encontrada.');
-    }
-
-    public function delete(int $codigo): ResponseInterface
-    {
-        return $this->baseDelete(new GestaoDeVagaModel, $codigo, 'Vaga excluída com sucesso!');
+        return $this->response->setJSON([
+            'funcoes' => form_dropdown('', $this->getFuncoes($this->request->getGet('id_cargo')))
+        ]);
     }
 
     private function gerRequisicoesDePessoal(): array
@@ -139,5 +129,20 @@ class GestaoDeVagas extends BaseController
             ->get()
             ->getResult();
         return ['' => 'selecione...'] + array_column($funcoes, 'nome', 'id');
+    }
+
+    public function create(): ResponseInterface
+    {
+        return $this->baseCreate(new GestaoDeVagaModel, new GestaoDeVagaEntity, 'Vaga criada com sucesso!');
+    }
+
+    public function update(int $codigo): ResponseInterface
+    {
+        return $this->baseUpdate(new GestaoDeVagaModel, $codigo, 'Vaga atualizada com sucesso!', 'Vaga não encontrada.');
+    }
+
+    public function delete(int $codigo): ResponseInterface
+    {
+        return $this->baseDelete(new GestaoDeVagaModel, $codigo, 'Vaga excluída com sucesso!');
     }
 }

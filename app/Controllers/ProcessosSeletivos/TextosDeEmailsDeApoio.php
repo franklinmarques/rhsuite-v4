@@ -32,11 +32,11 @@ class TextosDeEmailsDeApoio extends BaseController
                 $row->email_responsavel,
                 $row->mensagem,
                 ActionCell::edit(
-                    onclick: "editTextoEmailDeApoio('" . url_to('processos_seletivos.textos_emails_de_apoio.edit', $row->id) . "')",
+                    onclick: "editTextoEmailDeApoio('" . url_to('textos_de_emails_de_apoio.edit', $row->id) . "')",
                     title: 'Editar texto de e-mail de apoio'
                 ) .
                 ActionCell::delete(
-                    onclick: "deleteTextoEmailDeApoio('" . url_to('processos_seletivos.textos_emails_de_apoio.delete', $row->id) . "', '$row->nome')",
+                    onclick: "deleteTextoEmailDeApoio('" . url_to('textos_de_emails_de_apoio.delete', $row->id) . "', '$row->nome')",
                     title: 'Excluir texto de e-mail de apoio'
                 ),
             ];

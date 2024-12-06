@@ -41,11 +41,11 @@ class EmailsDeApoio extends BaseController
                 $row->colaborador,
                 $row->tipo_usuario,
                 ActionCell::edit(
-                    onclick: "editEmailDeApoio('" . url_to('processos_seletivos.emails_de_apoio.edit', $row->id) . "')",
+                    onclick: "editEmailDeApoio('" . url_to('emails_de_apoio.edit', $row->id) . "')",
                     title: 'Editar e-mail de apoio'
                 ) .
                 ActionCell::delete(
-                    onclick: "deleteEmailDeApoio('" . url_to('processos_seletivos.emails_de_apoio.delete', $row->id) . "', '$row->email')",
+                    onclick: "deleteEmailDeApoio('" . url_to('emails_de_apoio.delete', $row->id) . "', '$row->email')",
                     title: 'Excluir e-mail de apoio'
                 ),
             ];

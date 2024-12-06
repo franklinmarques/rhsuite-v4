@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Controllers\ProcessosSeletivos;
+namespace App\Controllers\ProcessosSeletivos\ModelosDeTestesOnline;
 
 use App\Cells\ActionCell;
 use App\Controllers\BaseController;
@@ -8,16 +8,20 @@ use App\Entities\RecrutamentoModeloEntity;
 use App\Enums\RecrutamentoModelo\TipoEnum;
 use App\Libraries\DataTables;
 use App\Models\RecrutamentoModeloModel;
+use CodeIgniter\Exceptions\PageNotFoundException;
 use CodeIgniter\HTTP\ResponseInterface;
-use Mpdf\Mpdf;
-use Mpdf\MpdfException;
 
-class ModelosDeTesteOnline extends BaseController
+class ModelosDeTesteObjetivo extends BaseController
 {
-    public function index(): string
+    public function index(int $id): string
     {
-        return view('processos_seletivos/modelos_de_teste_online', [
-            'tipos' => TipoEnum::dropdown(),
+        if (!$modelo = (new RecrutamentoModeloModel)->find($id)) {
+            throw new PageNotFoundException('Modelo de teste não encontrado.');
+        }
+        return view('processos_seletivos/modelos_de_teste_objetivo', [
+            'id_modelo' => $modelo->id,
+            'tipo' => $modelo->tipo,
+            'modelo' => $modelo->nome,
         ]);
     }
 
@@ -104,103 +108,5 @@ class ModelosDeTesteOnline extends BaseController
     public function delete(int $id): ResponseInterface
     {
         return $this->baseDelete(new RecrutamentoModeloModel, $id, 'Modelo de teste excluído com sucesso!');
-    }
-
-    /**
-     * @throws MpdfException
-     */
-    public function print(): string
-    {
-        $id = $this->request->getGet('id');
-        $db = db_connect();
-        $empresa = $db
-            ->table('usuarios')
-            ->select('id, foto, foto_descricao')
-            ->where('id', session('id_empresa'))
-            ->get()
-            ->getRow();
-        $data['teste'] = db_connect()
-            ->table('recrutamento_modelos a')
-            ->select('NULL AS id, a.id AS id_modelo, a.tipo, NULL, NULL', false)
-            ->select('a.aleatorizacao, NULL AS data_envio, a.nome, a.tipo', false)
-            ->select('NULL AS instrucoes, NULL AS minutos_duracao, NULL AS titulo', false)
-            ->join('usuarios b', 'b.id = a.id_empresa')
-            ->where('a.id', $id)
-            ->where('a.id_empresa', session('id_empresa'))
-            ->get()
-            ->getRow();
-        if (empty($data['teste'])) {
-            redirect(url_to('/'));
-        }
-
-        $tipo = $data['teste']->tipo;
-
-        $db->transBegin();
-
-        $qb = $db
-            ->table('recrutamento_perguntas')
-            ->select('id, pergunta, competencia')
-            ->where('id_modelo', $data['teste']->id_modelo);
-        if ($data['teste']->aleatorizacao === 'P' or $data['teste']->aleatorizacao === 'T') {
-            $qb->orderBy('rand()');
-        } else {
-            $qb->orderBy('id', 'asc')
-                ->orderBy('competencia', 'asc');
-        }
-        $perguntas = $qb
-            ->get()
-            ->getResult();
-
-        $total = 0;
-
-        foreach ($perguntas as $pergunta) {
-            $rows = db_connect()
-                ->table('recrutamento_alternativas a')
-                ->select('a.id, a.alternativa, a.peso, NULL AS resposta', false)
-                ->when($tipo == 'C', static function ($query) {
-                    $query->join('recrutamento_perguntas b', 'b.id_modelo = a.id_modelo');
-                }, static function ($query) {
-                    $query->join('recrutamento_perguntas b', 'b.id = a.id_pergunta');
-                })
-                ->where('b.id', $pergunta->id)
-                ->when(in_array($data['teste']->aleatorizacao, ['A', 'T']), static function ($query) {
-                    $query->orderBy('', 'RANDOM');
-                })
-                ->get()
-                ->getResult();
-
-            $respostas = '';
-            foreach ($rows as $row) {
-                $respostas .= '<li><label style="font-weight: normal"> ' . $row->alternativa . '</label></li>';
-            }
-            $pergunta->alternativas = $respostas;
-        }
-
-        if ($tipo == 'E') {
-            $competencia = null;
-            $k = -1;
-            $data['competencias'] = [];
-            foreach ($perguntas as $pergunta) {
-                if ($pergunta->competencia != $competencia) {
-                    $competencia = $pergunta->competencia;
-                    $k++;
-                }
-                $data['competencias'][$k][] = $pergunta;
-            }
-        }
-        $data['empresa'] = $empresa;
-        $data['perguntas'] = $perguntas;
-
-        $data['teste']->total = round($total, 2);
-        $data['tempo_restante'] = $data['teste']->minutos_duracao;
-
-        $view = view('recrutamento_exame_pdf', $data);
-
-        $mpdf = new Mpdf;
-        $mpdf->setTopMargin(24);
-        $mpdf->AddPage('P');
-        $mpdf->writeHTML($view);
-
-        return $mpdf->Output("Modelo de Teste de Seleção - {$data['teste']->nome}.pdf", 'D');
     }
 }

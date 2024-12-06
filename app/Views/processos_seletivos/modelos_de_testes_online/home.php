@@ -1,7 +1,7 @@
 <?php
-/**
- * @var array $tipos
- */
+
+use App\Enums\RecrutamentoModelo\TipoEnum;
+
 ?>
 
 <?= $this->extend('layout/default') ?>
@@ -19,7 +19,7 @@
     <div class="card-body">
         <div class="row-cols-auto mb-3">
             <button id="new_office" class="btn btn-sm btn-primary" onclick="addTeste()"><i
-                        class="fa fa-plus" data-bs-toggle="modal" data-bs-target="#modalTeste"></i> Teste
+                        class="fa fa-plus" data-bs-toggle="modal" data-bs-target="#modalTeste"></i> Modelo
             </button>
         </div>
         <div class="table-responsive">
@@ -44,7 +44,7 @@
     <div class="modal-dialog">
         <div class="modal-content">
             <div class="modal-header">
-                <h4 class="modal-title fw-normal w-100">Adicionar teste</h4>
+                <h4 class="modal-title fw-normal w-100">Novo modelo de teste</h4>
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
             <div class="modal-body">
@@ -56,12 +56,12 @@
                     </div>
                     <div class="col-12 mb-3">
                         <label for="tipo" class="form-label">Tipo</label>
-                        <?= form_dropdown('tipo', $tipos, '', 'id="tipos" class="form-select" required') ?>
+                        <?= form_dropdown('tipo', TipoEnum::dropdown(), '', 'id="tipos" class="form-select" required') ?>
                         <div class="invalid-feedback"></div>
                     </div>
                     <div class="col-12 mb-3">
                         <label for="observacoes" class="form-label">Observações</label>
-                        <textarea class="form-control" name="observacoes" id="observacoes" required></textarea>
+                        <textarea class="form-control" name="observacoes" id="observacoes"></textarea>
                         <div class="invalid-feedback"></div>
                     </div>
                     <div class="col-12 mb-3">
@@ -101,7 +101,7 @@
 
     const tableTestes = new DataTable('#table_testes', {
         ajax: {
-            url: '<?= url_to('processos_seletivos.modelos_de_teste.list') ?>'
+            url: '<?= url_to('modelos_de_testes_online.list') ?>'
         },
         columnDefs: [
             {
@@ -111,7 +111,7 @@
             },
             {
                 type: 'html',
-                className: 'text-nowrap',
+                className: 'mx-auto text-nowrap',
                 targets: -1,
                 orderable: false,
                 searchable: false
@@ -124,7 +124,7 @@
         $('#form_teste')[0].reset();
         clearErrors('#form_teste');
         modalTeste.show();
-        $('#modal_teste .modal-title').text('Novo teste');
+        $('#modal_teste .modal-title').text('Novo modelo de teste');
     };
 
     window.editTeste = (url) => {
@@ -140,7 +140,7 @@
             success: json => {
                 fillForm('#form_teste', json);
                 id_teste = json.id;
-                $('#modal_teste .modal-title').text('Editar teste');
+                $('#modal_teste .modal-title').text('Editar modelo de teste');
                 modalTeste.show();
             }
         });
@@ -152,10 +152,10 @@
         }
         let url, type;
         if (save_method === 'add') {
-            url = '<?= url_to('processos_seletivos.modelos_de_teste.create') ?>'
+            url = '<?= url_to('modelos_de_testes_online.create') ?>'
             type = 'POST';
         } else {
-            url = ('<?= url_to('processos_seletivos.modelos_de_teste.update', 0) ?>').replace('0', id_teste);
+            url = ('<?= url_to('modelos_de_testes_online.update', 0) ?>').replace('0', id_teste);
             type = 'PUT';
         }
         $.ajax({
@@ -185,7 +185,7 @@
     };
 
     window.deleteTeste = (url, label) => {
-        confirmDeletion('Deseja remover o teste "' + label + '"?', () => {
+        confirmDeletion('Deseja remover o modelo de teste "' + label + '"?', () => {
             $.ajax({
                 url: url,
                 type: 'DELETE',
