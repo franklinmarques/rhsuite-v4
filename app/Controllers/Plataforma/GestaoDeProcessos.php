@@ -83,7 +83,7 @@ class GestaoDeProcessos extends BaseController
             'Gestão Processos Seletivos' => [
                 'recrutamento_modelos' => 'Modelos de Testes Online',
                 'requisicao_pessoal_emails' => 'E-mails - De Apoio',
-                'recrutamento_candidatos' => 'Banco de Candidatos',
+                'recrutamento_candidatos' => 'Banco de Home',
                 'requisicao_pessoal' => 'Gerenciar Requisições Pessoal',
                 'requisicao_pessoal_fontes' => 'Gerenciar Fontes/Aprovadores',
             ],
