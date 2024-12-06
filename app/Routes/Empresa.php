@@ -100,14 +100,86 @@ $routes->group('', ['filter' => 'empresa'], static function ($routes) {
 
     // Processos Seletivos
     $routes->group('processos-seletivos', ['namespace' => 'App\Controllers\ProcessosSeletivos'], static function ($routes) {
-        $routes->group('modelos-de-teste', static function ($routes) {
-            $routes->get('/', 'ModelosDeTesteOnline::index', ['as' => 'modelos_de_testes_online']);
-            $routes->post('listar', 'ModelosDeTesteOnline::list', ['as' => 'modelos_de_testes_online.list']);
-            $routes->post('criar', 'ModelosDeTesteOnline::create', ['as' => 'modelos_de_testes_online.create']);
-            $routes->get('editar/(:num)', 'ModelosDeTesteOnline::edit/$1', ['as' => 'modelos_de_testes_online.edit']);
-            $routes->put('atualizar/(:num)', 'ModelosDeTesteOnline::update/$1', ['as' => 'modelos_de_testes_online.update']);
-            $routes->delete('excluir/(:num)', 'ModelosDeTesteOnline::delete/$1', ['as' => 'modelos_de_testes_online.delete']);
+        $routes->group('modelos-de-testes', ['namespace' => 'App\Controllers\ProcessosSeletivos\ModelosDeTestesOnline'], static function ($routes) {
+            $routes->get('/', 'Home::index', ['as' => 'modelos_de_testes_online']);
+            $routes->post('listar', 'Home::list', ['as' => 'modelos_de_testes_online.list']);
+            $routes->post('criar', 'Home::create', ['as' => 'modelos_de_testes_online.create']);
+            $routes->get('editar/(:num)', 'Home::edit/$1', ['as' => 'modelos_de_testes_online.edit']);
+            $routes->put('atualizar/(:num)', 'Home::update/$1', ['as' => 'modelos_de_testes_online.update']);
+            $routes->delete('excluir/(:num)', 'Home::delete/$1', ['as' => 'modelos_de_testes_online.delete']);
+            $routes->get('imprimir/(:num)', 'Home::print/$1', ['as' => 'modelos_de_testes_online.print']);
+            $routes->get('texto-exemplo/(:num)', 'Home::textoExemplo/$1', ['as' => 'modelos_de_testes_online.texto_exemplo']);
+
+            $routes->group('instrucoes', static function ($routes) {
+                $routes->get('(:num)', 'Instrucoes::index/$1', ['as' => 'modelos_de_testes_online_instrucoes']);
+                $routes->post('salvar/(:num)', 'Instrucoes::save/$1', ['as' => 'modelos_de_testes_online_instrucoes.save']);
+            });
+
+            $routes->group('interpretacao-de-texto', static function ($routes) {
+                $routes->get('(:num)', 'Texto::index/$1', ['as' => 'modelos_de_testes_online_texto']);
+                $routes->post('salvar/(:num)', 'Texto::save/$1', ['as' => 'modelos_de_testes_online_texto.save']);
+            });
+
+            $routes->group('eneagrama', static function ($routes) {
+                $routes->get('(:num)', 'Eneagrama::index/$1', ['as' => 'modelos_de_testes_online_eneagrama']);
+                $routes->post('listar-perguntas/(:num)', 'Eneagrama::listPerguntas/$1', ['as' => 'modelos_de_testes_online_eneagrama.list_perguntas']);
+                $routes->post('listar-respostas/(:num)', 'Eneagrama::listRespostas/$1', ['as' => 'modelos_de_testes_online_eneagrama.list_respostas']);
+                $routes->post('criar-pergunta/(:num)', 'Eneagrama::createPergunta/$1', ['as' => 'modelos_de_testes_online_eneagrama.create_pergunta']);
+                $routes->get('editar-pergunta/(:num)', 'Eneagrama::editPergunta/$1', ['as' => 'modelos_de_testes_online_eneagrama.edit_pergunta']);
+                $routes->put('atualizar-pergunta/(:num)', 'Eneagrama::updatePergunta/$1', ['as' => 'modelos_de_testes_online_eneagrama.update_pergunta']);
+                $routes->delete('excluir-pergunta/(:num)', 'Eneagrama::deletePergunta/$1', ['as' => 'modelos_de_testes_online_eneagrama.delete_pergunta']);
+                $routes->get('editar-respostas/(:num)', 'Eneagrama::editRespostas/$1', ['as' => 'modelos_de_testes_online_eneagrama.edit_respostas']);
+                $routes->post('salvar-respostas/(:num)', 'Eneagrama::saveRespostas/$1', ['as' => 'modelos_de_testes_online_eneagrama.save_respostas']);
+            });
+
+            $routes->group('jung', static function ($routes) {
+                $routes->get('(:num)', 'Jung::index/$1', ['as' => 'modelos_de_testes_online_jung']);
+                $routes->post('listar/(:num)', 'Jung::list/$1', ['as' => 'modelos_de_testes_online_jung.list']);
+                $routes->post('criar/(:num)', 'Jung::create/$1', ['as' => 'modelos_de_testes_online_jung.create']);
+                $routes->get('editar/(:num)', 'Jung::edit/$1', ['as' => 'modelos_de_testes_online_jung.edit']);
+                $routes->put('atualizar/(:num)', 'Jung::update/$1', ['as' => 'modelos_de_testes_online_jung.update']);
+                $routes->delete('excluir/(:num)', 'Jung::delete/$1', ['as' => 'modelos_de_testes_online_jung.delete']);
+            });
+
+            $routes->group('estilos-lifo', static function ($routes) {
+                $routes->get('(:num)', 'EstilosLifo::index/$1', ['as' => 'modelos_de_testes_online_lifo']);
+                $routes->post('listar/(:num)', 'EstilosLifo::list/$1', ['as' => 'modelos_de_testes_online_lifo.list']);
+                $routes->post('criar/(:num)', 'EstilosLifo::create/$1', ['as' => 'modelos_de_testes_online_lifo.create']);
+                $routes->get('editar/(:num)', 'EstilosLifo::edit/$1', ['as' => 'modelos_de_testes_online_lifo.edit']);
+                $routes->put('atualizar/(:num)', 'EstilosLifo::update/$1', ['as' => 'modelos_de_testes_online_lifo.update']);
+                $routes->delete('excluir/(:num)', 'EstilosLifo::delete/$1', ['as' => 'modelos_de_testes_online_lifo.delete']);
+            });
+
+            $routes->group('entrevistas', static function ($routes) {
+                $routes->get('(:num)', 'Entrevistas::index/$1', ['as' => 'modelos_de_testes_online_entrevistas']);
+                $routes->post('listar/(:num)', 'Entrevistas::list/$1', ['as' => 'modelos_de_testes_online_entrevistas.list']);
+                $routes->get('nova', 'Entrevistas::new', ['as' => 'modelos_de_testes_online_entrevistas.new']);
+                $routes->post('criar/(:num)', 'Entrevistas::create/$1', ['as' => 'modelos_de_testes_online_entrevistas.create']);
+                $routes->get('editar/(:num)/(:any)', 'Entrevistas::edit/$1/$2', ['as' => 'modelos_de_testes_online_entrevistas.edit']);
+                $routes->get('filtrar-competencias', 'Entrevistas::filtrarCompetencias', ['as' => 'modelos_de_testes_online_entrevistas.competencias']);
+                $routes->put('atualizar/(:num)', 'Entrevistas::update/$1', ['as' => 'modelos_de_testes_online_entrevistas.update']);
+                $routes->delete('excluir/(:num)/(:any)', 'Entrevistas::delete/$1/$2', ['as' => 'modelos_de_testes_online_entrevistas.delete']);
+            });
+
+            $routes->group('preferencias', static function ($routes) {
+                $routes->get('(:num)', 'Preferencias::index/$1', ['as' => 'modelos_de_testes_online_preferencias']);
+                $routes->post('listar/(:num)', 'Preferencias::list/$1', ['as' => 'modelos_de_testes_online_preferencias.list']);
+                $routes->post('criar/(:num)', 'Preferencias::create/$1', ['as' => 'modelos_de_testes_online_preferencias.create']);
+                $routes->get('editar/(:num)', 'Preferencias::edit/$1', ['as' => 'modelos_de_testes_online_preferencias.edit']);
+                $routes->put('atualizar/(:num)', 'Preferencias::update/$1', ['as' => 'modelos_de_testes_online_preferencias.update']);
+                $routes->delete('excluir/(:num)', 'Preferencias::delete/$1', ['as' => 'modelos_de_testes_online_preferencias.delete']);
+            });
+
+            $routes->group('questoes', static function ($routes) {
+                $routes->get('(:num)', 'Questoes::index/$1', ['as' => 'modelos_de_testes_online_questoes']);
+                $routes->post('listar/(:num)', 'Questoes::list/$1', ['as' => 'modelos_de_testes_online_questoes.list']);
+                $routes->post('criar/(:num)', 'Questoes::create/$1', ['as' => 'modelos_de_testes_online_questoes.create']);
+                $routes->get('editar/(:num)', 'Questoes::edit/$1', ['as' => 'modelos_de_testes_online_questoes.edit']);
+                $routes->put('atualizar/(:num)', 'Questoes::update/$1', ['as' => 'modelos_de_testes_online_questoes.update']);
+                $routes->delete('excluir/(:num)', 'Questoes::delete/$1', ['as' => 'modelos_de_testes_online_questoes.delete']);
+            });
         });
+
         $routes->group('emails-de-apoio', static function ($routes) {
             $routes->get('/', 'EmailsDeApoio::index', ['as' => 'emails_de_apoio']);
             $routes->post('listar', 'EmailsDeApoio::list', ['as' => 'emails_de_apoio.list']);
@@ -117,8 +189,24 @@ $routes->group('', ['filter' => 'empresa'], static function ($routes) {
             $routes->delete('excluir/(:num)', 'EmailsDeApoio::delete/$1', ['as' => 'emails_de_apoio.delete']);
         });
 
-        $routes->group('banco-de-candidatos', static function ($routes) {
-            $routes->get('/', 'Candidatos::index', ['as' => 'banco_de_candidatos']);
+        $routes->group('banco-de-candidatos', ['namespace' => 'App\Controllers\ProcessosSeletivos\BancoDeCandidatos'], static function ($routes) {
+            $routes->get('/', 'Home::index', ['as' => 'banco_de_candidatos']);
+            $routes->post('atualizar-filtro', 'Home::getFilter', ['as' => 'banco_de_candidatos.filters']);
+            $routes->post('listar', 'Home::list', ['as' => 'banco_de_candidatos.list']);
+            $routes->post('listar-historico-de-processos/(:num)', 'Home::listHistorico/$1', ['as' => 'banco_de_candidatos.list_historico']);
+            $routes->post('notificar-atualizacao', 'Home::notificarAtualizacao', ['as' => 'banco_de_candidatos.notificar_atualizacao']);
+            $routes->delete('limpar', 'Home::limpar', ['as' => 'banco_de_candidatos.truncate']);
+
+            $routes->group('candidato', static function ($routes) {
+                $routes->get('/', 'Candidato::index', ['as' => 'banco_de_candidatos.new']);
+                $routes->get('consultar-cep', 'Candidato::consultarCep', ['as' => 'banco_de_candidatos.consultar_cep']);
+                $routes->get('atualizar-cidades', 'Candidato::atualizarCidades', ['as' => 'banco_de_candidatos.atualizar_cidades']);
+                $routes->post('/', 'Candidato::create', ['as' => 'banco_de_candidatos.create']);
+                $routes->get('(:num)', 'Candidato::edit/$1', ['as' => 'banco_de_candidatos.edit']);
+                $routes->put('(:num)', 'Candidato::update/$1', ['as' => 'banco_de_candidatos.update']);
+                $routes->post('salvar-senha/(:num)', 'Candidato::saveSenha/$1', ['as' => 'banco_de_candidatos.save_senha']);
+                $routes->delete('(:num)', 'Candidato::delete/$1', ['as' => 'banco_de_candidatos.delete']);
+            });
         });
 
         $routes->group('questoes', static function ($routes) {
@@ -140,7 +228,6 @@ $routes->group('', ['filter' => 'empresa'], static function ($routes) {
             $routes->post('criar', 'GestaoDeVagas::create', ['as' => 'gestao_de_vagas.create']);
             $routes->get('editar/(:num)', 'GestaoDeVagas::edit/$1', ['as' => 'gestao_de_vagas.edit']);
             $routes->get('buscar-funcoes', 'GestaoDeVagas::searchFuncoes', ['as' => 'gestao_de_vagas.search_funcoes']);
-            $routes->get('buscar-cidades', 'GestaoDeVagas::searchCidades', ['as' => 'gestao_de_vagas.search_cidades']);
             $routes->put('atualizar/(:num)', 'GestaoDeVagas::update/$1', ['as' => 'gestao_de_vagas.update']);
             $routes->delete('excluir/(:num)', 'GestaoDeVagas::delete/$1', ['as' => 'gestao_de_vagas.delete']);
         });
