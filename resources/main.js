@@ -9,6 +9,7 @@ import './js/alpine';
 import './js/fortawesome';
 import './js/datatables';
 import './js/ckeditor';
+import './js/recordRTC';
 import './js/cookie';
 import './js/bs-calendar';
 import './js/bootstrap-duallistbox';

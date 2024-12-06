@@ -151,6 +151,8 @@ window.fillForm = (form, json) => {
         } else if (input.is(':checkbox')) {
             if (typeof value === 'boolean') {
                 value = value ? 1 : 0;
+            } else if (value === null) {
+                value = 0;
             }
             input.prop('checked', input.val() === value.toString());
         } else if (typeof value === 'object' && value?.date !== undefined) {
@@ -167,8 +169,11 @@ window.fillForm = (form, json) => {
 
 window.showErrors = (form, event) => {
     if (event.status === 400) {
-        toastDanger(event.responseJSON)
-        // bootbox.alert(event.responseJSON);
+        let error = event.responseJSON?.error;
+        if (error === null || error === undefined) {
+            error = event.responseJSON;
+        }
+        toastDanger(error);
     } else if (event.status === 422) {
         Object.entries(event.responseJSON).forEach(([field, message]) => {
             let param = $(form).find('[name="' + message.replace('.', '').match(/[a-z0-9_]*$/) + '"]');
@@ -177,15 +182,16 @@ window.showErrors = (form, event) => {
                 const paramLabel = $(form).find('label[for="' + paramId + '"]');
                 message = message.replace(/[a-z0-9_]*.$/, '"' + $(paramLabel).text() + '".');
             }
-            const input = $(form).find('[name="' + field + '"]').addClass('is-invalid');
+            const input = $(form).find('[name="' + field + '"]');
+            input.addClass('is-invalid');
             if (input.has('.flatpickr')) {
                 $(input).next('input.input').addClass('is-invalid');
-            } else {
-                $(input).addClass('is-invalid');
             }
-            const id = $(form).find('[name="' + field + '"]').prop('id');
-            const label = $(form).find('label[for="' + id + '"]');
-            $(label).parent().find('div.invalid-feedback').show().text(message.replace(field, '').replace('O campo', 'Este campo').replace(' *', ''));
+            let parent = $(input).parent();
+            if (parent.hasClass('input-group')) {
+                parent = $(input).parent().parent();
+            }
+            parent.find('div.invalid-feedback').show().text(message.replace(field, '').replace('O campo', 'Este campo').replace(' *', ''));
         });
     }
 };
@@ -497,10 +503,15 @@ window.formValidate = form => {
             element.classList.add('is-invalid');
             let currentElement = element;
             if (element.classList.contains('flatpickr')) {
-                currentElement = $(element).prev('input.flatpickr.flatpickr-input')[0];
+                $(element).next('input.input').addClass('is-invalid');
+                // currentElement = $(element).prev('input.flatpickr.flatpickr-input')[0];
             }
-            const label = $(form).find('label[for="' + currentElement.id + '"]');
-            $(label).parent().find('div.invalid-feedback').show().text(element.validationMessage);
+            let parent = $(element).parent();
+            if (parent.hasClass('input-group')) {
+                parent = $(element).parent().parent();
+            }
+            // const label = $(form).find('label[for="' + currentElement.id + '"]');
+            parent.find('div.invalid-feedback').show().text(element.validationMessage);
         }
     });
     return isValid;
