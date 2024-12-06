@@ -71,15 +71,15 @@ abstract class BaseController extends Controller
         return $data;
     }
 
-    protected function baseEdit(Model $model, int|string $id, string $erro = 'Recurso não encontrado.'): ResponseInterface
+    protected function baseEdit(Model $model, int|string $id, string $error = 'Recurso não encontrado.'): ResponseInterface
     {
         if ($data = $model->find($id)) {
             return $this->response->setJSON($data, 'json-unencoded');
         }
         if ($this->request->isAJAX()) {
-            return $this->response->setStatusCode(404)->setJSON($erro);
+            return $this->response->setStatusCode(404)->setJSON(['error' => $error]);
         }
-        throw new PageNotFoundException($erro);
+        throw new PageNotFoundException($error);
     }
 
     protected function baseCreate(Model $model, Entity $entity, string $message = 'Recurso criado com sucesso!'): ResponseInterface
@@ -98,6 +98,9 @@ abstract class BaseController extends Controller
     protected function baseUpdate(Model $model, int|string $id, string $message = 'Recurso atualizado com sucesso!', string $error = 'Recurso não encontrado.'): ResponseInterface
     {
         if (empty($data = $model->find($id))) {
+            if ($this->request->isAJAX()) {
+                return $this->response->setStatusCode(400)->setJSON(['error' => $error]);
+            }
             throw new PageNotFoundException($error);
         }
         $data->syncOriginal()->fill($this->request->getFiles() ? $this->request->getPost() : $this->request->getRawInput());
@@ -113,10 +116,10 @@ abstract class BaseController extends Controller
         }
     }
 
-    protected function baseDelete(Model $model, int|string $id, string $message = 'Recurso excluído com sucesso!'): ResponseInterface
+    protected function baseDelete(Model $model, int|string $id, string $message = 'Recurso excluído com sucesso!', string $error = 'Recurso não encontrado.'): ResponseInterface
     {
         if (!$model->delete($id)) {
-            return $this->response->setStatusCode(400);
+            return $this->response->setStatusCode(400)->setJSON(['error' => $error]);
         }
         if ($model->builder()->db()->affectedRows()) {
             return $this->response->setStatusCode(200)->setJSON(['message' => $message]);
