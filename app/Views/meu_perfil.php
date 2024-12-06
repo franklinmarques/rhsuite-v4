@@ -38,7 +38,8 @@ use App\Enums\Usuario\TipoEnum;
         <div class="mb-3 row">
             <label for="email" class="col-sm-2 col-form-label d-flex justify-content-end">Email&nbsp;</label>
             <div class="col">
-                <input type="email" class="form-control" id="email" name="email" value="<?= $auth->email ?>" required>
+                <input type="email" class="form-control" id="email" name="email" value="<?= $auth->email ?>"
+                       placeholder="Ex.: nome@exemplo.com" required>
                 <div class="invalid-feedback"></div>
             </div>
             <div class="col-auto">

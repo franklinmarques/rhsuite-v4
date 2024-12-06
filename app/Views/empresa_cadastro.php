@@ -47,7 +47,7 @@ use Config\Services;
                     <label for="email" class="col-sm-2 col-form-label d-flex justify-content-end">Email</label>
                     <div class="col">
                         <input type="email" class="form-control" id="email" name="email"
-                               value="<?= esc($empresa->email) ?>" required>
+                               value="<?= esc($empresa->email) ?>" placeholder="Ex.: nome@exemplo.com" required>
                         <div class="invalid-feedback"></div>
                     </div>
                     <div class="col-auto">
@@ -60,7 +60,8 @@ use Config\Services;
                 <div class="mb-3 row">
                     <label for="inputName" class="col-sm-2 col-form-label d-flex justify-content-end">E-mail</label>
                     <div class="col-sm-10">
-                        <input type="email" class="form-control" id="email" name="email" autocomplete="off" required>
+                        <input type="email" class="form-control" id="email" name="email" autocomplete="off"
+                               placeholder="Ex.: nome@exemplo.com" required>
                         <div class="invalid-feedback"></div>
                     </div>
                 </div>

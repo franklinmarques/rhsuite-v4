@@ -39,7 +39,7 @@
                 <div class="input-group mb-3">
                     <span class="input-group-text" id="email-addon"><i class="fa fa-user"></i></span>
                     <div class="form-floating">
-                        <input type="text" name="email" id="email" class="form-control" placeholder="E-mail"
+                        <input type="email" name="email" id="email" class="form-control" placeholder="E-mail"
                                aria-label="E-mail" aria-describedby="email-addon" autocomplete="off">
                         <label for="email">E-mail</label>
                     </div>

@@ -68,7 +68,8 @@
                     <div class="row mb-3">
                         <label for="email" class="col-auto col-form-label text-end">E-mail</label>
                         <div class="col">
-                            <input type="text" name="email" class="form-control" id="email" required>
+                            <input type="email" name="email" class="form-control" id="email"
+                                   placeholder="Ex.: nome@exemplo.com" required>
                             <div class="invalid-feedback"></div>
                         </div>
                     </div>
