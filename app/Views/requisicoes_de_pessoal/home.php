@@ -880,7 +880,7 @@ use App\Enums\Usuario\TipoEnum;
                 return d;
             },
             dataSrc: function (json) {
-                filtro.fillForm(json.dropdowns);
+                filtro.fillForm(json.dropdown);
                 return json.data;
             }
         },

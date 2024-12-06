@@ -20,6 +20,7 @@ use App\Models\EmpresaDepartamentoModel;
 use App\Models\GestaoDeVagaModel;
 use App\Models\RequisicaoDePessoalModel;
 use App\Models\UsuarioModel;
+use CodeIgniter\Database\BaseBuilder;
 use CodeIgniter\Email\Email;
 use CodeIgniter\Exceptions\PageNotFoundException;
 use CodeIgniter\HTTP\ResponseInterface;
@@ -33,7 +34,7 @@ class Home extends BaseController
     {
         $data = $this->getQueryParams();
         $totalFilters = count($data);
-        $data = $this->addRequiredParams($data, ['inicio', 'termino']);
+        $this->addRequiredParams($data, ['inicio', 'termino']);
         $data['modulo'] = match ($modulo) {
             'cd' => ' - Cuidadores',
             'ei' => ' - Educação Inclusiva',
@@ -74,12 +75,10 @@ class Home extends BaseController
         return session('nivel') == NivelAcessoEnum::SELECIONADOR->value;
     }
 
-    public function list(): ResponseInterface
+    protected function getAllQueryBuilderData(): BaseBuilder
     {
-        parse_str($this->request->getPost('filtro'), $post);
-        $nivelUsuario = session('nivel');
         $representante = session('id');
-        $qb = db_connect()
+        return db_connect()
             ->table('requisicoes_pessoal a')
             ->select('a.id, a.numero, a.data_abertura, a.data_fechamento, a.data_cancelamento')
             ->select(JustificativaContratacaoEnum::dbCase('a.justificativa_contratacao'))
@@ -106,8 +105,8 @@ class Home extends BaseController
             ->join('usuarios g', 'g.id = a.requisitante_interno', 'left')
             ->join('empresa_departamentos h', 'h.id = g.id_depto OR h.nome = g.depto', 'left')
             ->where('a.id_empresa', session('id_empresa'))
-            ->when(session('tipo') == TipoEnum::FUNCIONARIO->value, static function ($qb) use ($nivelUsuario, $representante) {
-                if (in_array($nivelUsuario, [NIVEL_ACESSO_COORDENADOR, NIVEL_ACESSO_SUPERVISOR])) {
+            ->when(session('tipo') == TipoEnum::FUNCIONARIO->value, static function ($qb) use ($representante) {
+                if (in_array(session('nivel'), [NIVEL_ACESSO_COORDENADOR, NIVEL_ACESSO_SUPERVISOR])) {
                     $qb->where('a.id_depto', (new UsuarioModel)->select('id_depto')->where('id', $representante));
                 } else {
                     $qb->groupStart()
@@ -116,7 +115,26 @@ class Home extends BaseController
                         ->groupEnd();
                 }
             });
+    }
+
+    protected function setFilters(BaseBuilder $qb): array
+    {
         $qSearch = $qb->get(reset: false)->getResultArray();
+        parse_str($this->request->getPost('filtro'), $post);
+        return [
+            'status' => form_dropdown('', StatusEnum::filter(array_unique(array_column($qSearch, 'status'))), $post['status'] ?? ''),
+            'estagio' => form_dropdown('', EstagioEnum::filter(array_unique(array_column($qSearch, 'estagio'))), $post['estagio'] ?? ''),
+            'municipio' => form_dropdown('', ['' => 'Todos'] + array_column($qSearch, 'municipio', 'municipio'), $post['municipio'] ?? ''),
+            'departamento' => form_dropdown('', ['' => 'Todos'] + array_column($qSearch, 'departamento', 'departamento'), $post['departamento'] ?? ''),
+            'cargo' => form_dropdown('', ['' => 'Todos'] + array_column($qSearch, 'cargo', 'cargo'), $post['cargo'] ?? ''),
+        ];
+    }
+
+    public function list(): ResponseInterface
+    {
+        $qb = $this->getAllQueryBuilderData();
+        $dropdown = $this->setFilters($qb);
+        parse_str($this->request->getPost('filtro'), $post);
         $sql = $qb
             ->when($post['status'] ?? null, static function ($qb, $status) {
                 $statusValues = [];
@@ -227,13 +245,7 @@ class Home extends BaseController
             ];
         }
         $output->data = $data;
-        $output->dropdowns = [
-            'status' => form_dropdown('', StatusEnum::filter(array_unique(array_column($qSearch, 'status'))), $post['status'] ?? ''),
-            'estagio' => form_dropdown('', EstagioEnum::filter(array_unique(array_column($qSearch, 'estagio'))), $post['estagio'] ?? ''),
-            'municipio' => form_dropdown('', ['' => 'Todos'] + array_column($qSearch, 'municipio', 'municipio'), $post['municipio'] ?? ''),
-            'departamento' => form_dropdown('', ['' => 'Todos'] + array_column($qSearch, 'departamento', 'departamento'), $post['departamento'] ?? ''),
-            'cargo' => form_dropdown('', ['' => 'Todos'] + array_column($qSearch, 'cargo', 'cargo'), $post['cargo'] ?? ''),
-        ];
+        $output->dropdown = $dropdown;
         return $this->response->setJSON($output);
     }
 
@@ -349,7 +361,18 @@ PIS (2)';
         if ($data->status == StatusEnum::DELETADA->value && !self::getPermissionTipoEmpresa()) {
             return $this->response->setStatusCode(403)->setJSON('Acesso negado para edição.');
         }
-        $dropdown = [
+        $departamentos = (new EmpresaDepartamentoModel)
+            ->where(['id_empresa' => session('id_empresa')])
+            ->orderBy('nome')
+            ->findAll();
+        $departamentos = ['' => 'selecione...'] + array_column($departamentos, 'nome', 'id');
+        $cargos = (new EmpresaCargoModel)
+            ->where(['id_empresa' => session('id_empresa')])
+            ->orderBy('nome')
+            ->findAll();
+        $cargos = ['' => 'selecione...'] + array_column($cargos, 'nome', 'id');
+
+        $data->dropdown = [
             'dropdown_vazia' => ['' => 'selecione...'],
             'requisicoes_confidenciais' => ConfidencialEnum::dropdown(),
             'tipos_vaga' => TipoVagaEnum::dropdown(),
@@ -357,21 +380,9 @@ PIS (2)';
             'estagios' => EstagioEnum::dropdown(),
             'regimes_contratacao' => TipoVinculoEnum::dropdown(),
             'justificativas_contratacao' => JustificativaContratacaoEnum::dropdown(),
-//            'aprovadores' => JustificativaContratacaoEnum::dropdown(),
+            'departamentos' => form_dropdown('', $departamentos, $data->departamento_informacoes),
+            'cargos' => form_dropdown('', $cargos, $data->cargo),
         ];
-        $departamentos = (new EmpresaDepartamentoModel)
-            ->where(['id_empresa' => session('id_empresa')])
-            ->orderBy('nome')
-            ->findAll();
-        $dropdown['departamentos'] = ['' => 'selecione...'] + array_column($departamentos, 'nome', 'id');
-        $cargos = (new EmpresaCargoModel)
-            ->where(['id_empresa' => session('id_empresa')])
-            ->orderBy('nome')
-            ->findAll();
-        $dropdown['cargos'] = ['' => 'selecione...'] + array_column($cargos, 'nome', 'id');
-        $data->dropdown = array_map(function ($row, $key) use ($data) {
-            return form_dropdown('', $row, $data->$key);
-        }, $dropdown, array_keys($data));
         return $this->response->setJSON($data);
     }
 
