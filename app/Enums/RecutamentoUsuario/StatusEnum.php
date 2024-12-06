@@ -2,8 +2,12 @@
 
 namespace App\Enums\RecutamentoUsuario;
 
+use App\Enums\EnumLabelsTrait;
+
 enum StatusEnum: string
 {
+    use EnumLabelsTrait;
+
     case ATIVO = 'A';
     case EXCLUIDO = 'E';
     case FORMACAO_ACADEMICA_PENDENTE = 'F';

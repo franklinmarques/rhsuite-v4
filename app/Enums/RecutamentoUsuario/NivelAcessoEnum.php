@@ -2,8 +2,12 @@
 
 namespace App\Enums\RecutamentoUsuario;
 
+use App\Enums\EnumLabelsTrait;
+
 enum NivelAcessoEnum: string
 {
+    use EnumLabelsTrait;
+
     case CANDIDATO_INTERNO = 'C';
     case CANDIDATO_EXTERNO = 'E';
 

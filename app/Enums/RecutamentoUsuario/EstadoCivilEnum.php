@@ -2,8 +2,12 @@
 
 namespace App\Enums\RecutamentoUsuario;
 
+use App\Enums\EnumLabelsTrait;
+
 enum EstadoCivilEnum: int
 {
+    use EnumLabelsTrait;
+
     case SOLTEIRO = 1;
     case CASADO = 2;
     case DESQUITADO = 3;

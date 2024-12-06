@@ -4,6 +4,8 @@ namespace App\Enums;
 
 enum GeneroEnum: string
 {
+    use EnumLabelsTrait;
+
     case MASCULINO = 'M';
     case FEMININO = 'F';
 
