@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Controllers\ProcessosSeletivos\BancoDeCandidatos;
+namespace App\Controllers\ProcessosSeletivos\BancoDeCandidatos\Candidato;
 
 use App\Controllers\BaseController;
 use App\Entities\RecrutamentoUsuarioEntity;
@@ -8,13 +8,12 @@ use App\Libraries\Auth;
 use App\Models\DeficienciaModel;
 use App\Models\EscolaridadeModel;
 use App\Models\EstadoModel;
-use App\Models\MunicipioModel;
 use App\Models\RecrutamentoUsuarioModel;
 use App\Models\RequisicaoDePessoalFonteModel;
 use CodeIgniter\HTTP\ResponseInterface;
 use ReflectionException;
 
-class Candidato extends BaseController
+class Home extends BaseController
 {
     public function index(): string
     {
@@ -23,28 +22,39 @@ class Candidato extends BaseController
         $candidato->cidade = CIDADE_DEFAULT;
         $candidato->escolaridade = 4;
         $candidato->deficiencia = 0;
+        return view('processos_seletivos/banco_de_candidatos/candidato', $this->getData($candidato));
+    }
+
+    public function edit(int $id): string
+    {
+        if (!$candidato = (new RecrutamentoUsuarioModel)->find($id)) {
+            $this->response->setStatusCode(ResponseInterface::HTTP_BAD_REQUEST);
+            return view('errors/html/error_400', ['message' => 'Candidato(a) não encontrado(a)']);
+        }
+        $data = $this->getData($candidato) + FormacaoAcademica::index($id);
+        $data['historicosProfissionais'] = HistoricoProfissional::index($id);
+        $data['objetivosProfissionais'] = ObjetivosProfissionais::index($id);
+
+        return view('processos_seletivos/banco_de_candidatos/candidato', $data);
+    }
+
+    private function getData(RecrutamentoUsuarioEntity $candidato): array
+    {
         $estados = (new EstadoModel)->orderBy('uf')->findAll();
-        $cidades = (new MunicipioModel)->where('cod_uf', ESTADO_DEFAULT)
-            ->orderBy('municipio')->findAll();
         $escolaridades = (new EscolaridadeModel)->orderBy('id')->findAll();
         $deficiencias = (new DeficienciaModel)->orderBy('id')->findAll();
         $fontesDeContratacao = (new RequisicaoDePessoalFonteModel)
             ->select('nome')
             ->where('id_empresa', session('id_empresa'))
             ->orderBy('nome')->findAll();
-        return view('processos_seletivos/banco_de_candidatos/candidato', [
+        return [
             'candidato' => $candidato,
             'estados' => ['' => '--'] + array_column($estados, 'uf', 'cod_uf'),
-            'cidades' => $this->getCidades(ESTADO_DEFAULT),
+            'cidades' => $this->getCidades($candidato->estado),
             'escolaridades' => ['' => 'selecione...'] + array_column($escolaridades, 'nome', 'id'),
             'deficiencias' => ['' => 'selecione...'] + array_column($deficiencias, 'tipo', 'id'),
-            'fontesDeContratacao' => ['' => 'selecione...'] + array_column($fontesDeContratacao, 'nome', 'nome'),
-        ]);
-    }
-
-    public function edit(int $id): string
-    {
-        return view('processos_seletivos/banco_de_candidatos/candidato');
+            'fontesDeContratacao' => ['' => 'selecione...'] + array_column($fontesDeContratacao, 'nome', 'nome')
+        ];
     }
 
     public function consultarCep()

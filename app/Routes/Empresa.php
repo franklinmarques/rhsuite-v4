@@ -194,18 +194,32 @@ $routes->group('', ['filter' => 'empresa'], static function ($routes) {
             $routes->post('atualizar-filtro', 'Home::getFilter', ['as' => 'banco_de_candidatos.filters']);
             $routes->post('listar', 'Home::list', ['as' => 'banco_de_candidatos.list']);
             $routes->post('listar-historico-de-processos/(:num)', 'Home::listHistorico/$1', ['as' => 'banco_de_candidatos.list_historico']);
+            $routes->delete('(:num)', 'Home::delete/$1', ['as' => 'banco_de_candidatos.delete']);
             $routes->post('notificar-atualizacao', 'Home::notificarAtualizacao', ['as' => 'banco_de_candidatos.notificar_atualizacao']);
             $routes->delete('limpar', 'Home::limpar', ['as' => 'banco_de_candidatos.truncate']);
 
-            $routes->group('candidato', static function ($routes) {
-                $routes->get('/', 'Candidato::index', ['as' => 'banco_de_candidatos.new']);
-                $routes->get('consultar-cep', 'Candidato::consultarCep', ['as' => 'banco_de_candidatos.consultar_cep']);
-                $routes->get('atualizar-cidades', 'Candidato::atualizarCidades', ['as' => 'banco_de_candidatos.atualizar_cidades']);
-                $routes->post('/', 'Candidato::create', ['as' => 'banco_de_candidatos.create']);
-                $routes->get('(:num)', 'Candidato::edit/$1', ['as' => 'banco_de_candidatos.edit']);
-                $routes->put('(:num)', 'Candidato::update/$1', ['as' => 'banco_de_candidatos.update']);
-                $routes->post('salvar-senha/(:num)', 'Candidato::saveSenha/$1', ['as' => 'banco_de_candidatos.save_senha']);
-                $routes->delete('(:num)', 'Candidato::delete/$1', ['as' => 'banco_de_candidatos.delete']);
+            $routes->group('candidato', ['namespace' => 'App\Controllers\ProcessosSeletivos\BancoDeCandidatos\Candidato'], static function ($routes) {
+                $routes->get('/', 'Home::index', ['as' => 'banco_de_candidatos.new']);
+                $routes->post('/', 'Home::create', ['as' => 'banco_de_candidatos.create']);
+                $routes->get('(:num)', 'Home::edit/$1', ['as' => 'banco_de_candidatos.edit']);
+                $routes->put('(:num)', 'Home::update/$1', ['as' => 'banco_de_candidatos.update']);
+                $routes->get('consultar-cep', 'Home::consultarCep', ['as' => 'banco_de_candidatos.consultar_cep']);
+                $routes->get('atualizar-cidades', 'Home::atualizarCidades', ['as' => 'banco_de_candidatos.atualizar_cidades']);
+                $routes->post('salvar-senha/(:num)', 'Home::saveSenha/$1', ['as' => 'banco_de_candidatos.save_senha']);
+
+                $routes->post('salvar-formacao-academica/(:num)', 'FormacaoAcademica::save/$1', ['as' => 'banco_de_candidatos.save_formacao']);
+
+                $routes->post('salvar-historico-profissional/(:num)', 'HistoricoProfissional::save/$1', ['as' => 'banco_de_candidatos.save_historico']);
+                $routes->delete('excluir-historico-profissional/(:num)', 'HistoricoProfissional::delete/$1', ['as' => 'banco_de_candidatos.delete_historico']);
+
+                $routes->post('salvar-objetivos-profissionais/(:num)', 'ObjetivosProfissionais::save/$1', ['as' => 'banco_de_candidatos.save_objetivos']);
+
+                $routes->post('listar-documentos/(:num)', 'Documentos::listDocumentos/$1', ['as' => 'banco_de_candidatos.list_documentos']);
+                $routes->get('editar-documento/(:num)', 'Documentos::editDocumento/$1', ['as' => 'banco_de_candidatos.edit_documento']);
+                $routes->get('visualizar-documento/(:num)', 'Documentos::showDocumento/$1', ['as' => 'banco_de_candidatos.show_documento']);
+                $routes->post('criar-documento/(:num)', 'Documentos::createDocumento/$1', ['as' => 'banco_de_candidatos.create_documento']);
+                $routes->post('atualizar-documento/(:num)', 'Documentos::updateDocumento/$1', ['as' => 'banco_de_candidatos.update_documento']);
+                $routes->delete('excluir-documento/(:num)', 'Documentos::deleteDocumento/$1', ['as' => 'banco_de_candidatos.delete_documento']);
             });
         });
 

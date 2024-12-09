@@ -1,4 +1,7 @@
 <?php
+
+use App\Enums\GeneroEnum;
+
 /**
  * @var array $totalFilters
  * @var int $idade_minima
@@ -11,7 +14,7 @@
 <?= $this->extend('layout/default') ?>
 
 <?= $this->section('content') ?>
-<?= view_cell('BreadcrumbCell', ['active' => 'Banco de Home']) ?>
+<?= view_cell('BreadcrumbCell', ['active' => 'Banco de Candidatos']) ?>
 <div id="alert"></div>
 <section class="card border-secondary">
     <header class="card-header text-bg-default d-flex align-items-center">
@@ -293,8 +296,14 @@
         ]
     });
 
-    window.deleteCandidato = (url, label) => {
-        confirmDeletion('Deseja remover o(a) candidato(a) "' + label + '"?', () => {
+    window.deleteCandidato = (url, label, gender) => {
+        let usuario = 'o(a) candidato(a)';
+        if (gender === '<?= GeneroEnum::MASCULINO->value ?>') {
+            usuario = 'o candidato';
+        } else if (gender === '<?= GeneroEnum::FEMININO->value ?>') {
+            usuario = 'a candidata';
+        }
+        confirmDeletion('Deseja remover ' + usuario + ' "' + label + '"?', () => {
             $.ajax({
                 url: url,
                 type: 'DELETE',

@@ -164,7 +164,7 @@ class Home extends BaseController
                     text: '<i class="fas fa-pencil"></i>',
                 ) .
                 ActionCell::delete(
-                    onclick: "deleteCandidato('" . url_to('banco_de_candidatos.delete', $row->id) . "', $row->id)",
+                    onclick: "deleteCandidato('" . url_to('banco_de_candidatos.delete', $row->id) . "', '$row->nome', '$row->sexo')",
                     title: 'Excluir candidato(a)',
                 ) .
                 ActionCell::call(
