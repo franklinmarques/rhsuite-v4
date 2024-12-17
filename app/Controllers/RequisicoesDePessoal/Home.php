@@ -114,7 +114,8 @@ class Home extends BaseController
                         ->orWhere('a.aprovado_por', $representante)
                         ->groupEnd();
                 }
-            });
+            })
+            ->groupBy('a.id');
     }
 
     protected function setFilters(BaseBuilder $qb): array
