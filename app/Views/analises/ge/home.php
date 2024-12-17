@@ -1,6 +1,6 @@
 <?php
 
-use App\Enums\AnaliseGe\StatusEnum;
+use App\Enums\AnaliseGe\TipoEnum;
 
 ?>
 <?= $this->extend('layout/default') ?>
@@ -65,7 +65,7 @@ use App\Enums\AnaliseGe\StatusEnum;
                     </div>
                     <div class="col mb-3">
                         <label for="tipo" class="form-label">Tipo de análise</label>
-                        <?= form_dropdown('tipo', StatusEnum::dropdown(), '', 'id="tipo" class="form-select" required') ?>
+                        <?= form_dropdown('tipo', TipoEnum::dropdown(), '', 'id="tipo" class="form-select" required') ?>
                         <div class="invalid-feedback"></div>
                     </div>
                     <div class="col mb-3">

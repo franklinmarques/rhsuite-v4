@@ -5,7 +5,7 @@ namespace App\Controllers\Analises\Ge;
 use App\Cells\ActionCell;
 use App\Controllers\BaseController;
 use App\Entities\AnaliseGeEntity;
-use App\Enums\AnaliseGe\StatusEnum;
+use App\Enums\AnaliseGe\TipoEnum;
 use App\Libraries\DataTables;
 use App\Models\AnaliseGeModel;
 use CodeIgniter\HTTP\ResponseInterface;
@@ -22,7 +22,7 @@ class Home extends BaseController
         $sql = (new AnaliseGeModel)
             ->builder()
             ->select('nome, data')
-            ->select(StatusEnum::dbCase('tipo'))
+            ->select(TipoEnum::dbCase('tipo'))
             ->select('id, descricao')
             ->select(["DATE_FORMAT(data, '%d/%m/%Y') AS data_de"], false)
             ->where('id_empresa', session('id_empresa'))
