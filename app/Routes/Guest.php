@@ -35,18 +35,3 @@ $routes->group('vagas', static function ($routes) {
     $routes->post('editar-senha-candidato/(:segment)', 'Vagas::editarSenhaCandidato', ['as' => 'vagas.editar_senha_candidato']);
     $routes->post('candidatar', 'Vagas::list', ['as' => 'vagas.candidatar']);
 });
-
-$routes->group('agenda', ['filter' => 'auth'], static function ($routes) {
-    $routes->get('/', 'Agenda::index', ['as' => 'agenda']);
-    $routes->get('novo', 'Agenda::new', ['as' => 'agenda.novo']);
-    $routes->get('filtrar-usuario', 'Agenda::filtrarUsuario', ['as' => 'agenda.filtrar_usuario']);
-    $routes->post('criar', 'Agenda::create', ['as' => 'agenda.criar']);
-    $routes->post('finalizar/(:num)', 'Agenda::update/$1', ['as' => 'agenda.finalizar']);
-    $routes->post('excluir/(:num)', 'Agenda::delete/$1', ['as' => 'agenda.excluir']);
-});
-
-$routes->group('meu-perfil', ['filter' => 'auth'], static function ($routes) {
-    $routes->get('/', 'MeuPerfil::index', ['as' => 'meu_perfil']);
-    $routes->post('/', 'MeuPerfil::save', ['as' => 'meu_perfil.salvar']);
-    $routes->put('atualizar-senha', 'MeuPerfil::updateSenha', ['as' => 'meu_perfil.atualizar_senha']);
-});

@@ -30,13 +30,8 @@ class Routing extends BaseRouting
      */
     public array $routeFiles = [
         APPPATH . 'Config/Routes.php',
-        APPPATH . 'Routes/Default.php',
-        APPPATH . 'Routes/Administrador.php',
-        APPPATH . 'Routes/Empresa.php',
-//        APPPATH . 'Routes/Candidato.php',
-//        APPPATH . 'Routes/ClienteEad.php',
-//        APPPATH . 'Routes/Funcionario.php',
-//        APPPATH . 'Routes/Recrutamento.php',
+        APPPATH . 'Routes/Guest.php',
+        APPPATH . 'Routes/User.php',
         APPPATH . 'Routes/Error.php',
     ];
 

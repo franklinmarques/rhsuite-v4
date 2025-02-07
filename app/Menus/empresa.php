@@ -17,7 +17,7 @@ return [
         'children' => [
             [
                 'title' => 'Scheduler - Atividades',
-                'route' => 'scheduler_de_atividades',
+                'route' => 'scheduler',
             ],
             [
                 'title' => 'Gestão de Processos',
@@ -266,7 +266,7 @@ return [
                 'route' => 'facilities_itens_de_vistoria_manutencao',
             ],
             [
-                'title' => 'Cadastro Estrutural',
+                'title' => 'Home Estrutural',
                 'route' => 'facilities_cadastro_estrutural',
             ],
             [
