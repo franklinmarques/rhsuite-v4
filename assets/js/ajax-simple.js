@@ -7,7 +7,7 @@ $(function() {
             if ($(this).val() === '') {
                 $(this).css('border-color', '#fe7b80');
                 if (!is_focus) {
-                    $(this).focus();
+                    $(this).trigger('focus');
                     is_focus = 1;
                 }
                 erro = 1;
@@ -35,7 +35,7 @@ $(function() {
                     aviso.html('<div class="alert alert-info">Carregando...</div>');
                 }
             },
-            error: function (jqXHR, textStatus, errorThrown) {
+            error: function (jqXHR) {
                 if (jqXHR.status === 500) {
                     aviso.html('<div class="alert alert-danger">Erro interno do servidor</div>').fadeIn('slow');
                 } else {

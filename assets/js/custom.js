@@ -217,15 +217,13 @@ $('#modal_login form').on('submit', function (e) {
 window.modalEdit = (form, url, data = {}) => {
     return new Promise((resolve, reject) => {
         $.ajax({
-            url: url, type: 'GET', dataType: 'json', data: data, beforeSend: (jqXHR, settings) => {
+            url: url, type: 'GET', dataType: 'json', data: data, beforeSend: () => {
             }, success: (data, textStatus, jqXHR) => {
                 resolve(data, textStatus, jqXHR);
                 fillForm(form, data);
             }, error: (jqXHR, textStatus, errorThrown) => {
                 reject(jqXHR, textStatus, errorThrown);
                 ajaxError(jqXHR, textStatus, errorThrown);
-            }, complete: (jqXHR, textStatus) => {
-
             }
         })
     });
@@ -501,16 +499,13 @@ window.formValidate = form => {
             // } else {
             // }
             element.classList.add('is-invalid');
-            let currentElement = element;
             if (element.classList.contains('flatpickr')) {
                 $(element).next('input.input').addClass('is-invalid');
-                // currentElement = $(element).prev('input.flatpickr.flatpickr-input')[0];
             }
             let parent = $(element).parent();
             if (parent.hasClass('input-group')) {
                 parent = $(element).parent().parent();
             }
-            // const label = $(form).find('label[for="' + currentElement.id + '"]');
             parent.find('div.invalid-feedback').show().text(element.validationMessage);
         }
     });

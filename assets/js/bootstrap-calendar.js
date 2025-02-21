@@ -177,11 +177,11 @@
             this.drawDays();
         };
 
-        Calendar.prototype.setCookie = function (name, expiredays) {
+        Calendar.prototype.setCookie = function (name, expireDays) {
             let expires;
-            if (expiredays) {
+            if (expireDays) {
                 const date = new Date();
-                date.setTime(date.getTime() + (expiredays * 24 * 60 * 60 * 1000));
+                date.setTime(date.getTime() + (expireDays * 24 * 60 * 60 * 1000));
                 expires = "; expires=" + date.toGMTString();
             } else {
                 expires = "";
@@ -285,11 +285,11 @@
 
     }, false);
 
-    window.finalizarEvento = id => {
+    window.finalizarEvento = () => {
         console.log('A função "finalizarEvento" precisa ser sobrescrita.')
     };
 
-    window.excluirEvento = id => {
+    window.excluirEvento = () => {
         console.log('A função "excluirEvento" precisa ser sobrescrita.')
     };
 

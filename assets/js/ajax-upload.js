@@ -6,7 +6,7 @@ $(function () {
             if ($(this).val() === '') {
                 $(this).css('border-color', '#fe7b80');
                 if (!is_focus) {
-                    $(this).focus();
+                    $(this).trigger('focus');
                     is_focus = 1;
                 }
                 erro = 1;
@@ -21,10 +21,10 @@ $(function () {
 
         let aviso = $('#' + $(this).data('aviso'));
 
-        let formaction = this.ownerDocument.activeElement.attributes.formaction;
+        let formAction = this.ownerDocument.activeElement.attributes.formaction;
 
         let options = {
-            url: (formaction !== undefined && formaction.value !== undefined) ? formaction.value : this.action,
+            url: (formAction !== undefined && formAction.value !== undefined) ? formAction.value : this.action,
             dataType: 'json',
             beforeSend: function () {
                 aviso.html('<div class="alert alert-info">Carregando...</div>').hide().fadeIn('slow');

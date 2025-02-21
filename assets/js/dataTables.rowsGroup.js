@@ -15,7 +15,7 @@
  * License      MIT - http://datatables.net/license/mit
  *
  * This feature plug-in for DataTables automatically merges columns cells
- * based on it's values equality. It supports multi-column row grouping
+ * based on its values equality. It supports multi-column row grouping
  * in according to the requested order with dependency from each previous
  * requested columns. Now it supports ordering and searching.
  * Please see the example.html for details.
@@ -61,7 +61,7 @@
         this.order = []
 
         const self = this;
-        dt.on('order.dt', function (e, settings) {
+        dt.on('order.dt', function () {
             if (!self.orderOverrideNow) {
                 self.orderOverrideNow = true;
                 self._updateOrderAndDraw()
@@ -70,32 +70,32 @@
             }
         })
 
-        dt.on('preDraw.dt', function (e, settings) {
+        dt.on('preDraw.dt', function () {
             if (self.mergeCellsNeeded) {
                 self.mergeCellsNeeded = false;
                 self._mergeCells()
             }
         })
 
-        dt.on('column-visibility.dt', function (e, settings) {
+        dt.on('column-visibility.dt', function () {
             self.mergeCellsNeeded = true;
         })
 
-        dt.on('search.dt', function (e, settings) {
+        dt.on('search.dt', function () {
             // This might to increase the time to redraw while searching on tables
             //   with huge shown columns
             self.mergeCellsNeeded = true;
         })
 
-        dt.on('page.dt', function (e, settings) {
+        dt.on('page.dt', function () {
             self.mergeCellsNeeded = true;
         })
 
-        dt.on('length.dt', function (e, settings) {
+        dt.on('length.dt', function () {
             self.mergeCellsNeeded = true;
         })
 
-        dt.on('xhr.dt', function (e, settings) {
+        dt.on('xhr.dt', function () {
             self.mergeCellsNeeded = true;
         })
 
@@ -240,6 +240,7 @@
 
         const api = new $.fn.dataTable.Api(settings);
 
+        let options;
         if (settings.oInit.rowsGroup ||
             $.fn.dataTable.defaults.rowsGroup) {
             options = settings.oInit.rowsGroup ?
