@@ -10,7 +10,7 @@ use App\Libraries\DataTables;
 use App\Models\AnaliseIfeAmbienteModel;
 use CodeIgniter\HTTP\ResponseInterface;
 
-class PontosFortesXPontosFracos extends BaseController
+class Ambientes extends BaseController
 {
     public function index(int $idAnalise): string
     {
@@ -18,7 +18,7 @@ class PontosFortesXPontosFracos extends BaseController
             $this->response->setStatusCode(ResponseInterface::HTTP_BAD_REQUEST);
             return view('errors/html/error_400', ['message' => 'Análise IFE de origem não encontrada.']);
         }
-        return view('analises/ife/pontos_fortes_x_pontos_fracos', [
+        return view('analises/ife/ambientes', [
             'idAnalise' => $idAnalise,
             'nomeAnalise' => $data->analise_ife->nome,
         ]);

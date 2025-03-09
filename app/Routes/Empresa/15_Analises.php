@@ -22,12 +22,12 @@ $routes->group('analises', static function ($routes) {
         });
 
         $routes->group('ambientes', static function ($routes) {
-            $routes->get('(:num)', 'PontosFortesXPontosFracos::index/$1', ['as' => 'analises_ife.ambientes']);
-            $routes->post('listar/(:num)', 'PontosFortesXPontosFracos::list/$1', ['as' => 'analises_ife.ambientes.list']);
-            $routes->post('criar', 'PontosFortesXPontosFracos::create', ['as' => 'analises_ife.ambientes.create']);
-            $routes->get('editar/(:num)', 'PontosFortesXPontosFracos::edit/$1', ['as' => 'analises_ife.ambientes.edit']);
-            $routes->put('atualizar/(:num)', 'PontosFortesXPontosFracos::update/$1', ['as' => 'analises_ife.ambientes.update']);
-            $routes->delete('excluir/(:num)', 'PontosFortesXPontosFracos::delete/$1', ['as' => 'analises_ife.ambientes.delete']);
+            $routes->get('(:num)', 'Ambientes::index/$1', ['as' => 'analises_ife.ambientes']);
+            $routes->post('listar/(:num)', 'Ambientes::list/$1', ['as' => 'analises_ife.ambientes.list']);
+            $routes->post('criar', 'Ambientes::create', ['as' => 'analises_ife.ambientes.create']);
+            $routes->get('editar/(:num)', 'Ambientes::edit/$1', ['as' => 'analises_ife.ambientes.edit']);
+            $routes->put('atualizar/(:num)', 'Ambientes::update/$1', ['as' => 'analises_ife.ambientes.update']);
+            $routes->delete('excluir/(:num)', 'Ambientes::delete/$1', ['as' => 'analises_ife.ambientes.delete']);
         });
     });
 

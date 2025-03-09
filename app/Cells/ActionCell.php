@@ -185,6 +185,9 @@ class ActionCell
             'print' => '<i class="fa fa-print"></i> ',
             default => '',
         };
+        if (strlen($icon) && strlen($text)) {
+            $btn .= ' text-nowrap';
+        }
         $onclick = $disabled ? 'disabled' : 'onclick="' . $onclick . '"';
         return '<button class="btn ' . $btn . ' px-1 py-0" ' . $onclick . ' title="' . $title . '">' . $icon . $text . '</button> ';
     }

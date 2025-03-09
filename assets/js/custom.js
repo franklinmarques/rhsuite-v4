@@ -84,7 +84,99 @@ if (document.documentElement.scrollTop < 80) {
 
 // AJAX OPERATIONS
 
+window.ajaxAdd = (url = '', form = '', callback) => {
+    $.ajax({
+        url: url,
+        type: 'GET',
+        dataType: 'json',
+        beforeSend: () => {
+            document.querySelector(form).reset();
+            clearErrors(form);
+        },
+        success: json => {
+            callback(json);
+        },
+        error: event => {
+            showErrors(form, event);
+        }
+    });
+};
+
+window.ajaxEdit = (url = '', form = '', callback) => {
+    $.ajax({
+        url: url,
+        type: 'GET',
+        dataType: 'json',
+        beforeSend: () => {
+            document.querySelector(form).reset();
+            clearErrors(form);
+        },
+        success: json => {
+            fillForm(form, json);
+            callback(json);
+        },
+        error: event => {
+            showErrors(form, event);
+        }
+    });
+};
+
+window.ajaxSave = (url = '', form = '', type = 'POST', callback) => {
+    if (!formValidate(form)) {
+        return false;
+    }
+    const formElement = document.querySelector(form).enctype;
+    const settings = {
+        url: url,
+        type: type,
+        data: $(form).serialize(),
+        dataType: 'json'
+    };
+    if (formElement.enctype === 'multipart/form-data') {
+        Object.assign(settings, {
+            type: 'POST',
+            data: new FormData(formElement),
+            enctype: 'multipart/form-data',
+            processData: false,
+            contentType: false,
+            cache: false,
+        });
+    }
+    $.ajax(Object.assign(settings, {
+        beforeSend: () => {
+            clearErrors(form);
+        },
+        success: (json, textStatus) => {
+            if (textStatus === 'nocontent') {
+                toastInfo('Não há alterações a serem salvas.');
+            } else {
+                toastSuccess(json?.message);
+                callback();
+            }
+        },
+        error: event => {
+            showErrors(form, event);
+        }
+    }));
+};
+
+window.ajaxDelete = (url = '', message = '', callback) => {
+    confirmDeletion(message, () => {
+        $.ajax({
+            url: url,
+            type: 'DELETE',
+            dataType: 'json',
+            success: json => {
+                toastSuccess(json?.message);
+                callback();
+            }
+        });
+    });
+};
+
 let guardedAjaxRequest;
+
+// LOAD SCREEN
 
 $(document).on("ajaxSend", function () {
     $("#loading").show();

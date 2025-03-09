@@ -18,9 +18,9 @@
         </div>
         <div class="table-responsive">
             <table id="table_cargos_funcoes"
-                   class="table align-middle table-striped table-bordered table-sm mt-3 w-100">
+                   class="table align-middle table-bordered table-sm mt-3 w-100">
                 <thead>
-                <tr class="table-secondary">
+                <tr class="table-secondary" data-dt-order="disable">
                     <th class="text-center" colspan="3">Cargo</th>
                     <th class="text-center" colspan="3">Função</th>
                 </tr>

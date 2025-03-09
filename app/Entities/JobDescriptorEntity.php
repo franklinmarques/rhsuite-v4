@@ -6,6 +6,7 @@ use App\Entities\Relations\EmpresaCargoTrait;
 use App\Entities\Relations\EmpresaFuncaoTrait;
 use App\Entities\Relations\UsuarioEmpresaTrait;
 use App\Libraries\Entity;
+use App\Models\JobDescriptorRespondenteModel;
 use CodeIgniter\I18n\Time;
 
 /**
@@ -49,14 +50,16 @@ use CodeIgniter\I18n\Time;
  * @property int|null $versao_homologada
  * @property Time|null $created_at
  * @property Time|null $updated_at
+ *
+ * @property-read JobDescriptorRespondenteEntity[] $respondentes
  */
 class JobDescriptorEntity extends Entity
 {
     use EmpresaCargoTrait, EmpresaFuncaoTrait, UsuarioEmpresaTrait;
 
     protected $datamap = [];
-    protected $dates   = ['created_at', 'updated_at'];
-    protected $casts   = [
+    protected $dates = ['created_at', 'updated_at'];
+    protected $casts = [
         'id' => 'int',
         'id_empresa' => 'int',
         'id_cargo' => 'int',
@@ -96,4 +99,9 @@ class JobDescriptorEntity extends Entity
         'id_versao_anterior' => '?int',
         'versao_homologada' => '?int-bool',
     ];
+
+    public function getRespondentes(): array
+    {
+        return (new JobDescriptorRespondenteModel)->where('id_descritor', $this->id)->findAll();
+    }
 }

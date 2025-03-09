@@ -18,9 +18,9 @@
         </div>
         <div class="table-responsive">
             <table id="table_departamentos_areas_setores"
-                   class="table align-middle table-striped table-bordered table-sm mt-3 w-100">
+                   class="table align-middle table-bordered table-sm mt-3 w-100">
                 <thead>
-                <tr class="table-secondary">
+                <tr class="table-secondary" data-dt-order="disable">
                     <th class="text-center" colspan="2">Departamento</th>
                     <th class="text-center" colspan="2">Área</th>
                     <th class="text-center" colspan="2">Setor</th>
@@ -34,7 +34,7 @@
                     <th scope="col" class="text-center">Ações</th>
                 </tr>
                 </thead>
-                <tbody class="table-group-divider"></tbody>
+                <tbody class="table-group-divider align-top"></tbody>
             </table>
         </div>
     </div>

@@ -57,15 +57,15 @@ class Scheduler extends BaseController
                 $row->envolvidos,
                 $row->observacoes,
                 ActionCell::edit(
-                    onclick: "editAtividade('" . url_to('scheduler_de_atividades.edit', $row->id) . "')",
+                    onclick: "editAtividade('" . url_to('scheduler.edit', $row->id) . "')",
                     title: 'Editar atividade'
                 ) .
                 ActionCell::delete(
-                    onclick: "deleteAtividade('" . url_to('scheduler_de_atividades.delete', $row->id) . "', '$row->id')",
+                    onclick: "deleteAtividade('" . url_to('scheduler.delete', $row->id) . "', '$row->id')",
                     title: 'Excluir atividade'
                 ) .
                 ActionCell::call(
-                    onclick: "visualizarDocumentos('" . url_to('scheduler_de_atividades.show_documents', $row->id) . "')",
+                    onclick: "visualizarDocumentos('" . url_to('scheduler.show_documents', $row->id) . "')",
                     title: 'Ver documentos',
                     text: 'Documentos',
                     disabled: !($row->documento_1 or $row->documento_2 or $row->documento_3)

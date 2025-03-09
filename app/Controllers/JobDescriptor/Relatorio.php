@@ -6,7 +6,7 @@ use App\Controllers\BaseController;
 
 class Relatorio extends BaseController
 {
-    public function index(): string
+    public function index(int $id): string
     {
         return view('job_descriptor/relatorio');
     }

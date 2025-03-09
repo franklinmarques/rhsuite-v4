@@ -1,6 +1,7 @@
 import DataTable from 'datatables.net-bs5';
 import DataTablesLanguage from 'datatables.net-plugins/i18n/pt-BR.json';
-import 'datatables-rowsgroup-kaihei777/dataTables.rowsGroup';
+// import 'datatables-rowsgroup-kaihei777/dataTables.rowsGroup';
+import './dataTables.rowsGroup';
 
 window.DataTable = DataTable;
 window.dataTable = DataTable;

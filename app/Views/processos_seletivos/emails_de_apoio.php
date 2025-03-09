@@ -28,7 +28,7 @@
             <table id="table_emails_de_apoio"
                    class="table align-middle table-striped table-sm mt-3 w-100">
                 <thead>
-                <tr class="table-secondary">
+                <tr class="table-secondary" data-dt-order="disable">
                     <th class="text-center" colspan="2">E-mail de apoio</th>
                     <th class="text-center" colspan="2">Colaborador(a)</th>
                     <th class="text-center" rowspan="2" scope="col">Ações</th>

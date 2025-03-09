@@ -15,7 +15,7 @@
  * License      MIT - http://datatables.net/license/mit
  *
  * This feature plug-in for DataTables automatically merges columns cells
- * based on its values equality. It supports multi-column row grouping
+ * based on it's values equality. It supports multi-column row grouping
  * in according to the requested order with dependency from each previous
  * requested columns. Now it supports ordering and searching.
  * Please see the example.html for details.
@@ -40,13 +40,13 @@
 
 (function ($) {
 
-    let ShowedDataSelectorModifier = {
+    const ShowedDataSelectorModifier = {
         order: 'current',
         page: 'current',
         search: 'applied',
-    }
+    };
 
-    let GroupedColumnsOrderDir = 'asc';
+    const GroupedColumnsOrderDir = 'asc';
 
 
     /*
@@ -61,45 +61,47 @@
         this.order = []
 
         const self = this;
-        dt.on('order.dt', function () {
+
+        dt.on('order.dt', function (e, settings) {
             if (!self.orderOverrideNow) {
                 self.orderOverrideNow = true;
-                self._updateOrderAndDraw()
+                self._updateOrder()
             } else {
                 self.orderOverrideNow = false;
             }
         })
 
-        dt.on('preDraw.dt', function () {
+        dt.on('draw.dt', function (e, settings) {
             if (self.mergeCellsNeeded) {
                 self.mergeCellsNeeded = false;
                 self._mergeCells()
             }
         })
 
-        dt.on('column-visibility.dt', function () {
+        dt.on('column-visibility.dt', function (e, settings) {
             self.mergeCellsNeeded = true;
         })
 
-        dt.on('search.dt', function () {
+        dt.on('search.dt', function (e, settings) {
             // This might to increase the time to redraw while searching on tables
             //   with huge shown columns
             self.mergeCellsNeeded = true;
         })
 
-        dt.on('page.dt', function () {
+        dt.on('page.dt', function (e, settings) {
             self.mergeCellsNeeded = true;
         })
 
-        dt.on('length.dt', function () {
+        dt.on('length.dt', function (e, settings) {
             self.mergeCellsNeeded = true;
         })
 
-        dt.on('xhr.dt', function () {
+        dt.on('xhr.dt', function (e, settings) {
             self.mergeCellsNeeded = true;
         })
 
-        this._updateOrderAndDraw();
+        this._updateOrder();
+        this._mergeCells();
 
         /* Events sequence while Add row (also through Editor)
          * addRow() function
@@ -184,7 +186,7 @@
         //    (selector-modifier = {order: 'current', page: 'current', search: 'applied'}) index
         _mergeColumn: function (iStartRow, iFinishRow, columnsIndexes) {
             const columnsIndexesCopy = columnsIndexes.slice();
-            let currentColumn = columnsIndexesCopy.shift()
+            let currentColumn = columnsIndexesCopy.shift();
             currentColumn = this.table.column(currentColumn, ShowedDataSelectorModifier)
 
             const columnNodes = currentColumn.nodes();
@@ -217,14 +219,13 @@
             return dir === 'asc' ? 'desc' : 'asc';
         },
 
-        _updateOrderAndDraw: function () {
+        _updateOrder: function () {
             this.mergeCellsNeeded = true;
 
             let currentOrder = this.table.order();
             currentOrder = this._getInjectedMonoSelectWorkaround(currentOrder);
             this.order = this._getOrderWithGroupColumns(currentOrder)
             this.table.order($.extend(true, Array(), this.order))
-            this.table.draw()
         },
     };
 
@@ -240,18 +241,17 @@
 
         const api = new $.fn.dataTable.Api(settings);
 
-        let options;
         if (settings.oInit.rowsGroup ||
             $.fn.dataTable.defaults.rowsGroup) {
-            options = settings.oInit.rowsGroup ?
+            const options = settings.oInit.rowsGroup ?
                 settings.oInit.rowsGroup :
                 $.fn.dataTable.defaults.rowsGroup;
             const rowsGroup = new RowsGroup(api, options);
-            $.fn.dataTable.Api.register('rowsgroup.update()', function () {
+            $.fn.dataTable.Api.register('rowsGroup.update()', function () {
                 rowsGroup.mergeCells();
                 return this;
             });
-            $.fn.dataTable.Api.register('rowsgroup.updateNextDraw()', function () {
+            $.fn.dataTable.Api.register('rowsGroup.updateNextDraw()', function () {
                 rowsGroup.setMergeCells();
                 return this;
             });
@@ -261,15 +261,17 @@
 }(jQuery));
 
 /*
+
 TODO: Provide function which determines the all <tr>s and <td>s with "rowspan" html-attribute is parent (groupped) for the specified <tr> or <td>. To use in selections, editing or hover styles.
+
 TODO: Feature
 Use saved order direction for grouped columns
 	Split the columns into grouped and ungrouped.
-	
+
 	user = grouped+ungrouped
 	grouped = grouped
 	saved = grouped+ungrouped
-	
+
 	For grouped uses following order: user -> saved (because 'saved' include 'grouped' after first initialisation). This should be done with saving order like for 'groupedColumns'
 	For ungrouped: uses only 'user' input ordering
 */

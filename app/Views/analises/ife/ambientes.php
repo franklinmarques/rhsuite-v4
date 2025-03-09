@@ -38,7 +38,7 @@ use App\Enums\AnaliseIfeAmbiente\StatusEnum;
                     <th scope="col">Nome</th>
                     <th scope="col">Data</th>
                     <th scope="col">Tipo</th>
-                    <th scope="col">Pontos fortes/fracos</th>
+                    <th scope="col">Descrição</th>
                     <th scope="col" class="text-center">Ações</th>
                 </tr>
                 </thead>
@@ -58,29 +58,48 @@ use App\Enums\AnaliseIfeAmbiente\StatusEnum;
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
             <div class="modal-body">
-                <form action="#" id="form_ambiente" class="row row-cols-1">
-                    <div class="col mb-3">
-                        <label for="ponto_fraco_forte" class="form-label">Tipo de ponto</label>
-                        <?= form_dropdown('status', StatusEnum::dropdown(), '', 'id="status", class="form-select" required') ?>
-                        <div class="invalid-feedback"></div>
+                <form action="#" id="form_ambiente">
+                    <div class="row row-cols-1">
+                        <div class="col mb-3">
+                            <label for="ponto_fraco_forte" class="form-label">Tipo de ponto</label>
+                            <?= form_dropdown('status', StatusEnum::dropdown(), '', 'id="status", class="form-select" required') ?>
+                            <div class="invalid-feedback"></div>
+                        </div>
+                        <div class="col mb-3">
+                            <label for="ponto_fraco_forte" class="form-label">Descrição</label>
+                            <textarea class="form-control" name="ponto_fraco_forte" id="ponto_fraco_forte"
+                                      rows="5" required></textarea>
+                            <div class="invalid-feedback"></div>
+                        </div>
                     </div>
-                    <div class="col mb-3">
-                        <label for="ponto_fraco_forte" class="form-label">Ponto fraco/forte a ser analisado</label>
-                        <textarea class="form-control" name="ponto_fraco_forte" id="ponto_fraco_forte"
-                                  rows="5"></textarea>
-                        <div class="invalid-feedback"></div>
+                    <div class="row row-cols-3" x-data="{peso: null, impacto: null, resultado: null}"
+                         x-effect="resultado = (peso !== null && impacto > 0 ? peso * impacto : null)">
+                        <div class="col mb-3">
+                            <label for="peso" class="form-label">Peso</label>
+                            <div class="input-group mb-3">
+                                <input type="text" class="form-control text-end" name="peso" id="peso"
+                                       aria-describedby="peso_addon" x-model="peso">
+                                <span class="input-group-text" id="peso_addon">%</span>
+                            </div>
+                            <div class="invalid-feedback"></div>
+                        </div>
+                        <div class="col mb-3">
+                            <label for="impacto" class="form-label">Impacto</label>
+                            <select name="impacto" id="impacto" class="form-select text-end" x-model="impacto">
+                                <option value="0">selecione...</option>
+                                <?php for ($i = 1; $i <= 5; $i++): ?>
+                                    <option value="<?= $i ?>"><?= $i ?></option>
+                                <?php endfor; ?>
+                            </select>
+                            <div class="invalid-feedback"></div>
+                        </div>
+                        <div class="col mb-3">
+                            <label for="resultado" class="form-label">Resultado</label>
+                            <input type="text" class="form-control text-end" name="resultado" id="resultado" readonly
+                                   x-model="resultado">
+                            <div class="invalid-feedback"></div>
+                        </div>
                     </div>
-                    <div class="col mb-3">
-                        <label for="nome" class="form-label">ponto fraco/forte a ser analisado</label>
-                        <input type="text" class="form-control" name="nome" id="nome" required>
-                        <div class="invalid-feedback"></div>
-                    </div>
-                    <div class="col mb-3">
-                        <label for="data" class="form-label w-100">Data</label>
-                        <input type="text" class="form-control text-center flatpickr" name="data" id="data" required>
-                        <div class="invalid-feedback"></div>
-                    </div>
-
                 </form>
             </div>
             <div class="modal-footer">
@@ -101,12 +120,7 @@ use App\Enums\AnaliseIfeAmbiente\StatusEnum;
 
     const modalAmbiente = new bootstrap.Modal('#modal_ambiente');
 
-    const fp = flatpickr('.flatpickr', {
-        altFormat: 'd/m/Y',
-        dateFormat: 'Y-m-d',
-        altInput: true,
-        static: true,
-    });
+    Inputmask({regex: '([0-9][0-9]|[1][0][0])'}).mask(document.getElementById('peso'));
 
     const tableAnalisesIfe = new DataTable('#table_ambientes', {
         ajax: {
@@ -137,7 +151,7 @@ use App\Enums\AnaliseIfeAmbiente\StatusEnum;
         $('#form_ambiente')[0].reset();
         clearErrors('#form_ambiente');
         modalAmbiente.show();
-        $('#modal_ambiente .modal-title').text('Novo tipo de ponto');
+        $('#modal_ambiente .modal-title').text('Novo ambiente interno');
     };
 
     window.editAmbienteInterno = (url) => {
@@ -152,8 +166,9 @@ use App\Enums\AnaliseIfeAmbiente\StatusEnum;
             },
             success: json => {
                 fillForm('#form_ambiente', json);
+                $('#peso').trigger('change');
                 id_ambiente = json.id;
-                $('#modal_ambiente .modal-title').text('Editar tipo de ponto');
+                $('#modal_ambiente .modal-title').text('Editar ambiente interno');
                 modalAmbiente.show();
             }
         });
@@ -194,7 +209,7 @@ use App\Enums\AnaliseIfeAmbiente\StatusEnum;
     };
 
     window.deleteAmbienteInterno = (url, label) => {
-        confirmDeletion('Deseja remover o tipo de ponto "' + label + '"?', () => {
+        confirmDeletion('Deseja remover o ambiente interno "' + label + '"?', () => {
             $.ajax({
                 url: url,
                 type: 'DELETE',

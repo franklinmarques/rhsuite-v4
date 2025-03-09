@@ -41,9 +41,9 @@ class AnaliseIfeAmbienteModel extends Model
         'id_analise' => ['required', 'is_natural_no_zero', 'max_length[11]'],
         'status' => ['required', 'integer', 'max_length[1]'],
         'ponto_fraco_forte' => ['required'],
-        'peso' => ['integer', 'max_length[3]'],
-        'impacto' => ['integer', 'max_length[1]'],
-        'resultado' => ['integer', 'max_length[3]'],
+        'peso' => ['permit_empty', 'integer', 'greater_than_equal_to[0]', 'less_than_equal_to[100]'],
+        'impacto' => ['permit_empty', 'integer', 'greater_than_equal_to[0]', 'less_than_equal_to[5]'],
+        'resultado' => ['permit_empty', 'integer', 'greater_than_equal_to[0]', 'less_than_equal_to[500]'],
     ];
     protected $validationMessages   = [];
     protected $skipValidation       = false;
