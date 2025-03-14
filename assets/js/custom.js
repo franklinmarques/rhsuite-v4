@@ -121,7 +121,26 @@ window.ajaxEdit = (url = '', form = '', callback) => {
     });
 };
 
-window.ajaxSave = (url = '', form = '', type = 'POST', callback) => {
+window.ajaxSave = (id = '', urlUpdate = '', urlInsert = '', form = '', callback) => {
+    if (id) {
+        ajaxUpdate(id, urlUpdate, form, callback);
+    } else {
+        ajaxInsert(urlInsert, form, callback);
+    }
+}
+
+window.ajaxInsert = (url = '', form = '', callback) => {
+    ajaxInsertOrUpdate('POST', url, form, callback);
+}
+
+window.ajaxUpdate = (id = '', url = '', form = '', callback) => {
+    if (id) {
+        url = url.replace('0', id instanceof 'array' ? id.join('/') : id);
+    }
+    ajaxInsertOrUpdate('PUT', url, form, callback);
+}
+
+const ajaxInsertOrUpdate = (type = 'POST', url = '', form = '', callback) => {
     if (!formValidate(form)) {
         return false;
     }
@@ -134,7 +153,7 @@ window.ajaxSave = (url = '', form = '', type = 'POST', callback) => {
     };
     if (formElement.enctype === 'multipart/form-data') {
         Object.assign(settings, {
-            type: 'POST',
+            type: (type === 'PUT' ? 'POST' : type),
             data: new FormData(formElement),
             enctype: 'multipart/form-data',
             processData: false,
