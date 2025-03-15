@@ -96,7 +96,7 @@
 <?= $this->section('scripts') ?>
 <script type="module">
 
-    let save_method, id_analise_lucratividade = '';
+    let id_analise_lucratividade = '';
 
     const modalAnaliseLucratividade = new bootstrap.Modal('#modal_analise_lucratividade');
 
@@ -133,78 +133,34 @@
     });
 
     window.addAnaliseLucratividade = () => {
-        save_method = 'add';
+        id_analise_lucratividade = '';
         $('#form_analise_lucratividade')[0].reset();
         clearErrors('#form_analise_lucratividade');
-        modalAnaliseLucratividade.show();
         $('#modal_analise_lucratividade .modal-title').text('Nova análise de lucratividade');
+        modalAnaliseLucratividade.show();
     };
 
     window.editAnaliseLucratividade = (url) => {
-        $.ajax({
-            url: url,
-            type: 'GET',
-            dataType: 'json',
-            beforeSend: () => {
-                save_method = 'update';
-                $('#form_analise_lucratividade')[0].reset();
-                clearErrors('#form_analise_lucratividade');
-            },
-            success: json => {
-                fillForm('#form_analise_lucratividade', json);
-                id_analise_lucratividade = json.id;
-                $('#modal_analise_lucratividade .modal-title').text('Editar análise de lucratividade');
-                modalAnaliseLucratividade.show();
-            }
+        ajaxEdit(url, '#form_analise_lucratividade', json => {
+            id_analise_lucratividade = json.id;
+            $('#modal_analise_lucratividade .modal-title').text('Editar análise de lucratividade');
+            modalAnaliseLucratividade.show();
         });
     };
 
     window.saveAnaliseLucratividade = () => {
-        if (!formValidate('#form_analise_lucratividade')) {
-            return false;
-        }
-        let url, type;
-        if (save_method === 'add') {
-            url = '<?= url_to('analises_lucratividade.create') ?>'
-            type = 'POST';
-        } else {
-            url = ('<?= url_to('analises_lucratividade.update', 0) ?>').replace('0', id_analise_lucratividade);
-            type = 'PUT';
-        }
-        $.ajax({
-            url: url,
-            type: type,
-            data: $('#form_analise_lucratividade').serialize(),
-            dataType: 'json',
-            beforeSend: () => {
-                $('#btnSaveAnaliseLucratividade').text('Salvando...');
-            },
-            success: json => {
-                toastSuccess(json?.message);
+        ajaxSave(id_analise_lucratividade,
+            '<?= url_to('analises_lucratividade.update', 0) ?>',
+            '<?= url_to('analises_lucratividade.create') ?>',
+            '#form_analise_lucratividade', () => {
                 modalAnaliseLucratividade.hide();
                 tableAnalisesLucratividade.draw();
-            },
-            error: event => {
-                showErrors('#form_analise_lucratividade', event);
-            },
-            complete: () => {
-                $('#btnSaveAnaliseLucratividade').text('Salvar');
             }
-        });
+        );
     };
 
     window.deleteAnaliseLucratividade = (url, label) => {
-        confirmDeletion('Deseja remover a análise de lucratividade "' + label + '"?', () => {
-            $.ajax({
-                url: url,
-                type: 'DELETE',
-                dataType: 'json',
-                success: json => {
-                    toastSuccess(json?.message);
-                    tableAnalisesLucratividade.draw();
-                }
-            });
-        })
+        ajaxDelete(url, 'Deseja remover a análise de lucratividade "' + label + '"?', () => tableAnalisesLucratividade.draw());
     };
 
 </script>

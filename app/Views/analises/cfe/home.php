@@ -94,7 +94,7 @@
 <?= $this->section('scripts') ?>
 <script type="module">
 
-    let save_method, id_analise_cfe = '';
+    let id_analise_cfe = '';
 
     const modalAnaliseCfe = new bootstrap.Modal('#modal_analise_cfe');
 
@@ -131,78 +131,34 @@
     });
 
     window.addAnaliseCfe = () => {
-        save_method = 'add';
+        id_analise_cfe = '';
         $('#form_analise_cfe')[0].reset();
         clearErrors('#form_analise_cfe');
-        modalAnaliseCfe.show();
         $('#modal_analise_cfe .modal-title').text('Nova análise CFE');
+        modalAnaliseCfe.show();
     };
 
     window.editAnaliseCfe = (url) => {
-        $.ajax({
-            url: url,
-            type: 'GET',
-            dataType: 'json',
-            beforeSend: () => {
-                save_method = 'update';
-                $('#form_analise_cfe')[0].reset();
-                clearErrors('#form_analise_cfe');
-            },
-            success: json => {
-                fillForm('#form_analise_cfe', json);
-                id_analise_cfe = json.id;
-                $('#modal_analise_cfe .modal-title').text('Editar análise CFE');
-                modalAnaliseCfe.show();
-            }
+        ajaxEdit(url, '#form_analise_cfe', json => {
+            id_analise_cfe = json.id;
+            $('#modal_analise_cfe .modal-title').text('Editar análise CFE');
+            modalAnaliseCfe.show();
         });
     };
 
     window.saveAnaliseCfe = () => {
-        if (!formValidate('#form_analise_cfe')) {
-            return false;
-        }
-        let url, type;
-        if (save_method === 'add') {
-            url = '<?= url_to('analises_cfe.create') ?>'
-            type = 'POST';
-        } else {
-            url = ('<?= url_to('analises_cfe.update', 0) ?>').replace('0', id_analise_cfe);
-            type = 'PUT';
-        }
-        $.ajax({
-            url: url,
-            type: type,
-            data: $('#form_analise_cfe').serialize(),
-            dataType: 'json',
-            beforeSend: () => {
-                $('#btnSaveAnaliseCfe').text('Salvando...');
-            },
-            success: json => {
-                toastSuccess(json?.message);
+        ajaxSave(id_analise_cfe,
+            '<?= url_to('analises_cfe.update', 0) ?>',
+            '<?= url_to('analises_cfe.create') ?>',
+            '#form_analise_cfe', () => {
                 modalAnaliseCfe.hide();
                 tableAnalisesCfe.draw();
-            },
-            error: event => {
-                showErrors('#form_analise_cfe', event);
-            },
-            complete: () => {
-                $('#btnSaveAnaliseCfe').text('Salvar');
             }
-        });
+        );
     };
 
     window.deleteAnaliseCfe = (url, label) => {
-        confirmDeletion('Deseja remover a análise CFE "' + label + '"?', () => {
-            $.ajax({
-                url: url,
-                type: 'DELETE',
-                dataType: 'json',
-                success: json => {
-                    toastSuccess(json?.message);
-                    tableAnalisesCfe.draw();
-                }
-            });
-        })
+        ajaxDelete(url, 'Deseja remover a análise CFE "' + label + '"?', () => tableAnalisesCfe.draw());
     };
 
 </script>

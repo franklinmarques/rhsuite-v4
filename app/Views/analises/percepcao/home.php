@@ -107,7 +107,7 @@ use App\Enums\AnalisePercepcao\TipoEnum;
 <?= $this->section('scripts') ?>
 <script type="module">
 
-    let save_method, id_analise_percepcao = '';
+    let id_analise_percepcao = '';
 
     const modalAnalisePercepcao = new bootstrap.Modal('#modal_analise_percepcao');
 
@@ -143,78 +143,34 @@ use App\Enums\AnalisePercepcao\TipoEnum;
     });
 
     window.addAnalisePercepcao = () => {
-        save_method = 'add';
+        id_analise_percepcao = '';
         $('#form_analise_percepcao')[0].reset();
         clearErrors('#form_analise_percepcao');
-        modalAnalisePercepcao.show();
         $('#modal_analise_percepcao .modal-title').text('Novo mapa de percepção');
+        modalAnalisePercepcao.show();
     };
 
     window.editAnalisePercepcao = (url) => {
-        $.ajax({
-            url: url,
-            type: 'GET',
-            dataType: 'json',
-            beforeSend: () => {
-                save_method = 'update';
-                $('#form_analise_percepcao')[0].reset();
-                clearErrors('#form_analise_percepcao');
-            },
-            success: json => {
-                fillForm('#form_analise_percepcao', json);
-                id_analise_percepcao = json.id;
-                $('#modal_analise_percepcao .modal-title').text('Editar mapa de percepção');
-                modalAnalisePercepcao.show();
-            }
+        ajaxEdit(url, '#form_analise_percepcao', json => {
+            id_analise_percepcao = json.id;
+            $('#modal_analise_percepcao .modal-title').text('Editar mapa de percepção');
+            modalAnalisePercepcao.show();
         });
     };
 
     window.saveAnalisePercepcao = () => {
-        if (!formValidate('#form_analise_percepcao')) {
-            return false;
-        }
-        let url, type;
-        if (save_method === 'add') {
-            url = '<?= url_to('analises_percepcao.create') ?>'
-            type = 'POST';
-        } else {
-            url = ('<?= url_to('analises_percepcao.update', 0) ?>').replace('0', id_analise_percepcao);
-            type = 'PUT';
-        }
-        $.ajax({
-            url: url,
-            type: type,
-            data: $('#form_analise_percepcao').serialize(),
-            dataType: 'json',
-            beforeSend: () => {
-                $('#btnSaveAnalisePercepcao').text('Salvando...');
-            },
-            success: json => {
-                toastSuccess(json?.message);
+        ajaxSave(id_analise_percepcao,
+            '<?= url_to('analises_percepcao.update', 0) ?>',
+            '<?= url_to('analises_percepcao.create') ?>',
+            '#form_analise_percepcao', () => {
                 modalAnalisePercepcao.hide();
                 tableAnalisesPercepcao.draw();
-            },
-            error: event => {
-                showErrors('#form_analise_percepcao', event);
-            },
-            complete: () => {
-                $('#btnSaveAnalisePercepcao').text('Salvar');
             }
-        });
+        );
     };
 
     window.deleteAnalisePercepcao = (url, label) => {
-        confirmDeletion('Deseja remover o mapa de percepção "' + label + '"?', () => {
-            $.ajax({
-                url: url,
-                type: 'DELETE',
-                dataType: 'json',
-                success: json => {
-                    toastSuccess(json?.message);
-                    tableAnalisesPercepcao.draw();
-                }
-            });
-        })
+        ajaxDelete(url, 'Deseja remover o mapa de percepção "' + label + '"?', () => tableAnalisesPercepcao.draw());
     };
 
 </script>

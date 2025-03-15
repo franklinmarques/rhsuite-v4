@@ -30,7 +30,7 @@ use App\Cells\FileinputCell;
             </span>
     </header>
     <div class="card-body">
-        <form id="busca" action="#" class="form-horizontal" autocomplete="off">
+        <form id="busca" action="#" class="form-horizontal overflow-x-auto" autocomplete="off">
             <div class="btn-toolbar mb-3" role="toolbar" aria-label="Atividades mensais">
                 <label class="col-sm-3 col-form-label">Atividades recorrentes mensais</label>
                 <div class="btn-group btn-group-sm me-2" role="group" aria-label="Meses">

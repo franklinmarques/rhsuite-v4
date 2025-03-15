@@ -63,7 +63,7 @@
                 </form>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancelar</button>
                 <button type="button" class="btn btn-success" id="btnSaveCargo" onclick="saveCargo()">Salvar
                 </button>
             </div>
@@ -98,7 +98,7 @@
                 </form>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancelar</button>
                 <button type="button" class="btn btn-success" id="btnSaveFuncao" onclick="saveFuncao()">Salvar
                 </button>
             </div>
@@ -109,7 +109,7 @@
 
 <?= $this->section('scripts') ?>
 <script type="module">
-    let save_method, id_cargo, id_funcao = '';
+    let id_cargo, id_funcao = '';
 
     Inputmask('999999').mask(document.getElementById('familia_cbo'));
     Inputmask('99').mask(document.getElementById('ocupacao_cbo'));
@@ -154,163 +154,65 @@
     });
 
     window.addCargo = () => {
-        save_method = 'add';
+        id_cargo = '';
         $('#form_cargo')[0].reset();
         clearErrors('#form_cargo');
-        modalCargo.show();
         $('#modal_cargo .modal-title').text('Novo cargo');
+        modalCargo.show();
     };
 
     window.editCargo = (url) => {
-        $.ajax({
-            url: url,
-            type: 'GET',
-            dataType: 'json',
-            beforeSend: () => {
-                save_method = 'update';
-                $('#form_cargo')[0].reset();
-                clearErrors('#form_cargo');
-            },
-            success: json => {
-                fillForm('#form_cargo', json);
-                id_cargo = json.id;
-                $('#modal_cargo .modal-title').text('Editar cargo');
-                modalCargo.show();
-            }
+        ajaxEdit(url, '#form_cargo', json => {
+            id_cargo = json.id;
+            $('#modal_cargo .modal-title').text('Editar cargo');
+            modalCargo.show();
         });
     };
 
     window.addFuncao = (url) => {
-        $.ajax({
-            url: url,
-            type: 'GET',
-            dataType: 'json',
-            beforeSend: () => {
-                save_method = 'add';
-                $('#form_funcao')[0].reset();
-                clearErrors('#form_funcao');
-            },
-            success: json => {
-                fillForm('#form_funcao', json);
-                $('#modal_funcao .modal-title').text('Nova função');
-                modalFuncao.show();
-            }
+        ajaxEdit(url, '#form_funcao', () => {
+            id_funcao = '';
+            $('#modal_funcao .modal-title').text('Nova função');
+            modalFuncao.show();
         });
     };
 
     window.editFuncao = (url) => {
-        $.ajax({
-            url: url,
-            type: 'GET',
-            dataType: 'json',
-            beforeSend: () => {
-                save_method = 'update';
-                $('#form_funcao')[0].reset();
-                clearErrors('#form_funcao');
-            },
-            success: json => {
-                fillForm('#form_funcao', json);
-                id_funcao = json.id;
-                $('#modal_funcao .modal-title').text('Editar função');
-                modalFuncao.show();
-            }
+        ajaxEdit(url, '#form_funcao', json => {
+            id_funcao = json.id;
+            $('#modal_funcao .modal-title').text('Editar função');
+            modalFuncao.show();
         });
     };
 
     window.saveCargo = () => {
-        if (!formValidate('#form_cargo')) {
-            return false;
-        }
-        let url, type;
-        if (save_method === 'add') {
-            url = '<?= url_to('cargos_funcoes.create_cargo') ?>'
-            type = 'POST';
-        } else {
-            url = ('<?= url_to('cargos_funcoes.update_cargo', 0) ?>').replace('0', id_cargo);
-            type = 'PUT';
-        }
-        $.ajax({
-            url: url,
-            type: type,
-            data: $('#form_cargo').serialize(),
-            dataType: 'json',
-            beforeSend: () => {
-                $('#btnSaveCargo').text('Salvando...');
-            },
-            success: json => {
-                toastSuccess(json?.message);
+        ajaxSave(id_cargo,
+            '<?= url_to('cargos_funcoes.update_cargo', 0) ?>',
+            '<?= url_to('cargos_funcoes.create_cargo') ?>',
+            '#form_cargo', () => {
                 modalCargo.hide();
                 tableCargosFuncoes.draw();
-            },
-            error: event => {
-                showErrors('#form_cargo', event);
-            },
-            complete: () => {
-                $('#btnSaveCargo').text('Salvar');
             }
-        });
+        );
     };
 
     window.saveFuncao = () => {
-        if (!formValidate('#form_funcao')) {
-            return false;
-        }
-        let url, type;
-        if (save_method === 'add') {
-            url = '<?= url_to('cargos_funcoes.create_funcao') ?>'
-            type = 'POST';
-        } else {
-            url = ('<?= url_to('cargos_funcoes.update_funcao', 0) ?>').replace('0', id_funcao);
-            type = 'PUT';
-        }
-        $.ajax({
-            url: url,
-            type: type,
-            data: $('#form_funcao').serialize(),
-            dataType: 'json',
-            beforeSend: () => {
-                $('#btnSaveFuncao').text('Salvando...');
-            },
-            success: json => {
-                toastSuccess(json?.message);
+        ajaxSave(id_funcao,
+            '<?= url_to('cargos_funcoes.update_funcao', 0) ?>',
+            '<?= url_to('cargos_funcoes.create_funcao') ?>',
+            '#form_funcao', () => {
                 modalFuncao.hide();
                 tableCargosFuncoes.draw();
-            },
-            error: event => {
-                showErrors('#form_funcao', event);
-            },
-            complete: () => {
-                $('#btnSaveFuncao').text('Salvar');
             }
-        });
+        );
     };
 
     window.deleteCargo = (url, label) => {
-        confirmDeletion('Deseja remover o cargo "' + label + '"?', () => {
-            $.ajax({
-                url: url,
-                type: 'DELETE',
-                dataType: 'json',
-                success: json => {
-                    toastSuccess(json?.message);
-                    tableCargosFuncoes.draw();
-                }
-            });
-        })
+        ajaxDelete(url, 'Deseja remover o cargo "' + label + '"?', () => tableCargosFuncoes.draw());
     };
 
     window.deleteFuncao = (url, label) => {
-        confirmDeletion('Deseja remover a função "' + label + '"?', () => {
-            $.ajax({
-                url: url,
-                type: 'DELETE',
-                dataType: 'json',
-                success: json => {
-                    toastSuccess(json?.message);
-                    tableCargosFuncoes.draw();
-                }
-            });
-        })
+        ajaxDelete(url, 'Deseja remover a função "' + label + '"?', () => tableCargosFuncoes.draw());
     };
 
 </script>

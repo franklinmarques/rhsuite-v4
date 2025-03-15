@@ -96,7 +96,7 @@
 <?= $this->section('scripts') ?>
 <script type="module">
 
-    let save_method, id_analise_multicriterio = '';
+    let id_analise_multicriterio = '';
 
     const modalAnaliseMulticriterio = new bootstrap.Modal('#modal_analise_multicriterio');
 
@@ -133,78 +133,34 @@
     });
 
     window.addAnaliseMulticriterio = () => {
-        save_method = 'add';
+        id_analise_multicriterio = '';
         $('#form_analise_multicriterio')[0].reset();
         clearErrors('#form_analise_multicriterios');
-        modalAnaliseMulticriterio.show();
         $('#modal_analise_multicriterio .modal-title').text('Nova análise multicritério');
+        modalAnaliseMulticriterio.show();
     };
 
     window.editAnaliseMulticriterio = (url) => {
-        $.ajax({
-            url: url,
-            type: 'GET',
-            dataType: 'json',
-            beforeSend: () => {
-                save_method = 'update';
-                $('#form_analise_multicriterio')[0].reset();
-                clearErrors('#form_analise_multicriterio');
-            },
-            success: json => {
-                fillForm('#form_analise_multicriterio', json);
-                id_analise_multicriterio = json.id;
-                $('#modal_analise_multicriterio .modal-title').text('Editar análise multicritério');
-                modalAnaliseMulticriterio.show();
-            }
+        ajaxEdit(url, '#form_analise_multicriterio', json => {
+            id_analise_multicriterio = json.id;
+            $('#modal_analise_multicriterio .modal-title').text('Editar análise multicritério');
+            modalAnaliseMulticriterio.show();
         });
     };
 
     window.saveAnaliseMulticriterio = () => {
-        if (!formValidate('#form_analise_multicriterio')) {
-            return false;
-        }
-        let url, type;
-        if (save_method === 'add') {
-            url = '<?= url_to('analises_multicriterios.create') ?>'
-            type = 'POST';
-        } else {
-            url = ('<?= url_to('analises_multicriterios.update', 0) ?>').replace('0', id_analise_multicriterio);
-            type = 'PUT';
-        }
-        $.ajax({
-            url: url,
-            type: type,
-            data: $('#form_analise_multicriterio').serialize(),
-            dataType: 'json',
-            beforeSend: () => {
-                $('#btnSaveAnaliseMulticriterio').text('Salvando...');
-            },
-            success: json => {
-                toastSuccess(json?.message);
+        ajaxSave(id_analise_multicriterio,
+            '<?= url_to('analises_multicriterios.update', 0) ?>',
+            '<?= url_to('analises_multicriterios.create') ?>',
+            '#form_analise_multicriterio', () => {
                 modalAnaliseMulticriterio.hide();
                 tableAnalisesMulticriterios.draw();
-            },
-            error: event => {
-                showErrors('#form_analise_multicriterio', event);
-            },
-            complete: () => {
-                $('#btnSaveAnaliseMulticriterio').text('Salvar');
             }
-        });
+        );
     };
 
     window.deleteAnaliseMulticriterio = (url, label) => {
-        confirmDeletion('Deseja remover a análise multicritério "' + label + '"?', () => {
-            $.ajax({
-                url: url,
-                type: 'DELETE',
-                dataType: 'json',
-                success: json => {
-                    toastSuccess(json?.message);
-                    tableAnalisesMulticriterios.draw();
-                }
-            });
-        })
+        ajaxDelete(url, 'Deseja remover a análise multicritério "' + label + '"?', () => tableAnalisesMulticriterios.draw());
     };
 
 </script>

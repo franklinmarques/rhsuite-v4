@@ -488,25 +488,23 @@
     };
 
     window.saveVersao = () => {
-        let url, type;
-        if (save_method === 'add') {
-            url = '<?= url_to('job_descriptor.create') ?>'
-            type = 'POST';
-        } else {
-            url = ('<?= url_to('job_descriptor.update', 0) ?>').replace('0', id_descritor);
-            type = 'PUT';
-        }
-        ajaxSave(url, '#form_versao', type, () => {
-            modalVersao.hide();
-            tableJobDescriptor.draw();
-        });
+        ajaxSave(id_descritor,
+            '<?= url_to('job_descriptor.update', 0) ?>',
+            '<?= url_to('job_descriptor.create') ?>',
+            '#form_versao', () => {
+                modalVersao.hide();
+                tableJobDescriptor.draw();
+            }
+        );
     };
 
     window.saveRespondentes = () => {
-        ajaxSave(('<?= url_to('job_descriptor.save_respondentes', 0) ?>').replace('0', id_descritor), '#form_respondentes', 'POST', () => {
-            modalRespondentes.hide();
-            tableJobDescriptor.draw();
-        });
+        ajaxUpdate(id_descritor,
+            '<?= url_to('job_descriptor.save_respondentes', 0) ?>',
+            , '#form_respondentes', () => {
+                modalRespondentes.hide();
+                tableJobDescriptor.draw();
+            });
     };
 
     window.deleteCargo = (url, label) => {

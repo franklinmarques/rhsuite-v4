@@ -60,7 +60,7 @@
                 </form>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancelar</button>
                 <button type="button" class="btn btn-success" id="btnSaveDepartamento" onclick="saveDepartamento()">
                     Salvar
                 </button>
@@ -92,7 +92,7 @@
                 </form>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancelar</button>
                 <button type="button" class="btn btn-success" id="btnSaveArea" onclick="saveArea()">Salvar
                 </button>
             </div>
@@ -127,7 +127,7 @@
                 </form>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancelar</button>
                 <button type="button" class="btn btn-success" id="btnSaveSetor" onclick="saveSetor()">Salvar
                 </button>
             </div>
@@ -138,7 +138,7 @@
 
 <?= $this->section('scripts') ?>
 <script type="module">
-    let save_method, id_departamento, id_area, id_setor = '';
+    let id_departamento, id_area, id_setor = '';
 
     const modalDepartamento = new bootstrap.Modal('#modal_departamento');
     const modalArea = new bootstrap.Modal('#modal_area');
@@ -180,7 +180,7 @@
     });
 
     window.addDepartamento = () => {
-        save_method = 'add';
+        id_departamento = '';
         $('#form_departamento')[0].reset();
         clearErrors('#form_departamento');
         modalDepartamento.show();
@@ -188,240 +188,88 @@
     };
 
     window.editDepartamento = (url) => {
-        $.ajax({
-            url: url,
-            type: 'GET',
-            dataType: 'json',
-            beforeSend: () => {
-                save_method = 'update';
-                $('#form_departamento')[0].reset();
-                clearErrors('#modal_departamento');
-            },
-            success: json => {
-                fillForm('#modal_departamento', json);
-                id_departamento = json.id;
-                $('#modal_departamento .modal-title').text('Editar departamento');
-                modalDepartamento.show();
-            }
+        ajaxEdit(url, '#form_departamento', json => {
+            id_departamento = json.id;
+            $('#modal_departamento .modal-title').text('Editar departamento');
+            modalDepartamento.show();
         });
     };
 
     window.addArea = (url) => {
-        $.ajax({
-            url: url,
-            type: 'GET',
-            dataType: 'json',
-            beforeSend: () => {
-                save_method = 'add';
-                $('#form_area')[0].reset();
-                clearErrors('#form_area');
-            },
-            success: json => {
-                fillForm('#form_area', json);
-                $('#modal_area .modal-title').text('Nova área');
-                modalArea.show();
-            }
+        ajaxEdit(url, '#form_area', () => {
+            id_area = '';
+            $('#modal_area .modal-title').text('Nova área');
+            modalArea.show();
         });
     };
 
     window.editArea = (url) => {
-        $.ajax({
-            url: url,
-            type: 'GET',
-            dataType: 'json',
-            beforeSend: () => {
-                save_method = 'update';
-                $('#form_area')[0].reset();
-                clearErrors('#form_area');
-            },
-            success: json => {
-                fillForm('#form_area', json);
-                id_area = json.id;
-                $('#modal_area .modal-title').text('Editar área');
-                modalArea.show();
-            }
+        ajaxEdit(url, '#form_area', json => {
+            id_area = json.id;
+            $('#modal_area .modal-title').text('Editar área');
+            modalArea.show();
         });
     };
 
     window.addSetor = (url) => {
-        $.ajax({
-            url: url,
-            type: 'GET',
-            dataType: 'json',
-            beforeSend: () => {
-                save_method = 'add';
-                $('#form_setor')[0].reset();
-                clearErrors('#form_setor');
-            },
-            success: json => {
-                fillForm('#form_setor', json);
-                $('#modal_setor .modal-title').text('Novo setor');
-                modalSetor.show();
-            }
+        ajaxEdit(url, '#form_setor', () => {
+            id_setor = '';
+            $('#modal_setor .modal-title').text('Novo setor');
+            modalSetor.show();
         });
     };
 
     window.editSetor = (url) => {
-        $.ajax({
-            url: url,
-            type: 'GET',
-            dataType: 'json',
-            beforeSend: () => {
-                save_method = 'update';
-                $('#form_setor')[0].reset();
-                clearErrors('#form_setor');
-            },
-            success: json => {
-                fillForm('#form_setor', json);
-                id_setor = json.id;
-                $('#modal_setor .modal-title').text('Editar setor');
-                modalSetor.show();
-            }
+        ajaxEdit(url, '#form_setor', json => {
+            id_setor = json.id;
+            $('#modal_setor .modal-title').text('Editar setor');
+            modalSetor.show();
         });
     };
 
     window.saveDepartamento = () => {
-        if (!formValidate('#form_departamento')) {
-            return false;
-        }
-        let url, type;
-        if (save_method === 'add') {
-            url = '<?= url_to('departamentos_areas_setores.create_departamento') ?>'
-            type = 'POST';
-        } else {
-            url = ('<?= url_to('departamentos_areas_setores.update_departamento', 0) ?>').replace('0', id_departamento);
-            type = 'PUT';
-        }
-        $.ajax({
-            url: url,
-            type: type,
-            data: $('#form_departamento').serialize(),
-            dataType: 'json',
-            beforeSend: () => {
-                $('#btnSaveDepartamento').text('Salvando...');
-            },
-            success: json => {
-                toastSuccess(json?.message);
+        ajaxSave(id_departamento,
+            '<?= url_to('departamentos_areas_setores.update_departamento', 0) ?>',
+            '<?= url_to('departamentos_areas_setores.create_departamento') ?>',
+            '#form_departamento', () => {
                 modalDepartamento.hide();
                 tableDepartamentosAreasSetores.draw();
-            },
-            error: event => {
-                showErrors('#form_departamento', event);
-            },
-            complete: () => {
-                $('#btnSaveDepartamento').text('Salvar');
             }
-        });
+        );
     };
 
     window.saveArea = () => {
-        if (!formValidate('#form_area')) {
-            return false;
-        }
-        let url, type;
-        if (save_method === 'add') {
-            url = '<?= url_to('departamentos_areas_setores.create_area') ?>'
-            type = 'POST';
-        } else {
-            url = ('<?= url_to('departamentos_areas_setores.update_area', 0) ?>').replace('0', id_area);
-            type = 'PUT';
-        }
-        $.ajax({
-            url: url,
-            type: type,
-            data: $('#form_area').serialize(),
-            dataType: 'json',
-            beforeSend: () => {
-                $('#btnSaveArea').text('Salvando...');
-            },
-            success: json => {
-                toastSuccess(json?.message);
+        ajaxSave(id_area,
+            '<?= url_to('departamentos_areas_setores.update_area', 0) ?>',
+            '<?= url_to('departamentos_areas_setores.create_area') ?>',
+            '#form_area', () => {
                 modalArea.hide();
                 tableDepartamentosAreasSetores.draw();
-            },
-            error: event => {
-                showErrors('#form_area', event);
-            },
-            complete: () => {
-                $('#btnSaveArea').text('Salvar');
             }
-        });
+        );
     };
 
     window.saveSetor = () => {
-        if (!formValidate('#form_setor')) {
-            return false;
-        }
-        let url, type;
-        if (save_method === 'add') {
-            url = '<?= url_to('departamentos_areas_setores.create_setor') ?>'
-            type = 'POST';
-        } else {
-            url = ('<?= url_to('departamentos_areas_setores.update_setor', 0) ?>').replace('0', id_setor);
-            type = 'PUT';
-        }
-        $.ajax({
-            url: url,
-            type: type,
-            data: $('#form_setor').serialize(),
-            dataType: 'json',
-            beforeSend: () => {
-                $('#btnSaveSetor').text('Salvando...');
-            },
-            success: json => {
-                toastSuccess(json?.message);
+        ajaxSave(id_setor,
+            '<?= url_to('departamentos_areas_setores.update_setor', 0) ?>',
+            '<?= url_to('departamentos_areas_setores.create_setor') ?>',
+            '#form_setor', () => {
                 modalSetor.hide();
                 tableDepartamentosAreasSetores.draw();
-            },
-            error: event => {
-                showErrors('#form_setor', event);
-            },
-            complete: () => {
-                $('#btnSaveSetor').text('Salvar');
             }
-        });
+        );
     };
 
     window.deleteDepartamento = (url, label) => {
-        confirmDeletion('Deseja remover o departamento "' + label + '"?', () => {
-            $.ajax({
-                url: url,
-                type: 'DELETE',
-                dataType: 'json',
-                success: json => {
-                    toastSuccess(json?.message);
-                    tableCargosFuncoes.draw();
-                }
-            });
-        })
+        ajaxDelete(url, 'Deseja remover o departamento "' + label + '"?', () => tableDepartamentosAreasSetores.draw());
     };
 
     window.deleteArea = (url, label) => {
-        confirmDeletion('Deseja remover a área "' + label + '"?', () => {
-            $.ajax({
-                url: url,
-                type: 'DELETE',
-                dataType: 'json',
-                success: json => {
-                    toastSuccess(json?.message);
-                    tableCargosFuncoes.draw();
-                }
-            });
-        })
+        ajaxDelete(url, 'Deseja remover a área "' + label + '"?', () => tableDepartamentosAreasSetores.draw());
     };
 
     window.deleteSetor = (url, label) => {
-        confirmDeletion('Deseja remover o setor "' + label + '"?', () => {
-            $.ajax({
-                url: url,
-                type: 'DELETE',
-                dataType: 'json',
-                success: json => {
-                    toastSuccess(json?.message);
-                    tableCargosFuncoes.draw();
-                }
-            });
-        })
+        ajaxDelete(url, 'Deseja remover o setor "' + label + '"?', () => tableDepartamentosAreasSetores.draw());
     };
 
 </script>

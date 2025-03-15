@@ -106,7 +106,7 @@ use App\Enums\AnaliseAdl\TipoEnum;
 <?= $this->section('scripts') ?>
 <script type="module">
 
-    let save_method, id_analise_adl = '';
+    let id_analise_adl = '';
 
     const modalAnaliseAdl = new bootstrap.Modal('#modal_analise_adl');
 
@@ -142,78 +142,34 @@ use App\Enums\AnaliseAdl\TipoEnum;
     });
 
     window.addAnaliseAdl = () => {
-        save_method = 'add';
+        id_analise_adl = '';
         $('#form_analise_adl')[0].reset();
         clearErrors('#form_analise_adl');
-        modalAnaliseAdl.show();
         $('#modal_analise_adl .modal-title').text('Nova análise ADL');
+        modalAnaliseAdl.show();
     };
 
     window.editAnaliseAdl = (url) => {
-        $.ajax({
-            url: url,
-            type: 'GET',
-            dataType: 'json',
-            beforeSend: () => {
-                save_method = 'update';
-                $('#form_analise_adl')[0].reset();
-                clearErrors('#form_analise_adl');
-            },
-            success: json => {
-                fillForm('#form_analise_adl', json);
-                id_analise_adl = json.id;
-                $('#modal_analise_adl .modal-title').text('Editar análise ADL');
-                modalAnaliseAdl.show();
-            }
+        ajaxEdit(url, '#form_analise_adl', json => {
+            id_analise_adl = json.id;
+            $('#modal_analise_adl .modal-title').text('Editar análise ADL');
+            modalAnaliseAdl.show();
         });
     };
 
     window.saveAnaliseAdl = () => {
-        if (!formValidate('#form_analise_adl')) {
-            return false;
-        }
-        let url, type;
-        if (save_method === 'add') {
-            url = '<?= url_to('analises_adl.create') ?>'
-            type = 'POST';
-        } else {
-            url = ('<?= url_to('analises_adl.update', 0) ?>').replace('0', id_analise_adl);
-            type = 'PUT';
-        }
-        $.ajax({
-            url: url,
-            type: type,
-            data: $('#form_analise_adl').serialize(),
-            dataType: 'json',
-            beforeSend: () => {
-                $('#btnSaveAnaliseAdl').text('Salvando...');
-            },
-            success: json => {
-                toastSuccess(json?.message);
+        ajaxSave(id_analise_adl,
+            '<?= url_to('analises_adl.update', 0) ?>',
+            '<?= url_to('analises_adl.create') ?>',
+            '#form_analise_adl', () => {
                 modalAnaliseAdl.hide();
                 tableAnalisesAdl.draw();
-            },
-            error: event => {
-                showErrors('#form_analise_adl', event);
-            },
-            complete: () => {
-                $('#btnSaveAnaliseAdl').text('Salvar');
             }
-        });
+        );
     };
 
     window.deleteAnaliseAdl = (url, label) => {
-        confirmDeletion('Deseja remover a análise ADL "' + label + '"?', () => {
-            $.ajax({
-                url: url,
-                type: 'DELETE',
-                dataType: 'json',
-                success: json => {
-                    toastSuccess(json?.message);
-                    tableAnalisesAdl.draw();
-                }
-            });
-        })
+        ajaxDelete(url, 'Deseja remover a análise ADL "' + label + '"?', () => tableAnalisesAdl.draw());
     };
 
 </script>

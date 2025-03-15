@@ -116,7 +116,7 @@ use App\Enums\AnaliseIfeAmbiente\StatusEnum;
 <?= $this->section('scripts') ?>
 <script type="module">
 
-    let save_method, id_ambiente = '';
+    let id_ambiente = '';
 
     const modalAmbiente = new bootstrap.Modal('#modal_ambiente');
 
@@ -147,79 +147,35 @@ use App\Enums\AnaliseIfeAmbiente\StatusEnum;
     });
 
     window.addAmbienteInterno = () => {
-        save_method = 'add';
+        id_ambiente = '';
         $('#form_ambiente')[0].reset();
         clearErrors('#form_ambiente');
-        modalAmbiente.show();
         $('#modal_ambiente .modal-title').text('Novo ambiente interno');
+        modalAmbiente.show();
     };
 
     window.editAmbienteInterno = (url) => {
-        $.ajax({
-            url: url,
-            type: 'GET',
-            dataType: 'json',
-            beforeSend: () => {
-                save_method = 'update';
-                $('#form_ambiente')[0].reset();
-                clearErrors('#form_ambiente');
-            },
-            success: json => {
-                fillForm('#form_ambiente', json);
-                $('#peso').trigger('change');
-                id_ambiente = json.id;
-                $('#modal_ambiente .modal-title').text('Editar ambiente interno');
-                modalAmbiente.show();
-            }
+        ajaxEdit(url, '#form_ambiente', json => {
+            $('#peso').trigger('change');
+            id_ambiente = json.id;
+            $('#modal_ambiente .modal-title').text('Editar ambiente interno');
+            modalAmbiente.show();
         });
     };
 
     window.saveAmbienteInterno = () => {
-        if (!formValidate('#form_ambiente')) {
-            return false;
-        }
-        let url, type;
-        if (save_method === 'add') {
-            url = '<?= url_to('analises_ife.ambientes.create') ?>'
-            type = 'POST';
-        } else {
-            url = ('<?= url_to('analises_ife.ambientes.update', 0) ?>').replace('0', id_ambiente);
-            type = 'PUT';
-        }
-        $.ajax({
-            url: url,
-            type: type,
-            data: $('#form_ambiente').serialize(),
-            dataType: 'json',
-            beforeSend: () => {
-                $('#btnSaveAmbiente').text('Salvando...');
-            },
-            success: json => {
-                toastSuccess(json?.message);
+        ajaxSave(id_ambiente,
+            '<?= url_to('analises_ife.ambientes.update', 0) ?>',
+            '<?= url_to('analises_ife.ambientes.create') ?>',
+            '#form_ambiente', () => {
                 modalAmbiente.hide();
                 tableAnalisesIfe.draw();
-            },
-            error: event => {
-                showErrors('#form_ambiente', event);
-            },
-            complete: () => {
-                $('#btnSaveAmbiente').text('Salvar');
             }
-        });
+        );
     };
 
     window.deleteAmbienteInterno = (url, label) => {
-        confirmDeletion('Deseja remover o ambiente interno "' + label + '"?', () => {
-            $.ajax({
-                url: url,
-                type: 'DELETE',
-                dataType: 'json',
-                success: json => {
-                    toastSuccess(json?.message);
-                    tableAnalisesIfe.draw();
-                }
-            });
-        })
+        ajaxDelete(url, 'Deseja remover o ambiente interno "' + label + '"?', () => tableAnalisesIfe.draw());
     };
 
 </script>

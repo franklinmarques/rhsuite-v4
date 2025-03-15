@@ -95,7 +95,7 @@
 <?= $this->section('scripts') ?>
 <script type="module">
 
-    let save_method, id_analise_swot = '';
+    let id_analise_swot = '';
 
     const modalAnaliseSwot = new bootstrap.Modal('#modal_analise_swot');
 
@@ -132,78 +132,34 @@
     });
 
     window.addAnaliseSwot = () => {
-        save_method = 'add';
+        id_analise_swot = '';
         $('#form_analise_swot')[0].reset();
         clearErrors('#form_analise_swot');
-        modalAnaliseSwot.show();
         $('#modal_analise_swot .modal-title').text('Nova análise SWOT');
+        modalAnaliseSwot.show();
     };
 
     window.editAnaliseSwot = (url) => {
-        $.ajax({
-            url: url,
-            type: 'GET',
-            dataType: 'json',
-            beforeSend: () => {
-                save_method = 'update';
-                $('#form_analise_swot')[0].reset();
-                clearErrors('#form_analise_swot');
-            },
-            success: json => {
-                fillForm('#form_analise_swot', json);
-                id_analise_swot = json.id;
-                $('#modal_analise_swot .modal-title').text('Editar análise SWOT');
-                modalAnaliseSwot.show();
-            }
+        ajaxEdit(url, '#form_analise_swot', json => {
+            id_analise_swot = json.id;
+            $('#modal_analise_swot .modal-title').text('Editar análise SWOT');
+            modalAnaliseSwot.show();
         });
     };
 
     window.saveAnaliseSwot = () => {
-        if (!formValidate('#form_analise_swot')) {
-            return false;
-        }
-        let url, type;
-        if (save_method === 'add') {
-            url = '<?= url_to('analises_swot.create') ?>'
-            type = 'POST';
-        } else {
-            url = ('<?= url_to('analises_swot.update', 0) ?>').replace('0', id_analise_swot);
-            type = 'PUT';
-        }
-        $.ajax({
-            url: url,
-            type: type,
-            data: $('#form_analise_swot').serialize(),
-            dataType: 'json',
-            beforeSend: () => {
-                $('#btnSaveAnaliseSwot').text('Salvando...');
-            },
-            success: json => {
-                toastSuccess(json?.message);
+        ajaxSave(id_analise_swot,
+            '<?= url_to('analises_swot.update', 0) ?>',
+            '<?= url_to('analises_swot.create') ?>',
+            '#form_analise_swot', () => {
                 modalAnaliseSwot.hide();
                 tableAnalisesSwot.draw();
-            },
-            error: event => {
-                showErrors('#form_analise_swot', event);
-            },
-            complete: () => {
-                $('#btnSaveAnaliseSwot').text('Salvar');
             }
-        });
+        );
     };
 
     window.deleteAnaliseSwot = (url, label) => {
-        confirmDeletion('Deseja remover a análise SWOT "' + label + '"?', () => {
-            $.ajax({
-                url: url,
-                type: 'DELETE',
-                dataType: 'json',
-                success: json => {
-                    toastSuccess(json?.message);
-                    tableAnalisesSwot.draw();
-                }
-            });
-        })
+        ajaxDelete(url, 'Deseja remover a análise SWOT "' + label + '"?', () => tableAnalisesSwot.draw());
     };
 
 </script>

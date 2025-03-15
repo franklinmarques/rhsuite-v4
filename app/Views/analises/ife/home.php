@@ -94,7 +94,7 @@
 <?= $this->section('scripts') ?>
 <script type="module">
 
-    let save_method, id_analise_ife = '';
+    let id_analise_ife = '';
 
     const modalAnaliseIfe = new bootstrap.Modal('#modal_analise_ife');
 
@@ -131,78 +131,34 @@
     });
 
     window.addAnaliseIfe = () => {
-        save_method = 'add';
+        id_analise_ife = '';
         $('#form_analise_ife')[0].reset();
         clearErrors('#form_analise_ife');
-        modalAnaliseIfe.show();
         $('#modal_analise_ife .modal-title').text('Nova análise IFE');
+        modalAnaliseIfe.show();
     };
 
     window.editAnaliseIfe = (url) => {
-        $.ajax({
-            url: url,
-            type: 'GET',
-            dataType: 'json',
-            beforeSend: () => {
-                save_method = 'update';
-                $('#form_analise_ife')[0].reset();
-                clearErrors('#form_analise_ife');
-            },
-            success: json => {
-                fillForm('#form_analise_ife', json);
-                id_analise_ife = json.id;
-                $('#modal_analise_ife .modal-title').text('Editar análise IFE');
-                modalAnaliseIfe.show();
-            }
+        ajaxEdit(url, '#form_analise_ife', json => {
+            id_analise_ife = json.id;
+            $('#modal_analise_ife .modal-title').text('Editar análise IFE');
+            modalAnaliseIfe.show();
         });
     };
 
     window.saveAnaliseIfe = () => {
-        if (!formValidate('#form_analise_ife')) {
-            return false;
-        }
-        let url, type;
-        if (save_method === 'add') {
-            url = '<?= url_to('analises_ife.create') ?>'
-            type = 'POST';
-        } else {
-            url = ('<?= url_to('analises_ife.update', 0) ?>').replace('0', id_analise_ife);
-            type = 'PUT';
-        }
-        $.ajax({
-            url: url,
-            type: type,
-            data: $('#form_analise_ife').serialize(),
-            dataType: 'json',
-            beforeSend: () => {
-                $('#btnSaveAnaliseIfe').text('Salvando...');
-            },
-            success: json => {
-                toastSuccess(json?.message);
+        ajaxSave(id_analise_ife,
+            '<?= url_to('analises_ife.update', 0) ?>',
+            '<?= url_to('analises_ife.create') ?>',
+            '#form_analise_ife', () => {
                 modalAnaliseIfe.hide();
                 tableAnalisesIfe.draw();
-            },
-            error: event => {
-                showErrors('#form_analise_ife', event);
-            },
-            complete: () => {
-                $('#btnSaveAnaliseIfe').text('Salvar');
             }
-        });
+        );
     };
 
     window.deleteAnaliseIfe = (url, label) => {
-        confirmDeletion('Deseja remover a análise IFE "' + label + '"?', () => {
-            $.ajax({
-                url: url,
-                type: 'DELETE',
-                dataType: 'json',
-                success: json => {
-                    toastSuccess(json?.message);
-                    tableAnalisesIfe.draw();
-                }
-            });
-        })
+        ajaxDelete(url, 'Deseja remover a análise IFE "' + label + '"?', () => tableAnalisesIfe.draw());
     };
 
 </script>
