@@ -1020,42 +1020,18 @@ use App\Enums\Usuario\TipoEnum;
         });
     };
 
-    window.editRequisicaoDePessoal = (url) => {
-        $.ajax({
-            url: url,
-            type: 'GET',
-            dataType: 'json',
-            beforeSend: () => {
-                save_method = 'update';
-                $('#form_requisicao_de_pessoal')[0].reset();
-                clearErrors('#form_requisicao_de_pessoal');
-                $('#form_requisicao_de_pessoal.form-group').removeClass('has-error');
-                $('#form_requisicao_de_pessoal .help-block').empty();
-            },
-            success: json => {
-                fillForm('#form_requisicao_de_pessoal', json);
-                id_requisicao_de_pessoal = json.id;
-                $('#modal_requisicao_de_pessoal .modal-title').text('Editar requisição de pessoal');
-                modalRequisicaoDePessoal.show();
-            }
+    window.editRequisicaoDePessoal = url => {
+        ajaxEdit(url, '#form_requisicao_de_pessoal', ({id}) => {
+            id_requisicao_de_pessoal = id;
+            $('#modal_requisicao_de_pessoal .modal-title').text('Editar requisição de pessoal');
+            modalRequisicaoDePessoal.show();
         });
     };
 
     window.editStatus = (url) => {
-        $.ajax({
-            url: url,
-            type: 'GET',
-            dataType: 'json',
-            beforeSend: () => {
-                save_method = 'update';
-                $('#form_status')[0].reset();
-                clearErrors('#form_status');
-            },
-            success: json => {
-                fillForm('#form_status', json);
-                id_requisicao_de_pessoal = json.id;
-                modalStatus.show();
-            }
+        ajaxEdit(url, '#form_status', ({id}) => {
+            id_requisicao_de_pessoal = id;
+            modalStatus.show();
         });
     };
 
@@ -1114,79 +1090,27 @@ use App\Enums\Usuario\TipoEnum;
     }
 
     window.saveRequisicaoDePessoal = () => {
-        if (!formValidate('#form_requisicao_de_pessoal')) {
-            return false;
-        }
-        let url, type;
-        if (save_method === 'add') {
-            url = '<?= url_to('requisicoes_de_pessoal.create') ?>'
-            type = 'POST';
-        } else {
-            url = ('<?= url_to('requisicoes_de_pessoal.update', 0) ?>').replace('0', id_requisicao_de_pessoal);
-            type = 'PUT';
-        }
-        $.ajax({
-            url: url,
-            type: type,
-            data: $('#form_requisicao_de_pessoal').serialize(),
-            dataType: 'json',
-            beforeSend: () => {
-                clearErrors('#form_requisicao_de_pessoal');
-                $('#btnSaveRequisicaoDePessoal').text('Salvando...');
-            },
-            success: json => {
-                toastSuccess(json?.message);
+        ajaxSave(id_requisicao_de_pessoal,
+            '<?= url_to('requisicoes_de_pessoal.update', 0) ?>',
+            '<?= url_to('requisicoes_de_pessoal.create') ?>',
+            '#form_requisicao_de_pessoal', () => {
                 modalRequisicaoDePessoal.hide();
                 tableRequisicoesDePessoal.draw();
-            },
-            error: event => {
-                showErrors('#form_requisicao_de_pessoal', event);
-            },
-            complete: () => {
-                $('#btnSaveRequisicaoDePessoal').text('Salvar');
             }
-        });
+        );
     };
 
     window.saveStatus = () => {
-        $.ajax({
-            url: ('<?= url_to('requisicoes_de_pessoal.save_status', 0) ?>').replace('0', id_requisicao_de_pessoal),
-            type: 'POST',
-            data: $('#form_status').serialize(),
-            dataType: 'json',
-            beforeSend: () => {
-                clearErrors('#form_status');
-                $('#btnSaveStatus').text('Salvando...');
-            },
-            success: (json, textStatus) => {
-                if (textStatus === 'nocontent') {
-                    toastInfo('Não há alterações a serem salvas.');
-                } else {
-                    toastSuccess(json?.message);
-                    modalStatus.hide();
-                }
-            },
-            error: event => {
-                showErrors('#form_status', event);
-            },
-            complete: () => {
-                $('#btnSaveStatus').text('Salvar');
+        ajaxUpdate(id_requisicao_de_pessoal,
+            '<?= url_to('requisicoes_de_pessoal.save_status', 0) ?>',
+            '#form_status', () => {
+                modalStatus.hide();
             }
-        });
+        );
     };
 
     window.deleteRequisicaoDePessoal = (url, label) => {
-        confirmDeletion('Deseja remover a requisição de pessoal "#' + label + '"?', () => {
-            $.ajax({
-                url: url,
-                type: 'DELETE',
-                dataType: 'json',
-                success: json => {
-                    toastSuccess(json?.message);
-                    tableRequisicoesDePessoal.draw();
-                }
-            });
-        })
+        ajaxDelete(url, 'Deseja remover a requisição de pessoal "#' + label + '"?', () => tableRequisicoesDePessoal.draw());
     };
 
     window.publicarVagaConfidencial = (url, id) => {
