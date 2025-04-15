@@ -216,7 +216,7 @@ class Home extends BaseController
                         <link href=\"$baseUrl\" rel='stylesheet'>
                         <title></title>
                     </head>                     
-                    <body oncontextmenu='return false' onselectstart='return false' ondragstart='return false'>
+                    <body oncontextmenu='return false' onselect='return false' ondragstart='return false'>
                         <div style='font-family: open-sans, sans-serif; text-align: justify;'>";
         foreach ($arrTexto as $texto) {
             $html .= empty(trim($texto)) ? '<br/>' : "<div style='text-indent: 23px;'>" . $texto . '</div>';
