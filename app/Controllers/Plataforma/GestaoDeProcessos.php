@@ -2,7 +2,7 @@
 
 namespace App\Controllers\Plataforma;
 
-use App\Cells\ActionCell;
+use App\Cells\ButtonCell;
 use App\Controllers\BaseController;
 use App\Entities\Abcbr304ProcessoEntity;
 use App\Libraries\DataTables;
@@ -36,11 +36,11 @@ class GestaoDeProcessos extends BaseController
             $data[] = [
                 $urlPagina = $urlPaginas[$row->url_pagina] ?? $row->url_pagina,
                 $row->orientacoes_gerais,
-                ActionCell::edit(
+                ButtonCell::edit(
                     onclick: "editProcesso('" . url_to('gestao_de_processos.edit', $row->id) . "')",
                     title: 'Editar processo'
                 ) .
-                ActionCell::delete(
+                ButtonCell::delete(
                     onclick: "deleteProcesso('" . url_to('gestao_de_processos.delete', $row->id) . "', '$urlPagina')",
                     title: 'Excluir processo'
                 ),

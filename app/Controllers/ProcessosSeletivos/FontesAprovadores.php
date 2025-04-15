@@ -2,7 +2,7 @@
 
 namespace App\Controllers\ProcessosSeletivos;
 
-use App\Cells\ActionCell;
+use App\Cells\ButtonCell;
 use App\Controllers\BaseController;
 use App\Entities\RequisicaoDePessoalAprovadorEntity;
 use App\Entities\RequisicaoDePessoalFonteEntity;
@@ -30,11 +30,11 @@ class FontesAprovadores extends BaseController
         foreach ($output->data as $row) {
             $data[] = [
                 $row->nome,
-                ActionCell::edit(
+                ButtonCell::edit(
                     onclick: "editFonte('" . url_to('fontes_aprovadores.edit_fonte', $row->id) . "')",
                     title: 'Editar fonte'
                 ) .
-                ActionCell::delete(
+                ButtonCell::delete(
                     onclick: "deleteFonte('" . url_to('fontes_aprovadores.delete_fonte', $row->id) . "', '$row->nome')",
                     title: 'Excluir fonte'
                 ),
@@ -57,7 +57,7 @@ class FontesAprovadores extends BaseController
         foreach ($output->data as $row) {
             $data[] = [
                 $row->nome,
-                ActionCell::delete(
+                ButtonCell::delete(
                     onclick: "deleteAprovador('" . url_to('fontes_aprovadores.delete_aprovador', $row->id_usuario) . "', '$row->nome')",
                     title: 'Excluir aprovador(a)'
                 ),

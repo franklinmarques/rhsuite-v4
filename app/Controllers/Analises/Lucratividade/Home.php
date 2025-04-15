@@ -2,7 +2,7 @@
 
 namespace App\Controllers\Analises\Lucratividade;
 
-use App\Cells\ActionCell;
+use App\Cells\ButtonCell;
 use App\Controllers\BaseController;
 use App\Entities\AnaliseLucratividadeEntity;
 use App\Libraries\DataTables;
@@ -30,20 +30,20 @@ class Home extends BaseController
             $data[] = [
                 $row->nome,
                 $row->data_de,
-                ActionCell::edit(
+                ButtonCell::edit(
                     onclick: "editAnaliseLucratividade('" . url_to('analises_lucratividade.edit', $row->id ?? 0) . "')",
                     title: 'Editar análise IFE'
                 ) .
-                ActionCell::delete(
+                ButtonCell::delete(
                     onclick: "deleteAnaliseLucratividade('" . url_to('analises_lucratividade.delete', $row->id ?? 0) . "', '$row->nome')",
                     title: 'Excluir análise IFE'
                 ) .
-                ActionCell::goTo(
+                ButtonCell::goTo(
                     href: url_to('analises_lucratividade.edit', $row->id),
                     title: 'Mercados/clientes',
                     text: 'Mercados/clientes'
                 ) .
-                ActionCell::goTo(
+                ButtonCell::goTo(
                     href: url_to('analises_lucratividade.edit', $row->id),
                     title: 'Mapa mercados/clientes',
                     text: 'Mapa mercados/clientes'

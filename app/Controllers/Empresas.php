@@ -2,7 +2,7 @@
 
 namespace App\Controllers;
 
-use App\Cells\ActionCell;
+use App\Cells\ButtonCell;
 use App\Entities\UsuarioEntity;
 use App\Enums\Usuario\EmpresaStatusEnum;
 use App\Enums\Usuario\TipoEnum;
@@ -33,21 +33,21 @@ class Empresas extends BaseController
                 $row->nome,
                 $row->email,
                 $row->status,
-                ActionCell::goTo(
+                ButtonCell::goTo(
                     href: url_to('empresas.edit', $row->id),
                     title: 'Editar empresa',
                     icon: 'pencil'
                 ) .
-                ActionCell::delete(
+                ButtonCell::delete(
                     onclick: "deleteEmpresa('" . url_to('empresas.delete', $row->id) . "', '$row->nome')",
                     title: 'Excluir empresa'
                 ) .
-                ActionCell::open(
+                ButtonCell::open(
                     href: url_to('/'),
                     title: 'Estatísticas da empresa',
                     icon: 'chart-line',
                 ) .
-                ActionCell::open(
+                ButtonCell::open(
                     href: url_to('/'),
                     title: 'Treinamentos da empresa',
                     icon: 'graduation-cap'

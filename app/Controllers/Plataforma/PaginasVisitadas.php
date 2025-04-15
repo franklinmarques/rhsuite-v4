@@ -2,7 +2,7 @@
 
 namespace App\Controllers\Plataforma;
 
-use App\Cells\ActionCell;
+use App\Cells\ButtonCell;
 use App\Controllers\BaseController;
 use App\Controllers\FiltersTrait;
 use App\Enums\Usuario\TipoVinculoEnum;
@@ -77,7 +77,7 @@ class PaginasVisitadas extends BaseController
                 $row->tipo_vinculo ?? str_replace('_', ' ', ucfirst($row->tipo_usuario)),
                 $row->url_pagina,
                 $row->data_hora_acesso_de,
-                ActionCell::delete(
+                ButtonCell::delete(
                     onclick: "deletePaginaVisitada('" . url_to('paginas_visitadas.delete', $row->id) . "', $row->id)",
                     title: 'Excluir acesso',
                     disabled: $desabilitarDelecao

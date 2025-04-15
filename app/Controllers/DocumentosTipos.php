@@ -2,7 +2,7 @@
 
 namespace App\Controllers;
 
-use App\Cells\ActionCell;
+use App\Cells\ButtonCell;
 use App\Entities\DocumentoTipoEntity;
 use App\Enums\DocumentoTipo\TipoEnum;
 use App\Libraries\DataTables;
@@ -31,11 +31,11 @@ class DocumentosTipos extends BaseController
                 $row->id,
                 $row->categoria,
                 $row->descricao,
-                ActionCell::edit(
+                ButtonCell::edit(
                     onclick: "editDocumentoTipo('" . url_to('documento_tipos.edit', $row->id) . "')",
                     title: 'Editar tipo de documento'
                 ) .
-                ActionCell::delete(
+                ButtonCell::delete(
                     onclick: "deleteDocumentoTipo('" . url_to('documento_tipos.delete', $row->id) . "', $row->id)",
                     title: 'Excluir tipo de documento'
                 ),

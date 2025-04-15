@@ -2,7 +2,7 @@
 
 namespace App\Controllers\Analises\Percepcao;
 
-use App\Cells\ActionCell;
+use App\Cells\ButtonCell;
 use App\Controllers\BaseController;
 use App\Entities\AnalisePercepcaoEntity;
 use App\Enums\AnalisePercepcao\TipoEnum;
@@ -34,35 +34,35 @@ class Home extends BaseController
                 $row->nome,
                 $row->data_de,
                 $row->tipo,
-                ActionCell::edit(
+                ButtonCell::edit(
                     onclick: "editAnalisePercepcao('" . url_to('analises_percepcao.edit', $row->id ?? 0) . "')",
                     title: 'Editar análise percepção'
                 ) .
-                ActionCell::delete(
+                ButtonCell::delete(
                     onclick: "deleteAnalisePercepcao('" . url_to('analises_percepcao.delete', $row->id ?? 0) . "', '$row->nome')",
                     title: 'Excluir análise percepção'
                 ) .
-                ActionCell::goTo(
+                ButtonCell::goTo(
                     href: url_to('analises_percepcao.edit', $row->id),
                     title: 'Atributos',
                     text: 'Atributos'
                 ) .
-                ActionCell::goTo(
+                ButtonCell::goTo(
                     href: url_to('analises_percepcao.edit', $row->id),
                     title: 'Concorrentes',
                     text: 'Concorrentes'
                 ) .
-                ActionCell::goTo(
+                ButtonCell::goTo(
                     href: url_to('analises_percepcao.edit', $row->id),
                     title: 'Grupos',
                     text: 'Grupos'
                 ) .
-                ActionCell::goTo(
+                ButtonCell::goTo(
                     href: url_to('analises_percepcao.edit', $row->id),
                     title: 'Pontuação',
                     text: 'Pontuação'
                 ) .
-                ActionCell::goTo(
+                ButtonCell::goTo(
                     href: url_to('analises_percepcao.edit', $row->id),
                     title: 'Mapa consolidado',
                     text: 'Mapa consolidado'

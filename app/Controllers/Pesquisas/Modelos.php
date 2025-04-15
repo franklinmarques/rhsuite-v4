@@ -2,7 +2,7 @@
 
 namespace App\Controllers\Pesquisas;
 
-use App\Cells\ActionCell;
+use App\Cells\ButtonCell;
 use App\Controllers\BaseController;
 use App\Entities\PesquisaModeloEntity;
 use App\Enums\PesquisaModelo\TipoEnum;
@@ -43,30 +43,30 @@ class Modelos extends BaseController
             $data[] = [
                 $row->nome,
                 $tipos[$row->tipo] ?? null,
-                ActionCell::edit(
+                ButtonCell::edit(
                     onclick: "editModelo('" . url_to('pesquisas.modelos.edit', $row->id) . "')",
                     title: 'Editar modelo de pesquisa'
                 ) .
-                ActionCell::delete(
+                ButtonCell::delete(
                     onclick: "deleteModelo('" . url_to('pesquisas.modelos.delete', $row->id) . "', '$row->nome')",
                     title: 'Excluir modelo de pesquisa',
                     disabled: $row->exclusao_bloqueada
                 ) .
-                ActionCell::goTo(
+                ButtonCell::goTo(
                     href: url_to('pesquisas.modelos.instrucoes', $row->id),
                     title: 'Editar instruções',
                     text: 'Instruções',
                     icon: 'pencil',
                     disabled: $row->exclusao_bloqueada
                 ) .
-                ActionCell::goTo(
+                ButtonCell::goTo(
                     href: url_to($urls[$row->tipo] ?? 'pesquisas.questoes', $row->id),
                     title: 'Gerenciar questões',
                     text: 'Questões',
                     icon: 'list',
                     disabled: $row->exclusao_bloqueada
                 ) .
-                ActionCell::goTo(
+                ButtonCell::goTo(
                     href: url_to($urlEstilo = $urlsEstilo[$row->tipo] ?? '/', $row->id),
                     title: 'Configurar estilos',
                     text: 'Estilos',

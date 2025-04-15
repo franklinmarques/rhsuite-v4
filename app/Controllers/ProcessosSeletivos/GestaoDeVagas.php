@@ -2,7 +2,7 @@
 
 namespace App\Controllers\ProcessosSeletivos;
 
-use App\Cells\ActionCell;
+use App\Cells\ButtonCell;
 use App\Controllers\BaseController;
 use App\Entities\GestaoDeVagaEntity;
 use App\Enums\GestaoDeVaga\StatusEnum;
@@ -50,11 +50,11 @@ class GestaoDeVagas extends BaseController
                 $row->quantidade,
                 $row->cidade_vaga,
                 $row->bairro_vaga,
-                ActionCell::edit(
+                ButtonCell::edit(
                     onclick: "editVaga('" . url_to('gestao_de_vagas.edit', $row->codigo) . "')",
                     title: 'Editar vaga'
                 ) .
-                ActionCell::delete(
+                ButtonCell::delete(
                     onclick: "deleteVaga('" . url_to('gestao_de_vagas.delete', $row->codigo) . "', '$row->codigo')",
                     title: 'Excluir vaga'
                 ),

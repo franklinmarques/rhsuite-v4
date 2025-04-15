@@ -2,7 +2,7 @@
 
 namespace App\Controllers\Analises\Ife;
 
-use App\Cells\ActionCell;
+use App\Cells\ButtonCell;
 use App\Controllers\BaseController;
 use App\Entities\AnaliseIfeAmbienteEntity;
 use App\Enums\AnaliseIfeAmbiente\StatusEnum;
@@ -44,11 +44,11 @@ class Ambientes extends BaseController
                 $row->data_de,
                 $row->status,
                 $row->ponto_fraco_forte,
-                ActionCell::edit(
+                ButtonCell::edit(
                     onclick: "editAmbienteInterno('" . url_to('analises_ife.ambientes.edit', $row->id ?? 0) . "')",
                     title: 'Editar tipo de ponto'
                 ) .
-                ActionCell::delete(
+                ButtonCell::delete(
                     onclick: "deleteAmbienteInterno('" . url_to('analises_ife.ambientes.delete', $row->id ?? 0) . "', '$row->nome')",
                     title: 'Excluir tipo de ponto'
                 ),

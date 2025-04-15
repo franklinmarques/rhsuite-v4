@@ -2,6 +2,7 @@
 
 namespace App\Controllers;
 
+use App\Cells\ButtonCell;
 use App\Cells\ActionCell;
 use App\Entities\EmpresaCargoEntity;
 use App\Entities\EmpresaFuncaoEntity;
@@ -30,31 +31,31 @@ class CargosFuncoes extends BaseController
             ->getCompiledSelect();
         $output = (new DataTables)->query($sql);
         $data = [];
-        foreach ($output->data as $row) {
+        foreach ($output->data as $k => $row) {
             $data[] = [
                 $row->cargo,
                 $row->familia_cbo,
-                ActionCell::edit(
+                ButtonCell::edit(
                     onclick: "editCargo('" . url_to('cargos_funcoes.edit_cargo', $row->id) . "')",
                     title: 'Editar cargo'
                 ) .
-                ActionCell::delete(
+                ButtonCell::delete(
                     onclick: "deleteCargo('" . url_to('cargos_funcoes.delete_cargo', $row->id) . "', '$row->cargo')",
                     title: 'Excluir cargo'
                 ) .
-                ActionCell::new(
+                ButtonCell::new(
                     onclick: "addFuncao('" . url_to('cargos_funcoes.new_funcao', $row->id) . "')",
                     title: 'Criar função',
                     text: 'Função',
                 ),
                 $row->funcao,
                 $row->ocupacao_cbo,
-                ActionCell::edit(
+                ButtonCell::edit(
                     onclick: "editFuncao('" . url_to('cargos_funcoes.edit_funcao', $row->id_funcao ?? 0) . "')",
                     title: 'Editar função',
                     disabled: is_null($row->id_funcao)
                 ) .
-                ActionCell::delete(
+                ButtonCell::delete(
                     onclick: "deleteFuncao('" . url_to('cargos_funcoes.delete_funcao', $row->id_funcao ?? 0) . "', '$row->funcao')",
                     title: 'Excluir função',
                     disabled: is_null($row->id_funcao)

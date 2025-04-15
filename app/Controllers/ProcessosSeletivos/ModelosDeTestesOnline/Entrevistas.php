@@ -2,7 +2,7 @@
 
 namespace App\Controllers\ProcessosSeletivos\ModelosDeTestesOnline;
 
-use App\Cells\ActionCell;
+use App\Cells\ButtonCell;
 use App\Controllers\BaseController;
 use App\Entities\RecrutamentoPerguntaEntity;
 use App\Enums\RecrutamentoModelo\TipoEnum;
@@ -54,11 +54,11 @@ class Entrevistas extends BaseController
                 $index,
                 $row->competencia,
                 $row->pergunta,
-                ActionCell::edit(
+                ButtonCell::edit(
                     onclick: "editQuestao('" . url_to('modelos_de_testes_online_entrevistas.edit', $row->id_modelo, $row->competencia) . "')",
                     title: 'Editar questão dissertativa',
                 ) .
-                ActionCell::delete(
+                ButtonCell::delete(
                     onclick: "deleteQuestao('" . url_to('modelos_de_testes_online_entrevistas.delete', $row->id_modelo, $row->competencia) . "', '$index')",
                     title: 'Excluir questão dissertativa'
                 ),

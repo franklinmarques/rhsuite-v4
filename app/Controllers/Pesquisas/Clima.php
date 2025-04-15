@@ -2,7 +2,7 @@
 
 namespace App\Controllers\Pesquisas;
 
-use App\Cells\ActionCell;
+use App\Cells\ButtonCell;
 use App\Entities\PesquisaEntity;
 use App\Enums\PesquisaModelo\TipoEnum;
 use App\Libraries\DataTables;
@@ -37,26 +37,26 @@ class Clima extends Home
                 $row->nome,
                 $row->data_inicio_de,
                 $row->data_termino_de,
-                ActionCell::edit(
+                ButtonCell::edit(
                     onclick: "editPesquisa('" . url_to('pesquisas.clima.edit', $row->id) . "')",
                     title: 'Editar modelo de pesquisa'
                 ) .
-                ActionCell::delete(
+                ButtonCell::delete(
                     onclick: "deletePesquisa('" . url_to('pesquisas.clima.delete', $row->id) . "', '$row->nome')",
                     title: 'Excluir modelo de pesquisa',
                 ) .
-                ActionCell::edit(
+                ButtonCell::edit(
                     onclick: "editParticipantes('" . url_to('pesquisas.modelos.edit', $row->id) . "')",
                     title: 'Editar participantes',
                     text: 'Participantes'
                 ) .
-                ActionCell::goTo(
+                ButtonCell::goTo(
                     href: url_to('pesquisas.modelos.instrucoes', $row->id),
                     title: 'Editar instruções',
                     text: 'Relatórios',
                     icon: 'pencil'
                 ) .
-                ActionCell::goTo(
+                ButtonCell::goTo(
                     href: url_to('pesquisas.questoes', $row->id),
                     title: 'Gerenciar questões',
                     text: 'Status',

@@ -2,7 +2,7 @@
 
 namespace App\Controllers\ProcessosSeletivos\ModelosDeTestesOnline;
 
-use App\Cells\ActionCell;
+use App\Cells\ButtonCell;
 use App\Controllers\BaseController;
 use App\Entities\RecrutamentoAlternativaEntity;
 use App\Entities\RecrutamentoPerguntaEntity;
@@ -53,11 +53,11 @@ class Eneagrama extends BaseController
             $data[] = [
                 $index,
                 $row->pergunta,
-                ActionCell::edit(
+                ButtonCell::edit(
                     onclick: "editPergunta('" . url_to('modelos_de_testes_online_eneagrama.edit_pergunta', $row->id) . "')",
                     title: 'Editar pergunta'
                 ) .
-                ActionCell::delete(
+                ButtonCell::delete(
                     onclick: "deletePergunta('" . url_to('modelos_de_testes_online_eneagrama.delete_pergunta', $row->id) . "', '$index')",
                     title: 'Excluir pergunta'
                 )

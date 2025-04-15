@@ -2,7 +2,7 @@
 
 namespace App\Controllers\Atividades\Processos;
 
-use App\Cells\ActionCell;
+use App\Cells\ButtonCell;
 use App\Controllers\BaseController;
 use App\Controllers\FiltersTrait;
 use App\Entities\Abcbr304ProcessoEntity;
@@ -268,30 +268,30 @@ class Home extends BaseController
                 $row->data_fechamento_de,
                 ($isMobile ? '' :
                     ($row->id_atividade_mae ?
-                        ActionCell::edit(
+                        ButtonCell::edit(
                             onclick: "editAtividadeFilha('" . url_to('processos_de_atividades.edit', $row->id) . "')",
                             title: 'Editar atividade filha',
                             disabled: $desabilitarBotoes
                         ) :
-                        ActionCell::edit(
+                        ButtonCell::edit(
                             onclick: "editAtividadeMae('" . url_to('processos_de_atividades.edit', $row->id) . "')",
                             title: 'Editar atividade mãe'
                         )
                     ) .
                     ($row->id_atividade_mae ? '' :
-                        ActionCell::new(
+                        ButtonCell::new(
                             onclick: "addAtividadeFilha('" . url_to('processos_de_atividades.edit', $row->id) . "')",
                             title: 'Cadastrar atividade(s) filha(s)',
                             disabled: $desabilitarBotoes
                         )
                     ) .
-                    ActionCell::delete(
+                    ButtonCell::delete(
                         onclick: "deleteAtividade('" . url_to('requisicoes_de_pessoal.delete', $row->id) . "', $row->id)",
                         title: 'Excluir atividade',
                         disabled: $desabilitarBotoes
                     )
                 ) .
-                ActionCell::update(
+                ButtonCell::update(
                     onclick: "finalizaAtividade('" . $row->id . "', '$row->id')",
                     title: 'Finalizar',
                     text: '<i class="fa fa-check"></i></button>',

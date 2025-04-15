@@ -2,7 +2,7 @@
 
 namespace App\Controllers;
 
-use App\Cells\ActionCell;
+use App\Cells\ButtonCell;
 use App\Entities\BibliotecaEntity;
 use App\Enums\Biblioteca\TipoEnum;
 use App\Libraries\DataTables;
@@ -31,11 +31,11 @@ class Biblioteca extends BaseController
                 $row->id,
                 $row->titulo,
                 $row->disciplina,
-                ActionCell::edit(
+                ButtonCell::edit(
                     onclick: "editBiblioteca('" . url_to('biblioteca.edit', $row->id) . "')",
                     title: 'Editar biblioteca'
                 ) .
-                ActionCell::delete(
+                ButtonCell::delete(
                     onclick: "deleteBiblioteca('" . url_to('biblioteca.delete', $row->id) . "', $row->id)",
                     title: 'Excluir biblioteca'
                 ),

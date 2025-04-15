@@ -2,7 +2,7 @@
 
 namespace App\Controllers\Analises\Multicriterios;
 
-use App\Cells\ActionCell;
+use App\Cells\ButtonCell;
 use App\Controllers\BaseController;
 use App\Entities\AnaliseMulticriterioEntity;
 use App\Libraries\DataTables;
@@ -30,35 +30,35 @@ class Home extends BaseController
             $data[] = [
                 $row->nome,
                 $row->data_de,
-                ActionCell::edit(
+                ButtonCell::edit(
                     onclick: "editAnaliseMulticriterio('" . url_to('analises_multicriterios.edit', $row->id ?? 0) . "')",
                     title: 'Editar análise multicritério'
                 ) .
-                ActionCell::delete(
+                ButtonCell::delete(
                     onclick: "deleteAnaliseMulticriterio('" . url_to('analises_multicriterios.delete', $row->id ?? 0) . "', '$row->nome')",
                     title: 'Excluir análise multicritério'
                 ) .
-                ActionCell::goTo(
+                ButtonCell::goTo(
                     href: url_to('analises_multicriterios.edit', $row->id),
                     title: 'Dimensões',
                     text: 'Dimensões'
                 ) .
-                ActionCell::goTo(
+                ButtonCell::goTo(
                     href: url_to('analises_multicriterios.edit', $row->id),
                     title: 'Critérios',
                     text: 'Critérios'
                 ) .
-                ActionCell::goTo(
+                ButtonCell::goTo(
                     href: url_to('analises_multicriterios.edit', $row->id),
                     title: 'Concorrentes',
                     text: 'Concorrentes'
                 ) .
-                ActionCell::goTo(
+                ButtonCell::goTo(
                     href: url_to('analises_multicriterios.edit', $row->id),
                     title: 'Peso/desempenho',
                     text: 'Peso/desempenho'
                 ) .
-                ActionCell::goTo(
+                ButtonCell::goTo(
                     href: url_to('analises_multicriterios.edit', $row->id),
                     title: 'Consolidação',
                     text: 'Consolidação'

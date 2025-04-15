@@ -2,7 +2,7 @@
 
 namespace App\Controllers\ProcessosSeletivos\ModelosDeTestesOnline;
 
-use App\Cells\ActionCell;
+use App\Cells\ButtonCell;
 use App\Controllers\BaseController;
 use App\Entities\RecrutamentoModeloEntity;
 use App\Enums\RecrutamentoModelo\AleatorizacaoEnum;
@@ -54,27 +54,27 @@ class Home extends BaseController
             $data[] = [
                 $row->nome,
                 $row->nome_tipo,
-                ActionCell::edit(
+                ButtonCell::edit(
                     onclick: "editTeste('" . url_to('modelos_de_testes_online.edit', $row->id) . "')",
                     title: 'Editar modelo de teste'
                 ) .
-                ActionCell::delete(
+                ButtonCell::delete(
                     onclick: "deleteTeste('" . url_to('modelos_de_testes_online.delete', $row->id) . "', '$row->nome')",
                     title: 'Excluir modelo de teste'
                 ) .
-                ActionCell::goTo(
+                ButtonCell::goTo(
                     href: url_to('modelos_de_testes_online_instrucoes', $row->id),
                     title: 'Editar instruções',
                     text: 'Instruções',
                     icon: 'pencil',
                 ) .
-                ActionCell::goTo(
+                ButtonCell::goTo(
                     href: url_to($questaoLink, $row->id),
                     title: $questaoTitle,
                     text: $questaoText,
                     icon: $questaoIcon,
                 ) .
-                ActionCell::print(
+                ButtonCell::print(
                     href: url_to('modelos_de_testes_online.print', $row->id),
                     title: 'Imprimir modelo de teste',
                 ),

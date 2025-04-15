@@ -2,7 +2,7 @@
 
 namespace App\Controllers\Analises\Efe;
 
-use App\Cells\ActionCell;
+use App\Cells\ButtonCell;
 use App\Controllers\BaseController;
 use App\Entities\AnaliseEfeEntity;
 use App\Libraries\DataTables;
@@ -30,25 +30,25 @@ class Home extends BaseController
             $data[] = [
                 $row->nome,
                 $row->data_de,
-                ActionCell::edit(
+                ButtonCell::edit(
                     onclick: "editAnaliseEfe('" . url_to('analises_efe.edit', $row->id ?? 0) . "')",
                     title: 'Editar análise EFE'
                 ) .
-                ActionCell::delete(
+                ButtonCell::delete(
                     onclick: "deleteAnaliseEfe('" . url_to('analises_efe.delete', $row->id ?? 0) . "', '$row->nome')",
                     title: 'Excluir análise EFE'
                 ) .
-                ActionCell::goTo(
+                ButtonCell::goTo(
                     href: url_to('analises_efe.edit', $row->id),
                     title: 'Riscos/oportunidades',
                     text: 'Riscos/oportunidades'
                 ) .
-                ActionCell::goTo(
+                ButtonCell::goTo(
                     href: url_to('analises_efe.edit', $row->id),
                     title: 'Peso/impacto',
                     text: 'Peso/impacto'
                 ) .
-                ActionCell::goTo(
+                ButtonCell::goTo(
                     href: url_to('analises_efe.edit', $row->id),
                     title: 'Consolidação EFE',
                     text: 'Consolidação EFE'

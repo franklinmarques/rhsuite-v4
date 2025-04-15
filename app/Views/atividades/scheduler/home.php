@@ -296,21 +296,10 @@ use App\Cells\FileinputCell;
     };
 
     window.editAtividade = (url) => {
-        $.ajax({
-            url: url,
-            type: 'GET',
-            dataType: 'json',
-            beforeSend: () => {
-                save_method = 'update';
-                $('#form_atividade')[0].reset();
-                clearErrors('#form_atividade');
-            },
-            success: json => {
-                fillForm('#form_atividade', json);
-                id_atividade = json.id;
-                $('#modal_atividade .modal-title').text('Editar atividade');
-                modalAtividade.show('');
-            }
+        ajaxEdit(url, '#form_atividade', json => {
+            id_atividade = json.id;
+            $('#modal_atividade .modal-title').text('Editar atividade');
+            modalAtividade.show('');
         });
     };
 
@@ -329,17 +318,7 @@ use App\Cells\FileinputCell;
     }
 
     window.deleteAtividade = (url, label) => {
-        confirmDeletion('Deseja excluir a atividade "#' + label + '"?', () => {
-            $.ajax({
-                url: url,
-                type: 'DELETE',
-                dataType: 'json',
-                success: json => {
-                    toastSuccess(json?.message);
-                    tableAtividades.draw();
-                }
-            });
-        })
+        ajaxDelete(url, 'Deseja excluir a atividade "#' + label + '"?', () => tableAtividades.draw());
     };
 </script>
 <?= $this->endSection() ?>

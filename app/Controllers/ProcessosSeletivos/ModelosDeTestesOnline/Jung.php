@@ -2,7 +2,7 @@
 
 namespace App\Controllers\ProcessosSeletivos\ModelosDeTestesOnline;
 
-use App\Cells\ActionCell;
+use App\Cells\ButtonCell;
 use App\Controllers\BaseController;
 use App\Entities\RecrutamentoAlternativaEntity;
 use App\Entities\RecrutamentoPerguntaEntity;
@@ -60,11 +60,11 @@ class Jung extends BaseController
                 $row->pergunta,
                 $row->alternativa,
                 $row->peso,
-                ActionCell::edit(
+                ButtonCell::edit(
                     onclick: "editQuestao('" . url_to('modelos_de_testes_online_jung.edit', $row->id) . "')",
                     title: 'Editar questão dissertativa'
                 ) .
-                ActionCell::delete(
+                ButtonCell::delete(
                     onclick: "deleteQuestao('" . url_to('modelos_de_testes_online_jung.delete', $row->id) . "', '$index')",
                     title: 'Excluir questão dissertativa'
                 )

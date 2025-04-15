@@ -2,7 +2,7 @@
 
 namespace App\Cells;
 
-class ActionCell
+class ButtonCell
 {
     /**
      * Cria botão default de ir para outra página na mesma aba.

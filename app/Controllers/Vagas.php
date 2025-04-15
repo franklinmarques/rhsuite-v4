@@ -2,7 +2,7 @@
 
 namespace App\Controllers;
 
-use App\Cells\ActionCell;
+use App\Cells\ButtonCell;
 use App\Libraries\DataTables;
 use CodeIgniter\Exceptions\PageNotFoundException;
 use CodeIgniter\HTTP\ResponseInterface;
@@ -37,12 +37,12 @@ class Vagas extends BaseController
                 $iconeAcessibilidade . $row->cargo_funcao,
                 $row->quantidade,
                 $row->cidade_vaga,
-                ActionCell::show(
+                ButtonCell::show(
                     onclick: "visualizarVaga('" . url_to('vagas.show', $row->codigo) . "')",
                     title: 'Detalhes da vaga',
                     text: 'Detalhes'
                 ) .
-                ActionCell::run(
+                ButtonCell::run(
                     onclick: "candidatar('" . url_to('vagas.candidatar', $row->codigo) . "', " . session()->has('logado') . ")",
                     title: 'Candidatar-se!',
                     text: 'Candidatar-se!'

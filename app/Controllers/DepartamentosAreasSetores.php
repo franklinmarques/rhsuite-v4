@@ -2,7 +2,7 @@
 
 namespace App\Controllers;
 
-use App\Cells\ActionCell;
+use App\Cells\ButtonCell;
 use App\Entities\EmpresaAreaEntity;
 use App\Entities\EmpresaDepartamentoEntity;
 use App\Entities\EmpresaSetorEntity;
@@ -37,31 +37,31 @@ class DepartamentosAreasSetores extends BaseController
         foreach ($output->data as $row) {
             $data[] = [
                 $row->departamento,
-                ActionCell::edit(
+                ButtonCell::edit(
                     onclick: "editDepartamento('" . url_to('departamentos_areas_setores.edit_departamento', $row->id) . "')",
                     title: 'Editar departamento'
                 ) .
-                ActionCell::delete(
+                ButtonCell::delete(
                     onclick: "deleteDepartamento('" . url_to('departamentos_areas_setores.delete_departamento', $row->id) . "', '$row->departamento')",
                     title: 'Excluir departamento'
                 ) .
-                ActionCell::new(
+                ButtonCell::new(
                     onclick: "addArea('" . url_to('departamentos_areas_setores.new_area', $row->id) . "')",
                     title: 'Criar área',
                     text: 'Área'
                 ),
                 $row->area,
-                ActionCell::edit(
+                ButtonCell::edit(
                     onclick: "editArea('" . url_to('departamentos_areas_setores.edit_area', $row->id_area ?? 0) . "')",
                     title: 'Editar área',
                     disabled: is_null($row->id_area)
                 ) .
-                ActionCell::delete(
+                ButtonCell::delete(
                     onclick: "deleteArea('" . url_to('departamentos_areas_setores.delete_area', $row->id_area ?? 0) . "', '$row->area')",
                     title: 'Excluir área',
                     disabled: is_null($row->id_area)
                 ) .
-                ActionCell::new(
+                ButtonCell::new(
                     onclick: "addSetor('" . url_to('departamentos_areas_setores.new_setor', $row->id_area ?? 0) . "')",
                     title: 'Criar setor',
                     text: 'Setor',
@@ -69,12 +69,12 @@ class DepartamentosAreasSetores extends BaseController
 
                 ),
                 $row->setor,
-                ActionCell::edit(
+                ButtonCell::edit(
                     onclick: "editSetor('" . url_to('departamentos_areas_setores.edit_setor', $row->id_setor ?? 0) . "')",
                     title: 'Editar setor',
                     disabled: is_null($row->id_setor)
                 ) .
-                ActionCell::delete(
+                ButtonCell::delete(
                     onclick: "deleteSetor('" . url_to('departamentos_areas_setores.delete_setor', $row->id_setor ?? 0) . "', '$row->setor')",
                     title: 'Excluir setor',
                     disabled: is_null($row->id_setor)

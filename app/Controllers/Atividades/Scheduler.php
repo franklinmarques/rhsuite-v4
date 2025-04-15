@@ -2,7 +2,7 @@
 
 namespace App\Controllers\Atividades;
 
-use App\Cells\ActionCell;
+use App\Cells\ButtonCell;
 use App\Controllers\BaseController;
 use App\Entities\AtividadeSchedulerEntity;
 use App\Libraries\DataTables;
@@ -56,15 +56,15 @@ class Scheduler extends BaseController
                 $row->data_limite,
                 $row->envolvidos,
                 $row->observacoes,
-                ActionCell::edit(
+                ButtonCell::edit(
                     onclick: "editAtividade('" . url_to('scheduler.edit', $row->id) . "')",
                     title: 'Editar atividade'
                 ) .
-                ActionCell::delete(
+                ButtonCell::delete(
                     onclick: "deleteAtividade('" . url_to('scheduler.delete', $row->id) . "', '$row->id')",
                     title: 'Excluir atividade'
                 ) .
-                ActionCell::call(
+                ButtonCell::call(
                     onclick: "visualizarDocumentos('" . url_to('scheduler.show_documents', $row->id) . "')",
                     title: 'Ver documentos',
                     text: 'Documentos',

@@ -2,7 +2,7 @@
 
 namespace App\Controllers\ProcessosSeletivos\BancoDeCandidatos;
 
-use App\Cells\ActionCell;
+use App\Cells\ButtonCell;
 use App\Controllers\BaseController;
 use App\Controllers\FiltersTrait;
 use App\Libraries\DataTables;
@@ -158,16 +158,16 @@ class Home extends BaseController
                 intval($row->consentimento),
                 $row->deficiencia,
                 $row->escolaridade,
-                ActionCell::goTo(
+                ButtonCell::goTo(
                     href: url_to('banco_de_candidatos.edit', $row->id),
                     title: 'Editar cadastro sumário',
                     text: '<i class="fas fa-pencil"></i>',
                 ) .
-                ActionCell::delete(
+                ButtonCell::delete(
                     onclick: "deleteCandidato('" . url_to('banco_de_candidatos.delete', $row->id) . "', '$row->nome', '$row->sexo')",
                     title: 'Excluir candidato(a)',
                 ) .
-                ActionCell::call(
+                ButtonCell::call(
                     onclick: "visualizarHistoricoDeProcessos('" . $row->id . "')",
                     title: 'Visualizar histórico de processos',
                     text: '<i class="fa fa-list"></i> Histórico',

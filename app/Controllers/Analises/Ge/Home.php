@@ -2,7 +2,7 @@
 
 namespace App\Controllers\Analises\Ge;
 
-use App\Cells\ActionCell;
+use App\Cells\ButtonCell;
 use App\Controllers\BaseController;
 use App\Entities\AnaliseGeEntity;
 use App\Enums\AnaliseGe\TipoEnum;
@@ -34,30 +34,30 @@ class Home extends BaseController
                 $row->nome,
                 $row->data_de,
                 $row->tipo,
-                ActionCell::edit(
+                ButtonCell::edit(
                     onclick: "editAnaliseGe('" . url_to('analises_ge.edit', $row->id ?? 0) . "')",
                     title: 'Editar análise GE'
                 ) .
-                ActionCell::delete(
+                ButtonCell::delete(
                     onclick: "deleteAnaliseGe('" . url_to('analises_ge.delete', $row->id ?? 0) . "', '$row->nome')",
                     title: 'Excluir análise GE'
                 ) .
-                ActionCell::goTo(
+                ButtonCell::goTo(
                     href: url_to('analises_ge.edit', $row->id),
                     title: 'Produtos/unidades negócios',
                     text: 'Produtos/unidades negócios'
                 ) .
-                ActionCell::goTo(
+                ButtonCell::goTo(
                     href: url_to('analises_ge.edit', $row->id),
                     title: 'Índice de atratividade',
                     text: 'Índice de atratividade'
                 ) .
-                ActionCell::goTo(
+                ButtonCell::goTo(
                     href: url_to('analises_ge.edit', $row->id),
                     title: 'Força do negócio',
                     text: 'Força do negócio'
                 ) .
-                ActionCell::goTo(
+                ButtonCell::goTo(
                     href: url_to('analises_ge.edit', $row->id),
                     title: 'Análise GE',
                     text: 'Análise GE'

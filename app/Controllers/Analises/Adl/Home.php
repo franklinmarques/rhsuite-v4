@@ -2,7 +2,7 @@
 
 namespace App\Controllers\Analises\Adl;
 
-use App\Cells\ActionCell;
+use App\Cells\ButtonCell;
 use App\Controllers\BaseController;
 use App\Entities\AnaliseAdlEntity;
 use App\Enums\AnaliseAdl\TipoEnum;
@@ -34,25 +34,25 @@ class Home extends BaseController
                 $row->nome,
                 $row->data_de,
                 $row->tipo,
-                ActionCell::edit(
+                ButtonCell::edit(
                     onclick: "editAnaliseAdl('" . url_to('analises_adl.edit', $row->id ?? 0) . "')",
                     title: 'Editar análise ADL'
                 ) .
-                ActionCell::delete(
+                ButtonCell::delete(
                     onclick: "deleteAnaliseAdl('" . url_to('analises_adl.delete', $row->id ?? 0) . "', '$row->nome')",
                     title: 'Excluir análise ADL'
                 ) .
-                ActionCell::goTo(
+                ButtonCell::goTo(
                     href: url_to('analises_adl.edit', $row->id),
                     title: 'Produtos/unidades negócios',
                     text: 'Produtos/unidades negócios'
                 ) .
-                ActionCell::goTo(
+                ButtonCell::goTo(
                     href: url_to('analises_adl.edit', $row->id),
                     title: 'Maturidade indústria/segmento',
                     text: 'Maturidade indústria/segmento'
                 ) .
-                ActionCell::goTo(
+                ButtonCell::goTo(
                     href: url_to('analises_adl.edit', $row->id),
                     title: 'Matriz ADL',
                     text: 'Matriz ADL'

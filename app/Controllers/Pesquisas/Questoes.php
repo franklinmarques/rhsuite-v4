@@ -2,7 +2,7 @@
 
 namespace App\Controllers\Pesquisas;
 
-use App\Cells\ActionCell;
+use App\Cells\ButtonCell;
 use App\Controllers\BaseController;
 use App\Enums\PesquisaModelo\TipoEnum;
 use App\Libraries\DataTables;
@@ -45,21 +45,21 @@ class Questoes extends BaseController
         foreach ($output->data as $row) {
             $data[] = [
                 $row->categoria,
-                ActionCell::edit(
+                ButtonCell::edit(
                     onclick: "editCategoria('" . url_to('pesquisas.questoes.edit_categoria', $row->id_categoria) . "')",
                     title: 'Editar categoria'
                 ) .
-                ActionCell::delete(
+                ButtonCell::delete(
                     onclick: "deleteCategoria('" . url_to('pesquisas.questoes.delete_categoria', $row->id_categoria) . "', '$row->categoria')",
                     title: 'Excluir categoria'
                 ),
                 $row->pergunta,
-                ActionCell::edit(
+                ButtonCell::edit(
                     onclick: "editPergunta('" . url_to('pesquisas.questoes.edit', $row->id) . "')",
                     title: 'Editar pergunta',
                     disabled: is_null($row->id)
                 ) .
-                ActionCell::delete(
+                ButtonCell::delete(
                     onclick: "deletePergunta('" . url_to('pesquisas.questoes.delete', $row->id) . "', '$row->pergunta')",
                     title: 'Excluir pergunta',
                     disabled: is_null($row->id)

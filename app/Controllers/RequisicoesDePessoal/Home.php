@@ -2,7 +2,7 @@
 
 namespace App\Controllers\RequisicoesDePessoal;
 
-use App\Cells\ActionCell;
+use App\Cells\ButtonCell;
 use App\Controllers\BaseController;
 use App\Controllers\FiltersTrait;
 use App\Entities\RequisicaoDePessoalEntity;
@@ -192,17 +192,17 @@ class Home extends BaseController
                 $row->cargo_funcao,
                 $row->numero_vagas_fechadas,
                 $row->numero_vagas_abertas,
-                ActionCell::edit(
+                ButtonCell::edit(
                     onclick: "editRequisicaoDePessoal('" . url_to('requisicoes_de_pessoal.edit', $row->id) . "')",
                     title: 'Editar requisição de pessoal',
                     disabled: !$usuarioIsGestor || $statusDeletada && !$usuarioIsTipoEmpresa
                 ) .
-                ActionCell::delete(
+                ButtonCell::delete(
                     onclick: "deleteRequisicaoDePessoal('" . url_to('requisicoes_de_pessoal.delete', $row->id) . "', $row->id)",
                     title: 'Excluir requisição de pessoal',
                     disabled: !$usuarioIsGestor || $statusDeletada || $usuarioIsNivelSelecionador
                 ) .
-                ActionCell::call(
+                ButtonCell::call(
                     onclick: "editStatus('" . url_to('requisicoes_de_pessoal.edit_status', $row->id) . "')",
                     title: 'Editar status',
                     text: 'Status',
@@ -210,32 +210,32 @@ class Home extends BaseController
                 ) .
                 (
                 $row->requisicao_confidencial ?
-                    ActionCell::warning(
+                    ButtonCell::warning(
                         onclick: "publicarVagaConfidencial('" . url_to('requisicoes_de_pessoal.publicar_vaga', $row->id) . "', $row->id)",
                         title: 'Publicar vaga confidencial',
                         text: 'Publicar',
                         disabled: !$usuarioIsGestor || $statusDeletada
                     ) :
-                    ActionCell::update(
+                    ButtonCell::update(
                         onclick: "publicarVaga('" . url_to('requisicoes_de_pessoal.publicar_vaga', $row->id) . "')",
                         title: 'Publicar vaga',
                         text: 'Publicar',
                         disabled: !$usuarioIsGestor || $statusDeletada
                     )
                 ) .
-                ActionCell::goTo(
+                ButtonCell::goTo(
                     href: url_to('processo_seletivo', $row->id),
                     title: 'Processo Seletivo',
                     text: 'Processo',
                     disabled: $usuarioIsGestor ? $statusDeletada : true
                 ) .
-                ActionCell::call(
+                ButtonCell::call(
                     onclick: "mostrarAprovados($row->id)",
                     title: 'Mostrar aprovados',
                     text: 'Aprovados',
                     disabled: $usuarioIsGestor && $statusDeletada
                 ) .
-                ActionCell::goTo(
+                ButtonCell::goTo(
                     href: url_to('requisicoes_de_pessoal.relatorio', $row->id),
                     title: 'Imprimir requisição de pessoal',
                     icon: 'print',

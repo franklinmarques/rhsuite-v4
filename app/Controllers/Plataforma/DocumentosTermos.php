@@ -2,7 +2,7 @@
 
 namespace App\Controllers\Plataforma;
 
-use App\Cells\ActionCell;
+use App\Cells\ButtonCell;
 use App\Controllers\BaseController;
 use App\Entities\DocumentoTermoEntity;
 use App\Enums\DocumentoTermo\TipoEnum;
@@ -32,15 +32,15 @@ class DocumentosTermos extends BaseController
             $data[] = [
                 $row->nome,
                 $row->tipo,
-                ActionCell::edit(
+                ButtonCell::edit(
                     onclick: "editTermo('" . url_to('documentos_termos.edit', $row->id) . "')",
                     title: 'Editar termo'
                 ) .
-                ActionCell::delete(
+                ButtonCell::delete(
                     onclick: "deleteTermo('" . url_to('documentos_termos.delete', $row->id) . "', '$row->nome')",
                     title: 'Excluir termo'
                 ) .
-                ActionCell::print(
+                ButtonCell::print(
                     href: url_to('documentos_termos.show', $row->id),
                     title: 'Visualizar documento',
                     text: 'Documento'

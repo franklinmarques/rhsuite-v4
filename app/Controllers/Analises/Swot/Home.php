@@ -2,7 +2,7 @@
 
 namespace App\Controllers\Analises\Swot;
 
-use App\Cells\ActionCell;
+use App\Cells\ButtonCell;
 use App\Controllers\BaseController;
 use App\Entities\AnaliseSwotEntity;
 use App\Libraries\DataTables;
@@ -30,30 +30,30 @@ class Home extends BaseController
             $data[] = [
                 $row->nome,
                 $row->data_de,
-                ActionCell::edit(
+                ButtonCell::edit(
                     onclick: "editAnaliseSwot('" . url_to('analises_swot.edit', $row->id ?? 0) . "')",
                     title: 'Editar análise SWOT'
                 ) .
-                ActionCell::delete(
+                ButtonCell::delete(
                     onclick: "deleteAnaliseSwot('" . url_to('analises_swot.delete', $row->id ?? 0) . "', '$row->nome')",
                     title: 'Excluir análise SWOT'
                 ) .
-                ActionCell::goTo(
+                ButtonCell::goTo(
                     href: url_to('analises_swot.edit', $row->id),
                     title: 'Riscos/oportunidades',
                     text: 'Riscos/oportunidades'
                 ) .
-                ActionCell::goTo(
+                ButtonCell::goTo(
                     href: url_to('analises_swot.edit', $row->id),
                     title: 'Pontos fortes/fracos',
                     text: 'Pontos fortes/fracos'
                 ) .
-                ActionCell::goTo(
+                ButtonCell::goTo(
                     href: url_to('analises_swot.edit', $row->id),
                     title: 'Consolidação SWOT',
                     text: 'Consolidação SWOT'
                 ) .
-                ActionCell::print(
+                ButtonCell::print(
                     href: url_to('analises_swot.edit', $row->id),
                     title: 'Imprimir análise SWOT',
                 ),

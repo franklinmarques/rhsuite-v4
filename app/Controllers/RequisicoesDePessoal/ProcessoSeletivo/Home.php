@@ -2,7 +2,7 @@
 
 namespace App\Controllers\RequisicoesDePessoal\ProcessoSeletivo;
 
-use App\Cells\ActionCell;
+use App\Cells\ButtonCell;
 use App\Controllers\BaseController;
 use App\Libraries\DataTables;
 use CodeIgniter\HTTP\ResponseInterface;
@@ -202,33 +202,33 @@ class Home extends BaseController
         $data = [];
         foreach ($output->data as $row) {
             $data[] = [
-                ActionCell::edit(
+                ButtonCell::edit(
                     onclick: "documentos('" . url_to('requisicoes_de_pessoal.edit', $row->id_candidato) . "')",
                     title: 'Gerenciar documentos',
 //                    icon: 'file',
                     disabled: !$row->candidato
                 ) .
-                ActionCell::delete(
+                ButtonCell::delete(
                     onclick: "deleteCandidato('" . url_to('requisicoes_de_pessoal.delete', $row->id_candidato) . "', $row->id_candidato)",
                     title: 'Excluir candidato',
                     disabled: !$row->candidato
                 ) .
                 (
                 $row->observacoes ?
-                    ActionCell::warning(
+                    ButtonCell::warning(
                         onclick: "editObservacoes('" . url_to('requisicoes_de_pessoal.edit_status', $row->id_candidato) . "')",
                         title: 'Editar observações',
                         text: 'Obs.',
                         disabled: !$row->candidato
                     ) :
-                    ActionCell::call(
+                    ButtonCell::call(
                         onclick: "editObservacoes('" . url_to('requisicoes_de_pessoal.edit_status', $row->id_candidato) . "')",
                         title: 'Editar observações',
                         text: 'Obs.',
                         disabled: !$row->candidato
                     )
                 ),
-                ActionCell::goTo(
+                ButtonCell::goTo(
                     href: url_to('requisicoes_de_pessoal.relatorio', $row->id_usuario),
                     title: '',
                     text: $row->candidato,
@@ -240,7 +240,7 @@ class Home extends BaseController
                 $row->fonte_contratacao,
                 $row->nome_status,
                 $row->data_selecao,
-                ActionCell::edit(
+                ButtonCell::edit(
                     onclick: "enviarEmail('" . url_to('requisicoes_de_pessoal.edit', $row->id_candidato) . "')",
                     title: 'Enviar e-mail',
 //                    icon: 'file',
@@ -250,7 +250,7 @@ class Home extends BaseController
                 $row->data_requisitante,
                 (
                 strlen($row->data_requisitante) > 0 ?
-                    ActionCell::edit(
+                    ButtonCell::edit(
                         onclick: "enviarEmail('" . url_to('requisicoes_de_pessoal.edit', $row->id_candidato) . "')",
                         title: 'Enviar e-mail',
 //                    icon: 'file',
@@ -262,7 +262,7 @@ class Home extends BaseController
                 $row->restricoes_financeiras,
                 (
                 $row->resultado_requisitante === 'Aprovado' ?
-                    ActionCell::edit(
+                    ButtonCell::edit(
                         onclick: "enviarEmail('" . url_to('requisicoes_de_pessoal.edit', $row->id_candidato) . "')",
                         title: 'Enviar e-mail',
 //                    icon: 'file',
@@ -272,7 +272,7 @@ class Home extends BaseController
                 $row->data_exame_admissional,
                 (
                 $row->resultado_requisitante === 'Aprovado' ?
-                    ActionCell::edit(
+                    ButtonCell::edit(
                         onclick: "enviarEmail('" . url_to('requisicoes_de_pessoal.edit', $row->id_candidato) . "')",
                         title: 'Enviar e-mail',
 //                    icon: 'file',
@@ -282,18 +282,18 @@ class Home extends BaseController
                 $row->resultado_exame_admissional,
                 (
                 $row->aprovado ?
-                    ActionCell::edit(
+                    ButtonCell::edit(
                         onclick: "desaprovarCandidato('" . url_to('requisicoes_de_pessoal.edit', $row->id_candidato) . "')",
                         title: 'Candidato contratado',
                         disabled: !$row->candidato
                     ) :
                     ($row->resultado_exame_admissional === 'Não apto' or $row->antecedentes_criminais === 'Antecedentes' ?
-                            ActionCell::edit(
+                            ButtonCell::edit(
                                 onclick: "forcarAprovacaoCandidato('" . url_to('requisicoes_de_pessoal.edit', $row->id_candidato) . "')",
                                 title: 'Contratar candidato',
                                 disabled: !$row->candidato
                             ) :
-                            ActionCell::edit(
+                            ButtonCell::edit(
                                 onclick: "aprovarCandidato('" . url_to('requisicoes_de_pessoal.edit', $row->id_candidato) . "')",
                                 title: 'Contratar candidato',
                                 disabled: !$row->candidato
@@ -304,7 +304,7 @@ class Home extends BaseController
                 $row->data_admissao,
                 (
                 strlen($row->data_admissao) > 0 ?
-                    ActionCell::edit(
+                    ButtonCell::edit(
                         onclick: "enviarEmail('" . url_to('requisicoes_de_pessoal.edit', $row->id_candidato) . "')",
                         title: 'Enviar e-mail',
 //                    icon: 'file',
@@ -312,14 +312,14 @@ class Home extends BaseController
                     ) : ''
                 ),
                 str_replace('.', ',', round($row->aproveitamento1, 1)) . '%',
-                ActionCell::goTo(
+                ButtonCell::goTo(
                     href: url_to('requisicoes_de_pessoal.relatorio', $row->id_usuario),
                     title: 'Acessar testes online',
                     text: '<i class="fa fa-list-alt"></i>',
                     disabled: !$row->candidato
                 ),
                 str_replace('.', ',', round($row->aproveitamento2, 1)) . '%',
-                ActionCell::goTo(
+                ButtonCell::goTo(
                     href: url_to('requisicoes_de_pessoal.relatorio', $row->id_usuario),
                     title: 'Acessar testes presenciais',
                     text: '<i class="fa fa-list-alt"></i>',

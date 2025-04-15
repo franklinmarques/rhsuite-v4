@@ -2,7 +2,7 @@
 
 namespace App\Controllers\JobDescriptor;
 
-use App\Cells\ActionCell;
+use App\Cells\ButtonCell;
 use App\Controllers\BaseController;
 use App\Controllers\FiltersTrait;
 use App\Enums\Usuario\StatusEnum;
@@ -103,29 +103,29 @@ class Home extends BaseController
                 $row->cargo,
                 $row->funcao,
                 $row->cbo,
-                ActionCell::new(
+                ButtonCell::new(
                     onclick: "addVersao('" . url_to('job_descriptor.new', $row->id_funcao) . "')",
                     title: 'Adicionar versão de cargo/função',
                     text: 'Versão'
                 ),
                 $row->versao,
-                ActionCell::edit(
+                ButtonCell::edit(
                     onclick: "editVersao('" . url_to('job_descriptor.edit', $row->id ?? 0) . "')",
                     title: 'Editar versão de cargo/função',
                     disabled: !$row->id
                 ) .
-                ActionCell::delete(
+                ButtonCell::delete(
                     onclick: "deleteVersao('" . url_to('job_descriptor.delete', $row->id ?? 0) . "', '$row->cargo')",
                     title: 'Excluir versão de cargo/função',
                     disabled: !$row->id
                 ) .
-                ActionCell::call(
+                ButtonCell::call(
                     onclick: "editRespondentes('" . url_to('job_descriptor.edit_respondentes', $row->id ?? 0) . "')",
                     title: 'Gerenciar respondentes',
                     text: 'Respondentes',
                     disabled: !$row->id
                 ) .
-                ActionCell::goTo(
+                ButtonCell::goTo(
                     href: url_to('job_descriptor.relatorio', $row->id ?? 0),
                     title: 'Visualizar relatório',
                     text: 'Relatório',

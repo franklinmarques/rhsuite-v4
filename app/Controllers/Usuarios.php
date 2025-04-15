@@ -2,7 +2,7 @@
 
 namespace App\Controllers;
 
-use App\Cells\ActionCell;
+use App\Cells\ButtonCell;
 use App\Entities\UsuarioEntity;
 use App\Enums\Usuario\StatusEnum;
 use App\Libraries\DataTables;
@@ -33,15 +33,15 @@ class Usuarios extends BaseController
                 $row->email,
                 $row->tipo,
                 $status[$row->status],
-                ActionCell::edit(
+                ButtonCell::edit(
                     onclick: "editUsuario('" . url_to('usuarios.edit', $row->id) . "')",
                     title: 'Editar usuário'
                 ) .
-                ActionCell::delete(
+                ButtonCell::delete(
                     onclick: "deleteUsuario('" . url_to('usuarios.delete', $row->id) . "', $row->id)",
                     title: 'Excluir usuário'
                 ) .
-                ActionCell::new(
+                ButtonCell::new(
                     onclick: "loginUsuario('" . url_to('usuarios.login', $row->id) . "', $row->id)",
                     title: 'Logar como usuário'
                 ),

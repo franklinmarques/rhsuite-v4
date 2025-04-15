@@ -2,7 +2,7 @@
 
 namespace App\Controllers\ProcessosSeletivos\BancoDeCandidatos\Candidato;
 
-use App\Cells\ActionCell;
+use App\Cells\ButtonCell;
 use App\Controllers\BaseController;
 use App\Entities\RecrutamentoDocumentacaoEntity;
 use App\Libraries\DataTables;
@@ -24,16 +24,16 @@ class Documentos extends BaseController
             $data[] = [
                 $row->tipo,
                 $row->arquivo,
-                ActionCell::edit(
+                ButtonCell::edit(
                     onclick: "editDocumento('" . url_to('banco_de_candidatos.edit_documento', $row->id) . "')",
                     title: 'Editar documento'
                 ) .
-                ActionCell::edit(
+                ButtonCell::edit(
                     onclick: "visualizarDocumento('" . url_to('banco_de_candidatos.show_documento', $row->id) . "')",
                     title: 'Visualizar documento',
                     text: 'Visualizar'
                 ) .
-                ActionCell::delete(
+                ButtonCell::delete(
                     onclick: "deleteDocumento('" . url_to('banco_de_candidatos.delete_documento', $row->id) . "', '$row->arquivo')",
                     title: 'Excluir documento'
                 ),

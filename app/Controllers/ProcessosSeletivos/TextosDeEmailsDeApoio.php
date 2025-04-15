@@ -2,7 +2,7 @@
 
 namespace App\Controllers\ProcessosSeletivos;
 
-use App\Cells\ActionCell;
+use App\Cells\ButtonCell;
 use App\Controllers\BaseController;
 use App\Entities\RequisicaoDePessoalEstagioEntity;
 use App\Libraries\DataTables;
@@ -31,11 +31,11 @@ class TextosDeEmailsDeApoio extends BaseController
                 $row->destino_email,
                 $row->email_responsavel,
                 $row->mensagem,
-                ActionCell::edit(
+                ButtonCell::edit(
                     onclick: "editTextoEmailDeApoio('" . url_to('textos_de_emails_de_apoio.edit', $row->id) . "')",
                     title: 'Editar texto de e-mail de apoio'
                 ) .
-                ActionCell::delete(
+                ButtonCell::delete(
                     onclick: "deleteTextoEmailDeApoio('" . url_to('textos_de_emails_de_apoio.delete', $row->id) . "', '$row->nome')",
                     title: 'Excluir texto de e-mail de apoio'
                 ),

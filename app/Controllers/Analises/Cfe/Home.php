@@ -2,7 +2,7 @@
 
 namespace App\Controllers\Analises\Cfe;
 
-use App\Cells\ActionCell;
+use App\Cells\ButtonCell;
 use App\Controllers\BaseController;
 use App\Entities\AnaliseCfeEntity;
 use App\Libraries\DataTables;
@@ -30,25 +30,25 @@ class Home extends BaseController
             $data[] = [
                 $row->nome,
                 $row->data_de,
-                ActionCell::edit(
+                ButtonCell::edit(
                     onclick: "editAnaliseCfe('" . url_to('analises_cfe.edit', $row->id ?? 0) . "')",
                     title: 'Editar análise CFE'
                 ) .
-                ActionCell::delete(
+                ButtonCell::delete(
                     onclick: "deleteAnaliseCfe('" . url_to('analises_cfe.delete', $row->id ?? 0) . "', '$row->nome')",
                     title: 'Excluir análise CFE'
                 ) .
-                ActionCell::goTo(
+                ButtonCell::goTo(
                     href: url_to('analises_cfe.edit', $row->id),
                     title: 'Fatores chave',
                     text: 'Fatores chave'
                 ) .
-                ActionCell::goTo(
+                ButtonCell::goTo(
                     href: url_to('analises_cfe.edit', $row->id),
                     title: 'Peso/impacto',
                     text: 'Peso/impacto'
                 ) .
-                ActionCell::goTo(
+                ButtonCell::goTo(
                     href: url_to('analises_cfe.edit', $row->id),
                     title: 'Consolidação CFE',
                     text: 'Consolidação CFE'

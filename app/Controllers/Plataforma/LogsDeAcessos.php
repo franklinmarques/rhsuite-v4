@@ -2,7 +2,7 @@
 
 namespace App\Controllers\Plataforma;
 
-use App\Cells\ActionCell;
+use App\Cells\ButtonCell;
 use App\Controllers\BaseController;
 use App\Controllers\FiltersTrait;
 use App\Libraries\DataTables;
@@ -125,12 +125,12 @@ class LogsDeAcessos extends BaseController
                 $row->nome,
                 $row->data_hora_acesso,
                 $row->data_hora_saida,
-                ActionCell::call(
+                ButtonCell::call(
                     onclick: "detalhesDoLogDeAcesso('" . url_to('logs_de_acessos.show', $row->id) . "')",
                     title: 'Ver detalhes do log de acesso',
                     text: '<i class="fa fa-exclamation-circle"></i>'
                 ) .
-                ActionCell::delete(
+                ButtonCell::delete(
                     onclick: "deleteLogDeAcesso('" . url_to('logs_de_acessos.delete', $row->id) . "', '$row->id')",
                     title: 'Excluir log de acesso'
                 ),

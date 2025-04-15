@@ -2,7 +2,7 @@
 
 namespace App\Controllers\Analises\Ife;
 
-use App\Cells\ActionCell;
+use App\Cells\ButtonCell;
 use App\Controllers\BaseController;
 use App\Entities\AnaliseIfeEntity;
 use App\Libraries\DataTables;
@@ -30,25 +30,25 @@ class Home extends BaseController
             $data[] = [
                 $row->nome,
                 $row->data_de,
-                ActionCell::edit(
+                ButtonCell::edit(
                     onclick: "editAnaliseIfe('" . url_to('analises_ife.edit', $row->id ?? 0) . "')",
                     title: 'Editar análise IFE'
                 ) .
-                ActionCell::delete(
+                ButtonCell::delete(
                     onclick: "deleteAnaliseIfe('" . url_to('analises_ife.delete', $row->id ?? 0) . "', '$row->nome')",
                     title: 'Excluir análise IFE'
                 ) .
-                ActionCell::goTo(
+                ButtonCell::goTo(
                     href: url_to('analises_ife.ambientes', $row->id),
                     title: 'Pontos fracos/fortes',
                     text: 'Pontos fracos/fortes'
                 ) .
-                ActionCell::goTo(
+                ButtonCell::goTo(
                     href: url_to('analises_ife.edit', $row->id),
                     title: 'Peso/impacto',
                     text: 'Peso/impacto'
                 ) .
-                ActionCell::goTo(
+                ButtonCell::goTo(
                     href: url_to('analises_ife.edit', $row->id),
                     title: 'Consolidação IFE',
                     text: 'Consolidação IFE'

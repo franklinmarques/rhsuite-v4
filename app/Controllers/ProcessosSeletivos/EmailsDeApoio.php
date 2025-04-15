@@ -2,7 +2,7 @@
 
 namespace App\Controllers\ProcessosSeletivos;
 
-use App\Cells\ActionCell;
+use App\Cells\ButtonCell;
 use App\Controllers\BaseController;
 use App\Entities\RequisicaoDePessoalEmailEntity;
 use App\Enums\RequisicaoDePessoalEmail\TipoEnum;
@@ -40,11 +40,11 @@ class EmailsDeApoio extends BaseController
                 $row->tipo_email,
                 $row->colaborador,
                 $row->tipo_usuario,
-                ActionCell::edit(
+                ButtonCell::edit(
                     onclick: "editEmailDeApoio('" . url_to('emails_de_apoio.edit', $row->id) . "')",
                     title: 'Editar e-mail de apoio'
                 ) .
-                ActionCell::delete(
+                ButtonCell::delete(
                     onclick: "deleteEmailDeApoio('" . url_to('emails_de_apoio.delete', $row->id) . "', '$row->email')",
                     title: 'Excluir e-mail de apoio'
                 ),
