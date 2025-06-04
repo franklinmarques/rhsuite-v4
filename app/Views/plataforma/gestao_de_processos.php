@@ -22,7 +22,7 @@ use App\Cells\FileinputCell;
     </header>
     <div class="card-body">
         <div class="row-cols-auto mb-2">
-            <button class="btn btn-sm btn-primary" onclick="addProcesso()"><i
+            <button class="btn btn-sm btn-primary" onclick="addProcesso(this)"><i
                         class="fa fa-plus" data-bs-toggle="modal" data-bs-target="#modalProcesso"></i> Processo
             </button>
         </div>
@@ -145,7 +145,7 @@ use App\Cells\FileinputCell;
                 </form>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancelar</button>
                 <button type="button" class="btn btn-success" id="btnSaveProcesso" onclick="saveProcesso()">Salvar
                 </button>
             </div>
@@ -186,107 +186,35 @@ use App\Cells\FileinputCell;
     });
 
     window.addProcesso = () => {
-        save_method = 'add';
+        id_processo = '';
         $('#form_processo')[0].reset();
-        clearErrors('#form_processo');
-        modalProcesso.show();
+        clearErrors('#form_departamento');
+        modalProcesso.show(null);
         $('#modal_processo .modal-title').text('Novo processo');
     };
 
-    window.editProcesso = (url) => {
-        $.ajax({
-            url: url,
-            type: 'GET',
-            dataType: 'json',
-            beforeSend: () => {
-                save_method = 'update';
-                $('#form_processo')[0].reset();
-                clearErrors('#form_processo');
-            },
-            success: json => {
-                fillForm2('#form_processo', json);
-                id_processo = json.id;
-                $('#modal_processo .modal-title').text('Editar processo');
-                modalProcesso.show();
-            }
+    window.editProcesso = url => {
+        ajaxEdit(url, '#form_processo', json => {
+            id_processo = json.id;
+            $('#modal_processo .modal-title').text('Editar processo');
+            modalProcesso.show(null);
         });
     };
 
     window.saveProcesso = () => {
-        if (!formValidate('#form_processo')) {
-            return false;
-        }
-        let url, type;
-        if (save_method === 'add') {
-            url = '<?= url_to('gestao_de_processos.create') ?>'
-            type = 'POST';
-        } else {
-            url = ('<?= url_to('gestao_de_processos.update', 0) ?>').replace('0', id_processo);
-            type = 'PUT';
-        }
-        $.ajax({
-            url: url,
-            type: type,
-            data: $('#form_processo').serialize(),
-            dataType: 'json',
-            beforeSend: () => {
-                $('#btnSaveProcesso').text('Salvando...');
-            },
-            success: json => {
-                toastSuccess(json?.message);
+        ajaxSave(id_processo,
+            '<?= url_to('gestao_de_processos.update', 0) ?>',
+            '<?= url_to('gestao_de_processos.create') ?>',
+            '#form_processo', () => {
                 modalProcesso.hide();
                 tableProcessos.draw();
-            },
-            error: event => {
-                showErrors('#form_processo', event);
-            },
-            complete: () => {
-                $('#btnSaveProcesso').text('Salvar');
             }
-        });
+        );
     };
 
     window.deleteProcesso = (url, label) => {
-        confirmDeletion('Deseja remover o processo da URL "' + label + '"?', () => {
-            $.ajax({
-                url: url,
-                type: 'DELETE',
-                dataType: 'json',
-                success: json => {
-                    toastSuccess(json?.message);
-                    tableProcessos.draw();
-                }
-            });
-        })
+        ajaxDelete(url, 'Deseja remover o processo da URL "' + label + '"?', () => tableProcessos.draw());
     };
-
-
-    const fillForm2 = (form, json) => {
-        $.each(json, (key, value) => {
-            const input = $(form).find('[name="' + key + '"]');
-            if (input.length === 0) {
-                return;
-            }
-            if (input.is(':radio')) {
-                $(form).find('[name="' + key + '"][value="' + value + '"]').prop('checked', true);
-            } else if (input.is(':checkbox')) {
-                if (typeof value === 'boolean') {
-                    value = value ? 1 : 0;
-                }
-                input.prop('checked', input.val() === value.toString());
-            } else if (typeof value === 'object' && value?.date !== undefined) {
-                if (input[0]._flatpickr !== undefined) {
-                    input[0]._flatpickr.setDate(value.date);
-                } else {
-                    input.val(new Date(value.date).toLocaleString('en-GB').replace(',', ''));
-                }
-            } else if (value === null || typeof value === 'object') {
-                input.val('');
-            } else {
-                input.val(value.toString());
-            }
-        });
-    }
 
 </script>
 <?= $this->endSection() ?>

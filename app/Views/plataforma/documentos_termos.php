@@ -23,7 +23,7 @@ use App\Enums\DocumentoTermo\TipoEnum;
     </header>
     <div class="card-body">
         <div class="row-cols-auto mb-2">
-            <button class="btn btn-sm btn-primary" onclick="addTermo()"><i
+            <button class="btn btn-sm btn-primary" onclick="addTermo(this)"><i
                         class="fa fa-plus" data-bs-toggle="modal" data-bs-target="#modal_termo"></i> Termo
             </button>
         </div>
@@ -72,7 +72,7 @@ use App\Enums\DocumentoTermo\TipoEnum;
                 </form>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancelar</button>
                 <button type="button" class="btn btn-success" id="btnSaveTermo" onclick="saveTermo()">Salvar
                 </button>
             </div>
@@ -113,78 +113,34 @@ use App\Enums\DocumentoTermo\TipoEnum;
     });
 
     window.addTermo = () => {
-        save_method = 'add';
+        id_termo = '';
         $('#form_termo')[0].reset();
-        clearErrors('#form_termo');
-        modalTermo.show();
+        clearErrors('#form_departamento');
+        modalTermo.show(null);
         $('#modal_termo .modal-title').text('Novo termo');
     };
 
-    window.editTermo = (url) => {
-        $.ajax({
-            url: url,
-            type: 'GET',
-            dataType: 'json',
-            beforeSend: () => {
-                save_method = 'update';
-                $('#form_termo')[0].reset();
-                clearErrors('#form_termo');
-            },
-            success: json => {
-                fillForm('#form_termo', json);
-                id_termo = json.id;
-                $('#modal_termo .modal-title').text('Editar termo');
-                modalTermo.show();
-            }
+    window.editTermo = url => {
+        ajaxEdit(url, '#form_termo', json => {
+            id_termo = json.id;
+            $('#modal_termo .modal-title').text('Editar termo');
+            modalTermo.show(null);
         });
     };
 
     window.saveTermo = () => {
-        if (!formValidate('#form_termo')) {
-            return false;
-        }
-        let url, type;
-        if (save_method === 'add') {
-            url = '<?= url_to('documentos_termos.create') ?>'
-            type = 'POST';
-        } else {
-            url = ('<?= url_to('documentos_termos.update', 0) ?>').replace('0', id_termo);
-            type = 'PUT';
-        }
-        $.ajax({
-            url: url,
-            type: type,
-            data: $('#form_termo').serialize(),
-            dataType: 'json',
-            beforeSend: () => {
-                $('#btnSaveTermo').text('Salvando...');
-            },
-            success: json => {
-                toastSuccess(json?.message);
+        ajaxSave(id_termo,
+            '<?= url_to('documentos_termos.update', 0) ?>',
+            '<?= url_to('documentos_termos.create') ?>',
+            '#form_termo', () => {
                 modalTermo.hide();
                 tableTermos.draw();
-            },
-            error: event => {
-                showErrors('#form_termo', event);
-            },
-            complete: () => {
-                $('#btnSaveTermo').text('Salvar');
             }
-        });
+        );
     };
 
     window.deleteTermo = (url, label) => {
-        confirmDeletion('Deseja remover o termo "' + label + '"?', () => {
-            $.ajax({
-                url: url,
-                type: 'DELETE',
-                dataType: 'json',
-                success: json => {
-                    toastSuccess(json?.message);
-                    tableTermos.draw();
-                }
-            });
-        })
+        ajaxDelete(url, 'Deseja remover o termo "' + label + '"?', () => tableTermos.draw());
     };
 
 </script>

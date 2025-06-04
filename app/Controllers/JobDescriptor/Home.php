@@ -22,7 +22,7 @@ class Home extends BaseController
 
     public function index(): string
     {
-        return view('job_descriptor', ['totalFilters' => count($this->getQueryParams())]);
+        return view('job_descriptor/home', ['totalFilters' => count($this->getQueryParams())]);
     }
 
     protected function getAllQueryBuilderData(): BaseBuilder

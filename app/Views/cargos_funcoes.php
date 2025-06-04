@@ -158,14 +158,14 @@
         $('#form_cargo')[0].reset();
         clearErrors('#form_cargo');
         $('#modal_cargo .modal-title').text('Novo cargo');
-        modalCargo.show();
+        modalCargo.show(null);
     };
 
     window.editCargo = (url) => {
         ajaxEdit(url, '#form_cargo', json => {
             id_cargo = json.id;
             $('#modal_cargo .modal-title').text('Editar cargo');
-            modalCargo.show();
+            modalCargo.show(null);
         });
     };
 
@@ -173,7 +173,7 @@
         ajaxEdit(url, '#form_funcao', () => {
             id_funcao = '';
             $('#modal_funcao .modal-title').text('Nova função');
-            modalFuncao.show();
+            modalFuncao.show(null);
         });
     };
 
@@ -181,7 +181,7 @@
         ajaxEdit(url, '#form_funcao', json => {
             id_funcao = json.id;
             $('#modal_funcao .modal-title').text('Editar função');
-            modalFuncao.show();
+            modalFuncao.show(null);
         });
     };
 

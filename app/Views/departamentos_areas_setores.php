@@ -183,7 +183,7 @@
         id_departamento = '';
         $('#form_departamento')[0].reset();
         clearErrors('#form_departamento');
-        modalDepartamento.show();
+        modalDepartamento.show(null);
         $('#modal_departamento .modal-title').text('Novo departamento');
     };
 
@@ -191,7 +191,7 @@
         ajaxEdit(url, '#form_departamento', json => {
             id_departamento = json.id;
             $('#modal_departamento .modal-title').text('Editar departamento');
-            modalDepartamento.show();
+            modalDepartamento.show(null);
         });
     };
 
@@ -199,7 +199,7 @@
         ajaxEdit(url, '#form_area', () => {
             id_area = '';
             $('#modal_area .modal-title').text('Nova área');
-            modalArea.show();
+            modalArea.show(null);
         });
     };
 
@@ -207,7 +207,7 @@
         ajaxEdit(url, '#form_area', json => {
             id_area = json.id;
             $('#modal_area .modal-title').text('Editar área');
-            modalArea.show();
+            modalArea.show(null);
         });
     };
 
@@ -215,7 +215,7 @@
         ajaxEdit(url, '#form_setor', () => {
             id_setor = '';
             $('#modal_setor .modal-title').text('Novo setor');
-            modalSetor.show();
+            modalSetor.show(null);
         });
     };
 
@@ -223,7 +223,7 @@
         ajaxEdit(url, '#form_setor', json => {
             id_setor = json.id;
             $('#modal_setor .modal-title').text('Editar setor');
-            modalSetor.show();
+            modalSetor.show(null);
         });
     };
 

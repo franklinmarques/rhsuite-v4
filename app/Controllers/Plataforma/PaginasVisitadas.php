@@ -61,7 +61,7 @@ class PaginasVisitadas extends BaseController
             })
             ->when($filtro['termino'] ?? null, static function ($query, $dataTermino) {
                 $dataTermino = date('Y-m-d 23:59:59', strtotime(str_replace('/', '-', $dataTermino)));
-                $query->where('q.data_hora_acesso <=', $dataTermino);
+                $query->where('a.data_hora_acesso <=', $dataTermino);
             })
             ->getCompiledSelect();
 

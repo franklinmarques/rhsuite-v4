@@ -218,17 +218,7 @@
     });
 
     window.deletePaginaVisitada = (url, label) => {
-        confirmDeletion('Deseja remover o registro "#' + label + '"?', () => {
-            $.ajax({
-                url: url,
-                type: 'DELETE',
-                dataType: 'json',
-                success: json => {
-                    toastSuccess(json?.message);
-                    tablePaginasVisitadas().draw();
-                }
-            });
-        })
+        ajaxDelete(url, 'Deseja remover o registro "#' + label + '"?', () => tablePaginasVisitadas.draw());
     };
 
     window.deleteAll = () => {

@@ -465,7 +465,7 @@
             $('#funcao_referencia').html($(funcoes).html());
             $('#versao_referencia').html($(versoes).html());
             $('#modal_versao .modal-title').text('Nova versão de cargo/função');
-            modalVersao.show();
+            modalVersao.show(null);
         });
     };
 
@@ -474,16 +474,16 @@
             save_method = 'update';
             id_descritor = json.id;
             $('#modal_versao .modal-title').text('Editar ersão de cargo/função');
-            modalVersao.show();
+            modalVersao.show(null);
         });
     };
 
     window.editRespondentes = (url) => {
-        ajaxEdit(url, '#form_respondentes', json => {
-            $('#departamento').html($(json.departamentos).html());
-            $('#respondentes').html($(json.respondentes).html());
+        ajaxEdit(url, '#form_respondentes', ({departamentos, respondentes}) => {
+            $('#departamento').html($(departamentos).html());
+            $('#respondentes').html($(respondentes).html());
             demo2.bootstrapDualListbox('refresh', true);
-            modalRespondentes.show();
+            modalRespondentes.show(null);
         });
     };
 

@@ -248,40 +248,17 @@
     });
 
     window.detalhesDoLogDeAcesso = (url) => {
-        $.ajax({
-            url: url,
-            type: 'GET',
-            dataType: 'json',
-            success: json => {
-                fillForm('#form_log_de_acesso', json);
-                modalLogDeAcesso.show();
-            }
+        ajaxEdit(url, '#form_log_de_acesso', () => {
+            modalLogDeAcesso.show(null);
         });
     };
 
     window.atualizarLogDeAcesso = (url) => {
-        $.ajax({
-            url: url,
-            type: 'GET',
-            dataType: 'json',
-            success: json => {
-                fillForm('#form_log_de_acesso', json);
-            }
-        });
+        ajaxEdit(url, '#form_log_de_acesso');
     };
 
     window.deleteLogDeAcesso = (url, label) => {
-        confirmDeletion('Deseja remover o item "#' + label + '"?', () => {
-            $.ajax({
-                url: url,
-                type: 'DELETE',
-                dataType: 'json',
-                success: json => {
-                    toastSuccess(json?.message);
-                    tableLogsDeAcessos().draw();
-                }
-            });
-        })
+        ajaxDelete(url, 'Deseja remover o item "#' + label + '"?', () => tableLogsDeAcessos.draw());
     };
 
     window.deleteAll = () => {

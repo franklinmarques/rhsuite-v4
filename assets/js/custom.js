@@ -272,7 +272,7 @@ window.fillForm = (form, json) => {
             } else {
                 input.val(new Date(value.date).toLocaleString('en-GB').replace(',', ''));
             }
-        } else {
+        } else if (typeof value !== 'object') {
             input.val(value === null ? '' : value.toString());
         }
     });
