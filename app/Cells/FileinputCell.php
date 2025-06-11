@@ -7,6 +7,7 @@ use CodeIgniter\View\Cells\Cell;
 class FileinputCell extends Cell
 {
     protected string $name = '';
+    protected ?string $id = null;
     protected ?string $type = '';
     protected ?string $path = '';
     protected ?string $url = '';
@@ -17,6 +18,11 @@ class FileinputCell extends Cell
     public function getNameProperty(): string
     {
         return $this->name;
+    }
+
+    public function getIdProperty(): string
+    {
+        return $this->id ?? $this->name;
     }
 
     public function getTypeProperty(): string

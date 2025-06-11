@@ -2,6 +2,7 @@
 /**
  * @var string $type
  * @var string $name
+ * @var string $id
  * @var string $path
  * @var string $value
  * @var string $accept
@@ -10,7 +11,7 @@
 ?>
 <div>
     <?php if ($type === 'imagem'): ?>
-        <div class="fileinput fileinput-<?= strlen($path) > 0 ? 'exists' : 'new' ?>"
+        <div id="<?= $id ?>" class="fileinput fileinput-<?= strlen($path) > 0 ? 'exists' : 'new' ?>"
              data-provides="fileinput">
             <div class="fileinput-new img-thumbnail" style="width: 200px; height: 150px;">
             </div>
@@ -33,21 +34,21 @@
             </div>
         </div>
     <?php else: ?>
-        <div class="fileinput fileinput-<?= strlen($path) > 0 ? 'exists' : 'new' ?> input-group"
+        <div id="<?= $id ?>" class="fileinput fileinput-<?= strlen($path) > 0 ? 'exists' : 'new' ?> input-group"
              data-provides="fileinput">
             <div class="input-group-append">
-                <div class="input-group-text fileinput-exists" data-reset="fileinput">
-                    Manter original
-                </div>
-                <div class="input-group-text fileinput-exists" data-dismiss="fileinput">
-                    Apagar
-                </div>
                 <div class="input-group-text btn-file">
                     <span class="fileinput-new">Selecionar <?= $type ?></span>
                     <span class="fileinput-exists">Trocar <?= $type ?></span>
                     <input type="hidden" value="<?= $value ?>" name="<?= $name ?>">
                     <input type="file"
                            name="<?= $name ?>"<?= ($accept ? " accept=\"$accept\"" : '') . ($required ? ' required' : '') ?>>
+                </div>
+                <div class="input-group-text fileinput-exists" data-reset="fileinput">
+                    Redefinir
+                </div>
+                <div class="input-group-text fileinput-exists" data-dismiss="fileinput" title="Apagar">
+                    <i class="fa fa-times"></i>
                 </div>
             </div>
             <div class="form-control" data-trigger="fileinput">

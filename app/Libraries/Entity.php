@@ -20,9 +20,11 @@ class Entity extends BaseEntity
     public function fill(?array $data = null): static
     {
         parent::fill($data);
-        foreach (request()->getFiles() as $key => $file) {
-            if ($file->getError() === UPLOAD_ERR_OK) {
-                $this->__set($key, $file->getRandomName());
+        if (is_array($data)) {
+            foreach (request()->getFiles() as $key => $file) {
+                if ($file->getError() === UPLOAD_ERR_OK) {
+                    $this->__set($key, $file->getRandomName());
+                }
             }
         }
         return $this;

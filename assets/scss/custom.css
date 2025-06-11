@@ -483,6 +483,10 @@ span.flatpickr-weekday {
     box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.25) !important;
 }
 
+.fileinput {
+    margin-bottom: 0;
+}
+
 .fileinput .fileinput-new[data-reset="fileinput"] {
     display: none;
 }
@@ -511,8 +515,13 @@ span.flatpickr-weekday {
 }
 
 .fileinput .input-group-append .input-group-text:first-child {
-    border-top-right-radius: var(--bs-border-radius);
-    border-bottom-right-radius: var(--bs-border-radius);
+    border-top-left-radius: var(--bs-border-radius);
+    border-bottom-left-radius: var(--bs-border-radius);
+}
+
+.fileinput .input-group-append.is-invalid .input-group-text,
+.fileinput .form-control.is-invalid {
+    border-color: var(--bs-form-invalid-border-color);
 }
 
 /*.img-thumbnail {

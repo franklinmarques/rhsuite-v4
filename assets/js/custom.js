@@ -14,14 +14,14 @@ $('ul.sidebar-menu li.sub-menu > a').on('click', (e) => {
         target.removeClass('active');
         sub.style.maxHeight = 0;
     } else {
-        $('ul.sidebar-menu li.sub-menu a.active').trigger('click');
+        $('ul.sidebar-menu li.sub-menu > a.active').trigger('click');
         target.addClass('active');
         sub.style.maxHeight = sub.scrollHeight + 'px';
     }
 });
 
-$('ul.sidebar-menu li.sub-menu a:not(.active) + ul.sub').prop('style', 'max-height: 0;');
-const ulSub = $('ul.sidebar-menu li.sub-menu a.active + ul.sub');
+$('ul.sidebar-menu li.sub-menu > a:not(.active) + ul.sub').prop('style', 'max-height: 0;');
+const ulSub = $('ul.sidebar-menu li.sub-menu > a.active + ul.sub');
 if ((ulSub).length > 0) {
     ulSub.prop('style', 'max-height: ' + ulSub[0].scrollHeight + 'px;');
 }
@@ -135,7 +135,7 @@ window.ajaxInsert = (url = '', form = '', callback) => {
 
 window.ajaxUpdate = (id = '', url = '', form = '', callback) => {
     if (id) {
-        url = url.replace('0', id instanceof 'array' ? id.join('/') : id);
+        url = url.replace(/0$/m, id instanceof Array ? id.join('/') : id);
     }
     ajaxInsertOrUpdate('PUT', url, form, callback);
 }
@@ -144,7 +144,7 @@ const ajaxInsertOrUpdate = (type = 'POST', url = '', form = '', callback) => {
     if (!formValidate(form)) {
         return false;
     }
-    const formElement = document.querySelector(form).enctype;
+    const formElement = document.querySelector(form);
     const settings = {
         url: url,
         type: type,
@@ -246,12 +246,31 @@ window.confirmDeletion = (message, callback) => {
     });
 };
 
-window.clearErrors = (form) => {
-    $(form).find('input, select, textarea').removeClass('is-invalid');
-    $(form).find('div.invalid-feedback').hide().html('');
+window.clearErrors = (element) => {
+    const form = document.querySelector(element);
+    if (form === null) {
+        console.error('Elemento não encontrado em clearErrors(' + element + ').');
+        return false;
+    }
+    form.querySelectorAll('.fileinput div, input, select, textarea').forEach(children => {
+        children.classList.remove('is-invalid');
+    });
+    form.querySelectorAll('div.invalid-feedback').forEach(children => {
+        children.innerHTML = '';
+        children.style.display = 'none';
+    });
 };
 
-window.fillForm = (form, json) => {
+window.fillForm = (element, json) => {
+    const form = document.querySelector(element);
+    if (form === null) {
+        console.error('O primeiro parâmetro de fillForm não é um seletor válido.');
+        return false;
+    }
+    if (typeof json !== 'object') {
+        console.error('O segundo parâmetro de fillForm não é um objeto válido.');
+        return false;
+    }
     $.each(json, (key, value) => {
         const input = $(form).find('[name="' + key + '"]');
         if (input.length === 0) {
@@ -266,6 +285,9 @@ window.fillForm = (form, json) => {
                 value = 0;
             }
             input.prop('checked', input.val() === value.toString());
+        } else if (input.is(':file')) {
+            $('#' + key + ' span.fileinput-filename').html(value);
+            $('#' + key + ' [type="hidden"]').val(value);
         } else if (typeof value === 'object' && value?.date !== undefined) {
             if (input[0]._flatpickr !== undefined) {
                 input[0]._flatpickr.setDate(value.date);
@@ -278,7 +300,16 @@ window.fillForm = (form, json) => {
     });
 }
 
-window.showErrors = (form, event) => {
+window.showErrors = (element, event) => {
+    const form = document.querySelector(element);
+    if (form === null) {
+        console.error('O primeiro parâmetro de showErrors não é um seletor válido.');
+        return false;
+    }
+    if (typeof event !== 'object') {
+        console.error('O segundo parâmetro de showErrors não é um objeto válido.');
+        return false;
+    }
     if (event.status === 400) {
         let error = event.responseJSON?.error;
         if (error === null || error === undefined) {
@@ -299,7 +330,7 @@ window.showErrors = (form, event) => {
                 $(input).next('input.input').addClass('is-invalid');
             }
             let parent = $(input).parent();
-            if (parent.hasClass('input-group')) {
+            if (parent.hasClass('input-group') || parent.hasClass('flatpickr-wrapper')) {
                 parent = $(input).parent().parent();
             }
             parent.find('div.invalid-feedback').show().text(message.replace(field, '').replace('O campo', 'Este campo').replace(' *', ''));
@@ -381,7 +412,19 @@ function createToast(theme, message) {
 
 const SearchFilter = class {
     constructor(init, callback) {
+        let errors = false;
         this.btnFiltro = document.querySelector(init);
+        if (this.btnFiltro === null) {
+            errors = true;
+            console.error('O primeiro parâmetro de SearchFilter não corresponde a um seletor válido');
+        }
+        if (typeof callback !== 'function') {
+            errors = true;
+            console.error('O segundo parâmetro de SearchFilter não é uma função válida.');
+        }
+        if (errors) {
+            return false;
+        }
         const badge = this.btnFiltro.querySelector('.badge');
         this.totalFilters = badge === null ? 0 : parseInt(badge.innerText);
         this.filtro = document.querySelector(this.btnFiltro.dataset.bsTarget);
@@ -420,7 +463,11 @@ const SearchFilter = class {
             event.preventDefault();
             if (event.type === 'reset') {
                 event.currentTarget.querySelectorAll('input, select, textarea').forEach(i => {
-                    i.value = '';
+                    if (['radio', 'checkbox'].includes(i.type)) {
+                        i.checked = i.value === '';
+                    } else {
+                        i.value = '';
+                    }
                 })
             }
             const formData = event.type === 'submit' ? new FormData(event.currentTarget, event.submitter) : new FormData(event.currentTarget);
@@ -449,16 +496,25 @@ const SearchFilter = class {
     getUrlParams = () => decodeURI((new URLSearchParams(window.location.search)).toString());
 
     fillForm = data => {
+        if (typeof data !== 'object') {
+            return console.error('SearchFilter.fillForm não possui um objeto válido');
+        }
         for (const [key, value] of Object.entries(data)) {
             this.fillData(key, value);
         }
     };
     fillData = (key, value) => {
-        const element = this.formFiltro.querySelector(`[name="${key}"]`);
         const options = new DOMParser().parseFromString(value, 'text/html').querySelector('select');
-        if (element !== null && options !== null) {
-            element.innerHTML = options.innerHTML;
-        }
+        const elements = this.formFiltro.querySelectorAll(`[name="${key}"]`);
+        elements.forEach(element => {
+            if (options !== null) {
+                element.innerHTML = options.innerHTML;
+            } else if (['radio', 'checkbox'].includes(element.type)) {
+                element.checked = element.value === value;
+            } else {
+                element.value = value;
+            }
+        });
     };
 }
 window.SearchFilter = SearchFilter;
@@ -470,6 +526,10 @@ window.formValidate = form => {
     let isValid = true;
     const elements = Array.from(document.querySelector(form).elements);
     elements.forEach(element => {
+        const readonlyValue = element.readOnly ? element.getAttribute('readonly') : null;
+        if (element.classList.contains('flatpickr') && element.required && !element.value) {
+            element.removeAttribute('readonly');
+        }
         switch (true) {
             case element.validity.valid:
                 return;
@@ -496,7 +556,7 @@ window.formValidate = form => {
                 element.setCustomValidity(`Este campo deve conter um número menor ou igual a ${max}.`);
                 break;
             case element.validity.stepMismatch:
-                const step = element.getAttribute('max');
+                const step = element.getAttribute('step');
                 element.setCustomValidity(`Este campo deve conter um número múltiplo de ${step}.`);
                 break;
             case element.validity.typeMismatch:
@@ -605,19 +665,24 @@ window.formValidate = form => {
         }
         if (!element.checkValidity()) {
             isValid = false;
-            // if (element.classList.contains('flatpickr')) {
-            //     $(element).next('input.input').addClass('is-invalid');
-            // } else {
-            // }
             element.classList.add('is-invalid');
+            if (element.type === 'file' && element.closest('.fileinput') !== null) {
+                element.closest('.fileinput').firstElementChild.classList.add('is-invalid');
+                element.closest('.fileinput').lastElementChild.classList.add('is-invalid');
+            }
             if (element.classList.contains('flatpickr')) {
                 $(element).next('input.input').addClass('is-invalid');
             }
             let parent = $(element).parent();
-            if (parent.hasClass('input-group')) {
+            if (element.closest('.fileinput') !== null) {
+                parent = $(element).parent().parent().parent().parent().parent();
+            } else if (parent.hasClass('input-group') || parent.hasClass('flatpickr-wrapper')) {
                 parent = $(element).parent().parent();
             }
             parent.find('div.invalid-feedback').show().text(element.validationMessage);
+        }
+        if (readonlyValue !== null && !element.readOnly) {
+            element.setAttribute('readonly', readonlyValue);
         }
     });
     return isValid;
@@ -628,19 +693,39 @@ window.formValidate = form => {
 window.toggleDarkMode = (theme = '') => {
     if (theme === 'dark' || theme === 'light') {
         localStorage.setItem('rhsuite_theme', theme);
-        $('.display-dark').css('display', theme === 'dark' ? '' : 'none');
-        $('.display-light').css('display', theme === 'light' ? '' : 'none');
-        $('.display-auto').css('display', 'none');
-        $('.visible-dark').css('visibility', theme === 'dark' ? '' : 'hidden');
-        $('.visible-light').css('visibility', theme === 'light' ? '' : 'hidden');
-        $('.visible-auto').css('visibility', 'hidden');
+        document.querySelectorAll('.display-dark').forEach(element => {
+            element.style.display = (theme === 'dark' ? '' : 'none');
+        });
+        document.querySelectorAll('.display-light').forEach(element => {
+            element.style.display = (theme === 'light' ? '' : 'none');
+        });
+        document.querySelectorAll('.display-auto').forEach(element => {
+            element.style.display = 'none';
+        });
+        document.querySelectorAll('.visible-dark').forEach(element => {
+            element.style.visibility = (theme === 'dark' ? '' : 'hidden');
+        });
+        document.querySelectorAll('.visible-light').forEach(element => {
+            element.style.visibility = (theme === 'light' ? '' : 'hidden');
+        });
+        document.querySelectorAll('.visible-auto').forEach(element => {
+            element.style.visibility = 'hidden';
+        });
     } else {
         localStorage.removeItem('rhsuite_theme');
         theme = window?.matchMedia('(prefers-color-scheme: dark)')?.matches ? 'dark' : 'light';
-        $('.display-dark, .display-light').css('display', 'none');
-        $('.display-auto').css('display', '');
-        $('.visible-dark, .visible-light').css('visibility', 'hidden');
-        $('.visible-auto').css('visibility', '');
+        document.querySelectorAll('.display-dark, .display-light').forEach(element => {
+            element.style.display = 'none';
+        });
+        document.querySelectorAll('.display-auto').forEach(element => {
+            element.style.display = '';
+        });
+        document.querySelectorAll('.visible-dark, .visible-light').forEach(element => {
+            element.style.visibility = 'hidden';
+        });
+        document.querySelectorAll('.visible-auto').forEach(element => {
+            element.style.visibility = '';
+        });
     }
     document.querySelector('html').setAttribute('data-bs-theme', theme);
 };

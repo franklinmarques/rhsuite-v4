@@ -86,8 +86,11 @@ abstract class BaseController extends Controller
     {
         $data = $entity->hasChanged() ? $entity : $entity->fill($this->request->getPost());
         try {
-            if ($model->insert($data)) {
+            if ($id = $model->insert($data)) {
                 return $this->response->setStatusCode(201)->setJSON(['message' => $message]);
+            }
+            if ($id === 0 && empty($model->errors())) {
+                return $this->response->setStatusCode(500)->setJSON(['message' => 'Chave primária sem auto-incremento.']);
             }
             return $this->response->setStatusCode(422)->setJSON($model->errors());
         } catch (ReflectionException $e) {
