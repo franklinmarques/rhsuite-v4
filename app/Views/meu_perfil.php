@@ -274,7 +274,7 @@ use App\Enums\Usuario\TipoEnum;
                 </form>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancelar</button>
                 <button type="button" class="btn btn-success" id="btnSaveSenha" onclick="saveSenha()">
                     Salvar
                 </button>
@@ -293,7 +293,7 @@ use App\Enums\Usuario\TipoEnum;
         $('#form_senha')[0].reset();
         $('#form_senha [name="id"]').val('');
         clearErrors('#form_senha');
-        modalSenha.show();
+        modalSenha.show(null);
     };
 
     window.saveSenha = () => {
@@ -309,7 +309,7 @@ use App\Enums\Usuario\TipoEnum;
             buttons: {
                 cancel: {
                     label: 'Não',
-                    className: 'btn-secondary'
+                    className: 'btn-outline-secondary'
                 }, confirm: {
                     label: 'Sim',
                     className: 'btn-warning',

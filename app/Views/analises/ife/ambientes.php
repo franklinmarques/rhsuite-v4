@@ -103,7 +103,7 @@ use App\Enums\AnaliseIfeAmbiente\StatusEnum;
                 </form>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancelar</button>
                 <button type="button" class="btn btn-success" id="btnSaveAmbiente" onclick="saveAmbienteInterno()">
                     Salvar
                 </button>
@@ -151,7 +151,7 @@ use App\Enums\AnaliseIfeAmbiente\StatusEnum;
         $('#form_ambiente')[0].reset();
         clearErrors('#form_ambiente');
         $('#modal_ambiente .modal-title').text('Novo ambiente interno');
-        modalAmbiente.show();
+        modalAmbiente.show(null);
     };
 
     window.editAmbienteInterno = (url) => {
@@ -159,7 +159,7 @@ use App\Enums\AnaliseIfeAmbiente\StatusEnum;
             $('#peso').trigger('change');
             id_ambiente = json.id;
             $('#modal_ambiente .modal-title').text('Editar ambiente interno');
-            modalAmbiente.show();
+            modalAmbiente.show(null);
         });
     };
 

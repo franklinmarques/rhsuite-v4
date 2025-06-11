@@ -91,7 +91,7 @@
                 </form>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancelar</button>
                 <button type="button" class="btn btn-success" id="btnSaveFonte" onclick="saveFonte()">
                     Salvar
                 </button>
@@ -127,7 +127,7 @@
                 </form>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancelar</button>
                 <button type="button" class="btn btn-success" id="btnSaveFonte" onclick="saveAprovador()">
                     Salvar
                 </button>
@@ -217,7 +217,7 @@
                 fillForm('#form_fonte', json);
                 id_fonte = json.id;
                 $('#modal_fonte .modal-title').text('Editar fonte de candidatos');
-                modalFonte.show();
+                modalFonte.show(null);
             }
         });
     };
@@ -236,7 +236,7 @@
                 $('#cargo').html($(json.cargo).html());
                 $('#id_usuario').html($(json.id_usuario).html());
                 $('#form_aprovador .modal-title').text('Novo aprovador de candidatos');
-                modalAprovador.show();
+                modalAprovador.show(null);
             }
         });
     };

@@ -53,7 +53,7 @@ use App\Enums\DocumentoTermo\TipoEnum;
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
             <div class="modal-body">
-                <form action="#" id="form_termo" class="row">
+                <form action="#" enctype="multipart/form-data" id="form_termo" class="row">
                     <div class="col-12 mb-3">
                         <label for="nome" class="form-label">Nome</label>
                         <input id="nome" name="nome" type="text" class="form-control" required>
@@ -115,14 +115,15 @@ use App\Enums\DocumentoTermo\TipoEnum;
     window.addTermo = () => {
         id_termo = '';
         $('#form_termo')[0].reset();
-        clearErrors('#form_departamento');
+        clearErrors('#form_termo');
         modalTermo.show(null);
         $('#modal_termo .modal-title').text('Novo termo');
     };
 
     window.editTermo = url => {
-        ajaxEdit(url, '#form_termo', json => {
-            id_termo = json.id;
+        ajaxEdit(url, '#form_termo', ({id, arquivo}) => {
+            id_termo = id;
+            $('#arquivo .fileinput-preview').html(arquivo);
             $('#modal_termo .modal-title').text('Editar termo');
             modalTermo.show(null);
         });

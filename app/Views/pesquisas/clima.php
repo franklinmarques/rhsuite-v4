@@ -69,7 +69,7 @@
                 </form>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancelar</button>
                 <button type="button" class="btn btn-success" id="btnSavePesquisa" onclick="savePesquisa()">Salvar
                 </button>
             </div>
@@ -123,7 +123,7 @@
         $('#form_pesquisa')[0].reset();
         clearErrors('#form_pesquisa');
         $('#modal_pesquisa .modal-title').text('Nova pesquisa');
-        modalPesquisa.show();
+        modalPesquisa.show(null);
     };
 
     window.editPesquisa = (url) => {
@@ -140,7 +140,7 @@
                 fillForm('#form_pesquisa', json);
                 id_pesquisa = json.id;
                 $('#modal_pesquisa .modal-title').text('Editar pesquisa');
-                modalPesquisa.show();
+                modalPesquisa.show(null);
             }
         });
     };

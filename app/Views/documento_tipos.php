@@ -1,6 +1,7 @@
 <?php
 /**
  * @var string[] $categorias
+ * @var int $totalFilters
  */
 ?>
 
@@ -18,11 +19,58 @@
     <div class="card-body">
         <div class="tab-pane show active" id="nav_office" role="tabpanel" aria-labelledby="nav_office-tab"
              tabindex="0">
-            <div class="row-cols-auto mb-4">
-                <button id="new_office" class="btn btn-sm btn-primary" onclick="addDocumentoTipo()">
-                    <i class="fa fa-plus" data-bs-toggle="modal" data-bs-target="#modalDocumentoTipo"></i> Novo tipo de
-                    documento
-                </button>
+            <div class="row-cols-auto mb-3">
+                <div class="row justify-content-between">
+                    <div class="col">
+                        <button id="new_office" class="btn btn-sm btn-primary" onclick="addDocumentoTipo()">
+                            <i class="fa fa-plus" data-bs-toggle="modal" data-bs-target="#modalDocumentoTipo"></i> Novo
+                            tipo de documento
+                        </button>
+                    </div>
+                    <div class="col-auto">
+                        <button id="btnFiltro" class="btn btn-sm btn-secondary" type="button"
+                                data-bs-toggle="collapse" data-bs-target="#collapseFiltro" aria-expanded="false"
+                                aria-controls="collapseFiltro" title="Exibir filtros">
+                            <i class="fa fa-eye"></i><span class="d-none d-sm-inline"> Filtros</span>
+                            <?php if ($totalFilters): ?>
+                                <span class="badge rounded-pill text-bg-warning"><?= $totalFilters ?></span>
+                            <?php endif; ?>
+                        </button>
+                    </div>
+                </div>
+                <div class="collapse mt-3" id="collapseFiltro">
+                    <form id="form_filtro">
+                        <div class="card card-body">
+                            <div class="row">
+                                <div class="col">
+                                    <div class="form-check form-check-inline">
+                                        <input class="form-check-input" type="radio" name="categoria"
+                                               id="filtro_categoria" value="" checked>
+                                        <label class="form-check-label" for="filtro_categoria">Todas as
+                                            categorias</label>
+                                    </div>
+                                    <?php foreach ($categorias as $categoria): ?>
+                                        <div class="form-check form-check-inline">
+                                            <input class="form-check-input" type="radio" name="categoria"
+                                                   id="filtro_categoria_<?= strtolower($categoria) ?>"
+                                                   value="<?= $categoria ?>">
+                                            <label class="form-check-label"
+                                                   for="filtro_categoria_<?= strtolower($categoria) ?>"><?= $categoria ?></label>
+                                        </div>
+                                    <?php endforeach; ?>
+                                </div>
+                                <div class="col-auto">
+                                    <button type="reset" class="btn btn-sm btn-secondary" id="btnLimparFiltros">
+                                        <i class="fa fa-eraser"></i> Limpar filtros
+                                    </button>
+                                    <button type="submit" class="btn btn-sm btn-default" id="btnFiltrarResultados">
+                                        <i class="fa fa-filter"></i> Filtrar resultados
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
             </div>
             <div class="table-responsive">
                 <table id="table_documento_tipos" class="table table-striped table-sm mt-4 w-100">
@@ -66,13 +114,14 @@
                     </div>
                     <div class="col-12 mb-3">
                         <label for="descricao" class="form-label">Descrição</label>
-                        <textarea type="text" class="form-control" name="descricao" id="descricao"></textarea>
+                        <input type="text" class="form-control" name="descricao" id="descricao" required
+                               maxlength="200">
                         <div class="invalid-feedback"></div>
                     </div>
                 </form>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancelar</button>
                 <button type="button" class="btn btn-success" id="btnSaveDocumentoTipo" onclick="saveDocumentoTipo()">
                     Salvar
                 </button>
@@ -86,12 +135,22 @@
 <script type="module">
     let save_method, id_documentoTipo = '';
 
+    const filtro = new SearchFilter('#btnFiltro', () => tableDocumentoTipo.draw());
+
     const modalDocumentoTipo = new bootstrap.Modal('#modal_documento_tipo');
 
     const tableDocumentoTipo = new DataTable('#table_documento_tipos', {
         order: [[0, 'asc']],
         ajax: {
-            url: '<?= url_to('documento_tipos.list') ?>'
+            url: '<?= url_to('tipos_de_documentos.list') ?>',
+            data: d => {
+                d.filtro = filtro.getUrlParams();
+                return d;
+            },
+            dataSrc: ({filtroCategoria, data}) => {
+                filtro.fillForm(filtroCategoria);
+                return data;
+            }
         },
         columnDefs: [
             {
@@ -144,8 +203,8 @@
 
     window.saveDocumentoTipo = () => {
         ajaxSave(id_documentoTipo,
-            '<?= url_to('documento_tipos.update', 0) ?>',
-            '<?= url_to('documento_tipos.create') ?>',
+            '<?= url_to('tipos_de_documentos.update', 0) ?>',
+            '<?= url_to('tipos_de_documentos.create') ?>',
             '#form_documento_tipo', () => {
                 modalDocumentoTipo.hide();
                 tableDocumentoTipo.draw();

@@ -84,7 +84,7 @@ use App\Enums\RecrutamentoModelo\TipoEnum;
                 </form>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancelar</button>
                 <button type="button" class="btn btn-success" id="btnSaveTeste" onclick="saveTeste()">Salvar
                 </button>
             </div>
@@ -123,7 +123,7 @@ use App\Enums\RecrutamentoModelo\TipoEnum;
         save_method = 'add';
         $('#form_teste')[0].reset();
         clearErrors('#form_teste');
-        modalTeste.show();
+        modalTeste.show(null);
         $('#modal_teste .modal-title').text('Novo modelo de teste');
     };
 
@@ -141,7 +141,7 @@ use App\Enums\RecrutamentoModelo\TipoEnum;
                 fillForm('#form_teste', json);
                 id_teste = json.id;
                 $('#modal_teste .modal-title').text('Editar modelo de teste');
-                modalTeste.show();
+                modalTeste.show(null);
             }
         });
     };

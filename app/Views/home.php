@@ -390,16 +390,6 @@
                 <form action="#" id="form_evento_calendario" class="row">
                     <div class="col-12 mb-3">
                         <label for="data_para" class="form-label">Data/hora</label>
-                        <!--<div class="input-group flatpickr">
-                            <button type="button" class="btn btn-outline-secondary" title="clear" data-toggle>
-                                <i class="fa fa-calendar"></i>
-                            </button>
-                            <input type="text" class="form-contro" name="data_para" id="data_para" data-input>
-                            <button type="button" class="btn btn-outline-secondary" title="clear" data-clear>
-                                <i class="fa fa-times"></i>
-                            </button>
-                        </div>-->
-
                         <input type="text" class="form-control text-center flatpickr" name="date_to"
                                id="data_para" required>
                         <div class="invalid-feedback"></div>
@@ -452,7 +442,7 @@
                 </form>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancelar</button>
                 <button type="button" class="btn btn-success" id="btnSaveEventoCalendario"
                         onclick="saveEventoCalendario()">
                     Salvar
@@ -473,7 +463,6 @@
         enableTime: true,
         altInput: true,
         static: true,
-        // wrap: true,
     });
 
     window.novoEvento = () => {
@@ -494,7 +483,7 @@
                     fp.setDate(calendar);
                 }
                 $('#departamento').html($(json.departamentos).html());
-                modalEventoCalendario.show();
+                modalEventoCalendario.show(null);
             }
         });
     };

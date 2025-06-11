@@ -92,7 +92,7 @@ use App\Enums\RecrutamentoPergunta\TipoEneagramaEnum;
                 </form>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancelar</button>
                 <button type="button" class="btn btn-success" onclick="savePergunta()">
                     Salvar
                 </button>
@@ -129,8 +129,8 @@ use App\Enums\RecrutamentoPergunta\TipoEneagramaEnum;
                 </form>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
-                <button type="button" class="btn btn-outline-secondary" onclick="clearRespostas()">Limpar</button>
+                <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancelar</button>
+                <button type="button" class="btn btn-secondary" onclick="clearRespostas()">Limpar</button>
                 <button type="button" class="btn btn-success" onclick="saveRespostas()">Salvar</button>
             </div>
         </div>
@@ -212,7 +212,7 @@ use App\Enums\RecrutamentoPergunta\TipoEneagramaEnum;
                 fillForm('#form_pergunta', json);
                 id_pergunta = json.id;
                 $('#modal_pergunta .modal-title').text('Editar pergunta');
-                modalPergunta.show();
+                modalPergunta.show(null);
             }
         });
     };
@@ -233,7 +233,7 @@ use App\Enums\RecrutamentoPergunta\TipoEneagramaEnum;
                     $(`#alternativa_${index + 1}`).val(field.alternativa);
                     $(`#peso_${index + 1}`).val(field.peso);
                 });
-                modalRespostas.show();
+                modalRespostas.show(null);
             }
         });
     };

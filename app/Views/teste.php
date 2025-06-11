@@ -53,7 +53,7 @@
                     <p>Modal body text goes here.</p>
                 </div>
                 <div class="modal-footer">
-                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Close</button>
                     <button type="button" class="btn btn-primary">Save changes</button>
                 </div>
             </div>
@@ -72,7 +72,7 @@
 
     window.buuu = () => {
         alert("Hello I'm sample");
-        modalBiblioteca.show();
+        modalBiblioteca.show(null);
         bootbox.dialog({
             closeButton: false,
             centerVertical: true,
@@ -81,7 +81,7 @@
             buttons: {
                 cancel: {
                     label: 'Não',
-                    className: 'btn-secondary'
+                    className: 'btn-outline-secondary'
                 },
                 confirm: {
                     label: 'Sim',

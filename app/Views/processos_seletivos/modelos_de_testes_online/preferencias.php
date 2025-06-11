@@ -86,7 +86,7 @@ use App\Enums\RecrutamentoModeloPreferencia\IndiceEnum;
                 </form>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancelar</button>
                 <button type="button" class="btn btn-success" onclick="saveQuestao()">Salvar
                 </button>
             </div>
@@ -130,7 +130,7 @@ use App\Enums\RecrutamentoModeloPreferencia\IndiceEnum;
         save_method = 'add';
         $('#form_questao')[0].reset();
         clearErrors('#form_questao');
-        modalQuestao.show();
+        modalQuestao.show(null);
         $('#modal_questao .modal-title').text('Nova questão');
     };
 
@@ -153,7 +153,7 @@ use App\Enums\RecrutamentoModeloPreferencia\IndiceEnum;
                     $(`#peso_${index + 1}`).val(field.peso);
                 });
                 $('#modal_questao .modal-title').text('Editar questão');
-                modalQuestao.show();
+                modalQuestao.show(null);
             }
         });
     };

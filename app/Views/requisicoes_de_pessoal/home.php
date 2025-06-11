@@ -181,7 +181,7 @@ use App\Enums\Usuario\TipoEnum;
                                 <button type="button" class="btn btn-success" disabled id="btnAprovarContratacao1"
                                         onclick="aprovarContratacao()">Aprovar contratação
                                 </button>
-                                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar
+                                <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancelar
                                 </button>
                                 <button type="button" class="btn btn-success" id="btnSaveRequisicaoPessoal"
                                         onclick="saveRequisicaoDePessoal()">Salvar
@@ -732,7 +732,7 @@ use App\Enums\Usuario\TipoEnum;
                 </form>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancelar</button>
                 <button type="button" class="btn btn-success" id="btnSaveRequisicaoDePessoal"
                         onclick="saveRequisicaoDePessoal()">Salvar
                 </button>
@@ -763,7 +763,7 @@ use App\Enums\Usuario\TipoEnum;
                 </form>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancelar</button>
                 <button type="button" class="btn btn-success" id="btnSaveStatus" onclick="saveStatus()">Salvar
                 </button>
             </div>
@@ -810,7 +810,7 @@ use App\Enums\Usuario\TipoEnum;
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Fechar</button>
+                <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Fechar</button>
             </div>
         </div>
     </div>
@@ -1015,7 +1015,7 @@ use App\Enums\Usuario\TipoEnum;
                 $('#aprovado_por').html($(json.aprovadores).html());
                 $('#id_area, #id_setor, #funcao_interna, #requisitante_interno, #requisitante_externo, #aprovado_por').html($(json.dropdown_vazia).html());
                 $('#modal_requisicao_de_pessoal .modal-title').text('Nova requisição de pessoal');
-                modalRequisicaoDePessoal.show();
+                modalRequisicaoDePessoal.show(null);
             }
         });
     };
@@ -1024,14 +1024,14 @@ use App\Enums\Usuario\TipoEnum;
         ajaxEdit(url, '#form_requisicao_de_pessoal', ({id}) => {
             id_requisicao_de_pessoal = id;
             $('#modal_requisicao_de_pessoal .modal-title').text('Editar requisição de pessoal');
-            modalRequisicaoDePessoal.show();
+            modalRequisicaoDePessoal.show(null);
         });
     };
 
     window.editStatus = (url) => {
         ajaxEdit(url, '#form_status', ({id}) => {
             id_requisicao_de_pessoal = id;
-            modalStatus.show();
+            modalStatus.show(null);
         });
     };
 
@@ -1041,7 +1041,7 @@ use App\Enums\Usuario\TipoEnum;
             if (json.alert) {
                 toastDanger(json.alert);
             } else {
-                modalAprovados.show();
+                modalAprovados.show(null);
             }
         });
     };
@@ -1058,7 +1058,7 @@ use App\Enums\Usuario\TipoEnum;
                 },
                 cancel: {
                     label: 'Não',
-                    className: 'btn-secondary'
+                    className: 'btn-outline-secondary'
                 }
             },
             callback: () => saveRequisicaoDePessoal()
@@ -1123,7 +1123,7 @@ use App\Enums\Usuario\TipoEnum;
             message: 'Esta vaga é confidencial.<br>Deseja publicá-la mesmo assim?',
             buttons: {
                 cancel: {
-                    label: 'Não', className: 'btn-secondary'
+                    label: 'Não', className: 'btn-outline-secondary'
                 }, confirm: {
                     label: 'Sim', className: 'btn-success', callback: () => publicarVaga(url)
                 }

@@ -83,7 +83,7 @@ use App\Entities\PesquisaModeloEntity;
                 </form>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancelar</button>
                 <button type="button" class="btn btn-success" id="btnSaveCategoria" onclick="saveCategoria()">Salvar
                 </button>
             </div>
@@ -115,7 +115,7 @@ use App\Entities\PesquisaModeloEntity;
                 </form>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancelar</button>
                 <button type="button" class="btn btn-success" id="btnSavePergunta" onclick="savePergunta()">Salvar
                 </button>
             </div>
@@ -150,7 +150,7 @@ use App\Entities\PesquisaModeloEntity;
                 </form>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancelar</button>
                 <button type="button" class="btn btn-warning" id="btnLimparResposta" onclick="limparRespostas()">Limpar
                     tudo
                 </button>
@@ -245,7 +245,7 @@ use App\Entities\PesquisaModeloEntity;
         clearErrors('#form_categoria');
         id_categoria = '';
         $('#modal_categoria .modal-title').text('Nova categoria');
-        modalCategoria.show();
+        modalCategoria.show(null);
     };
 
     window.editCategoria = (url) => {
@@ -262,7 +262,7 @@ use App\Entities\PesquisaModeloEntity;
                 fillForm('#form_categoria', json);
                 id_categoria = json.id;
                 $('#modal_categoria .modal-title').text('Editar categoria');
-                modalCategoria.show();
+                modalCategoria.show(null);
             }
         });
     };
@@ -283,7 +283,7 @@ use App\Entities\PesquisaModeloEntity;
                 id_pergunta = '';
                 $('#pergunta_categoria').html($(json.categorias).html());
                 $('#modal_pergunta .modal-title').text('Nova pergunta');
-                modalPergunta.show();
+                modalPergunta.show(null);
             }
         });
     };
@@ -303,7 +303,7 @@ use App\Entities\PesquisaModeloEntity;
                 id_pergunta = json.id;
                 $('#pergunta_categoria').html($(json.categorias).html());
                 $('#modal_pergunta .modal-title').text('Editar pergunta');
-                modalPergunta.show();
+                modalPergunta.show(null);
             }
         });
     };
@@ -325,7 +325,7 @@ use App\Entities\PesquisaModeloEntity;
                     $('#form_respostas .alternativa:eq(' + index + ') input[name="peso[]"]').val(field.peso);
                 });
                 $('#modal_respostas .modal-title').text('Editar respostas');
-                modalRespostas.show();
+                modalRespostas.show(null);
             }
         });
     };

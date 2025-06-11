@@ -74,7 +74,7 @@
                 </form>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancelar</button>
                 <button type="button" class="btn btn-success" id="btnSaveModelo" onclick="saveModelo()">Salvar
                 </button>
             </div>
@@ -121,7 +121,7 @@
         clearErrors('#form_modelo');
         $('.form-group').removeClass('has-error');
         $('.help-block').empty();
-        modalModelo.show();
+        modalModelo.show(null);
         $('#modal_modelo .modal-title').text('Novo modelo');
         $('#modal_modelo .combo_nivel1').hide();
     };
@@ -142,7 +142,7 @@
                 fillForm('#form_modelo', json);
                 id_modelo = json.id;
                 $('#modal_modelo .modal-title').text('Editar modelo');
-                modalModelo.show();
+                modalModelo.show(null);
             }
         });
     };

@@ -66,7 +66,7 @@
                 </form>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancelar</button>
                 <button type="button" class="btn btn-success" id="btnSaveAnaliseMulticriterio"
                         onclick="saveAnaliseMulticriterio()">Salvar
                 </button>
@@ -86,7 +86,7 @@
                 <embed data="" type="application/pdf" width="100%" height="500">
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Fechar</button>
+                <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Fechar</button>
             </div>
         </div>
     </div>
@@ -137,14 +137,14 @@
         $('#form_analise_multicriterio')[0].reset();
         clearErrors('#form_analise_multicriterios');
         $('#modal_analise_multicriterio .modal-title').text('Nova análise multicritério');
-        modalAnaliseMulticriterio.show();
+        modalAnaliseMulticriterio.show(null);
     };
 
     window.editAnaliseMulticriterio = (url) => {
         ajaxEdit(url, '#form_analise_multicriterio', json => {
             id_analise_multicriterio = json.id;
             $('#modal_analise_multicriterio .modal-title').text('Editar análise multicritério');
-            modalAnaliseMulticriterio.show();
+            modalAnaliseMulticriterio.show(null);
         });
     };
 

@@ -91,7 +91,7 @@ use App\Enums\RecrutamentoPergunta\TipoRespostaEnum;
                 </form>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancelar</button>
                 <button type="button" class="btn btn-success" onclick="saveQuestao()">Salvar
                 </button>
             </div>
@@ -141,7 +141,7 @@ use App\Enums\RecrutamentoPergunta\TipoRespostaEnum;
         save_method = 'add';
         $('#form_questao')[0].reset();
         clearErrors('#form_questao');
-        modalQuestao.show();
+        modalQuestao.show(null);
         $('#modal_questao .modal-title').text('Nova questão');
     };
 
@@ -165,7 +165,7 @@ use App\Enums\RecrutamentoPergunta\TipoRespostaEnum;
                 });
                 ativarCampos();
                 $('#modal_questao .modal-title').text('Editar questão');
-                modalQuestao.show();
+                modalQuestao.show(null);
             }
         });
     };

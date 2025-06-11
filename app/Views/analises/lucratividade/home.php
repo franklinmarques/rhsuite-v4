@@ -66,7 +66,7 @@
                 </form>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancelar</button>
                 <button type="button" class="btn btn-success" id="btnSaveAnaliseLucratividade"
                         onclick="saveAnaliseLucratividade()">Salvar
                 </button>
@@ -86,7 +86,7 @@
                 <embed data="" type="application/pdf" width="100%" height="500">
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Fechar</button>
+                <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Fechar</button>
             </div>
         </div>
     </div>
@@ -137,14 +137,14 @@
         $('#form_analise_lucratividade')[0].reset();
         clearErrors('#form_analise_lucratividade');
         $('#modal_analise_lucratividade .modal-title').text('Nova análise de lucratividade');
-        modalAnaliseLucratividade.show();
+        modalAnaliseLucratividade.show(null);
     };
 
     window.editAnaliseLucratividade = (url) => {
         ajaxEdit(url, '#form_analise_lucratividade', json => {
             id_analise_lucratividade = json.id;
             $('#modal_analise_lucratividade .modal-title').text('Editar análise de lucratividade');
-            modalAnaliseLucratividade.show();
+            modalAnaliseLucratividade.show(null);
         });
     };
 

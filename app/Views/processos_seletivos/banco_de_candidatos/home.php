@@ -176,7 +176,7 @@ use App\Enums\GeneroEnum;
                 </form>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancelar</button>
                 <button type="button" class="btn btn-warning" id="btn_atualizacao_dados"
                         onclick="notificarAtualizacaoDados()">
                     Enviar
@@ -219,7 +219,7 @@ use App\Enums\GeneroEnum;
                 </table>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Fechar</button>
+                <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Fechar</button>
             </div>
         </div>
     </div>
@@ -319,12 +319,12 @@ use App\Enums\GeneroEnum;
     window.visualizarHistoricoDeProcessos = id => {
         const new_url = ('<?= url_to('banco_de_candidatos.list_historico', 0) ?>').replace('0', id);
         tableHistoricoDeProcessos.ajax.url(new_url).load();
-        modalHistoricoDeProcessos.show();
+        modalHistoricoDeProcessos.show(null);
     };
 
     window.abrirNotificacaoAtualizacaoDados = () => {
         $('#form_email_atualizacao_dados')[0].reset();
-        modalEmailAtualizacaoDados.show();
+        modalEmailAtualizacaoDados.show(null);
     };
 
     window.notificarAtualizacaoDados = () => {

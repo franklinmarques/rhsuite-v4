@@ -120,7 +120,7 @@
                 </form>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancelar</button>
                 <button type="button" class="btn btn-success" id="btnSaveUsuario" onclick="saveUsuario()">Salvar
                 </button>
             </div>
@@ -194,7 +194,7 @@
         clearErrors('#form_usuario');
         $('.form-group').removeClass('has-error');
         $('.help-block').empty();
-        modalUsuario.show();
+        modalUsuario.show(null);
         $('#modal_usuario .modal-title').text('Novo usuário');
         $('#modal_usuario .combo_nivel1').hide();
     };
@@ -215,7 +215,7 @@
                 fillForm('#form_usuario', json);
                 id_usuario = json.id;
                 $('#modal_usuario .modal-title').text('Editar usuário');
-                modalUsuario.show();
+                modalUsuario.show(null);
             }
         });
     };

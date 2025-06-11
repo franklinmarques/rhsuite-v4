@@ -82,7 +82,7 @@
                 </form>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancelar</button>
                 <button type="button" class="btn btn-success" id="btnSaveEmailDeApoio" onclick="saveEmailDeApoio()">
                     Salvar
                 </button>
@@ -126,7 +126,7 @@
         save_method = 'add';
         $('#form_email_de_apoio')[0].reset();
         clearErrors('#form_email_de_apoio');
-        modalEmailDeApoio.show();
+        modalEmailDeApoio.show(null);
         $('#modal_email_de_apoio .modal-title').text('Novo email de apoio');
     };
 
@@ -144,7 +144,7 @@
                 fillForm('#form_email_de_apoio', json);
                 id_email_de_apoio = json.id;
                 $('#modal_email_de_apoio .modal-title').text('Editar email de apoio');
-                modalEmailDeApoio.show();
+                modalEmailDeApoio.show(null);
             }
         });
     };

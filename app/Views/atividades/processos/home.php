@@ -13,10 +13,10 @@ use App\Cells\FileinputCell;
 <?= $this->extend('layout/default') ?>
 
 <?= $this->section('content') ?>
-<?= view_cell('BreadcrumbCell', ['active' => 'Gestão de Processos']) ?>
+<?= view_cell('BreadcrumbCell', ['active' => 'Processos de Atividades']) ?>
 <section class="card border-secondary">
     <header class="card-header text-bg-default d-flex align-items-center">
-        <span><i class="<?= service('menu')->activeIcon ?>"></i> Gestão de Processos</span>
+        <span><i class="<?= service('menu')->activeIcon ?>"></i> Processos de Atividades</span>
         <span class="tools d-flex ms-auto">
                 <a href="#" class="disabled"><i class="fa fa-question-circle"></i></a>
             </span>
@@ -203,7 +203,7 @@ use App\Cells\FileinputCell;
                 </form>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancelar</button>
                 <button type="button" class="btn btn-success" id="btnSaveCargo" onclick="saveAtividade()">Salvar
                 </button>
             </div>
@@ -235,7 +235,7 @@ use App\Cells\FileinputCell;
                 return json.data;
             }
         },
-        createdRow: function (row, data, index) {
+        createdRow: function (row, data) {
             if (data[14] === '<?= session('id') ?>') {
                 if (data[15] === '1') {
                     $('td:eq(0)', row).css({'background-color': '#151570', 'color': '#fff'});

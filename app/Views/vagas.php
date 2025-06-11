@@ -116,7 +116,7 @@
                 </table>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Fechar</button>
+                <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Fechar</button>
             </div>
         </div>
     </div>
@@ -149,7 +149,7 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancelar</button>
             </div>
         </div>
     </div>
@@ -250,7 +250,7 @@
                 $('#table_visualizacao_vaga thead').show();
                 $('#table_visualizacao_vaga thead th:eq(1)').html(json.codigo);
             }
-            modalVisualizacaoVaga.show();
+            modalVisualizacaoVaga.show(null);
         });
     };
 
@@ -297,7 +297,7 @@
             window.open(url, '_self');
         } else {
             $('#url_cadastro').prop('href', url);
-            modalCandidaturaVaga.show();
+            modalCandidaturaVaga.show(null);
         }
     };
 

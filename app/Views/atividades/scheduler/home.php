@@ -150,7 +150,7 @@ use App\Cells\FileinputCell;
                 </form>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancelar</button>
                 <button type="button" class="btn btn-success" id="btnSaveCargo" onclick="saveAtividade()">Salvar
                 </button>
             </div>
@@ -205,7 +205,7 @@ use App\Cells\FileinputCell;
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Fechar</button>
+                <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Fechar</button>
             </div>
         </div>
     </div>
@@ -291,7 +291,7 @@ use App\Cells\FileinputCell;
         save_method = 'add';
         $('#form_atividade')[0].reset();
         clearErrors('#form_atividade');
-        modalAtividade.show();
+        modalAtividade.show(null);
         $('#modal_atividade .modal-title').text('Nova atividade');
     };
 

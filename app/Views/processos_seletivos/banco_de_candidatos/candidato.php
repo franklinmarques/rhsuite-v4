@@ -813,7 +813,7 @@ use App\Enums\RecutamentoUsuario\StatusEnum;
                 </form>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancelar</button>
                 <button type="button" class="btn btn-success" id="btnSaveSenha" onclick="saveSenha()">
                     Salvar
                 </button>
@@ -880,7 +880,7 @@ use App\Enums\RecutamentoUsuario\StatusEnum;
         $('#form_senha')[0].reset();
         $('#form_senha [name="id"]').val('');
         clearErrors('#form_senha');
-        modalSenha.show();
+        modalSenha.show(null);
     };
     const modalSenhaElement = document.getElementById('modal_senha');
 
@@ -1090,7 +1090,7 @@ use App\Enums\RecutamentoUsuario\StatusEnum;
         id_documento = '';
         $('#form_documento')[0].reset();
         clearErrors('#form_documento');
-        modalDocumento.show();
+        modalDocumento.show(null);
         $('#modal_documento .modal-title').text('Novo documento');
     };
 
@@ -1108,7 +1108,7 @@ use App\Enums\RecutamentoUsuario\StatusEnum;
                 fillForm('#form_documento', json);
                 id_documento = json.id;
                 $('#modal_documento .modal-title').text('Editar documento');
-                modalDocumento.show();
+                modalDocumento.show(null);
             }
         });
     };

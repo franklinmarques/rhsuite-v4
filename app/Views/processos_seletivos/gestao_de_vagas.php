@@ -176,7 +176,7 @@ use App\Enums\GestaoDeVaga\TipoVinculoEnum;
                 </form>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancelar</button>
                 <button type="button" class="btn btn-success" id="btnSaveVaga"
                         onclick="saveVaga()">
                     Salvar
@@ -246,7 +246,7 @@ use App\Enums\GestaoDeVaga\TipoVinculoEnum;
                 $('#cidade_vaga').html($(json?.cidades).html());
                 codigo = json.codigo;
                 $('#modal_vaga .modal-title').text('Nova vaga');
-                modalVaga.show();
+                modalVaga.show(null);
             }
         });
     };
@@ -269,7 +269,7 @@ use App\Enums\GestaoDeVaga\TipoVinculoEnum;
                 $('#cidade_vaga').html($(json?.cidades).html());
                 codigo = json.codigo;
                 $('#modal_vaga .modal-title').text('Editar vaga');
-                modalVaga.show();
+                modalVaga.show(null);
             }
         });
     };

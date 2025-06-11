@@ -65,7 +65,7 @@
                 </form>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancelar</button>
                 <button type="button" class="btn btn-success" id="btnSaveAnaliseEfe" onclick="saveAnaliseEfe()">Salvar
                 </button>
             </div>
@@ -84,7 +84,7 @@
                 <embed data="" type="application/pdf" width="100%" height="500">
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Fechar</button>
+                <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Fechar</button>
             </div>
         </div>
     </div>
@@ -135,14 +135,14 @@
         $('#form_analise_efe')[0].reset();
         clearErrors('#form_analise_efe');
         $('#modal_analise_efe .modal-title').text('Nova análise EFE');
-        modalAnaliseEfe.show();
+        modalAnaliseEfe.show(null);
     };
 
     window.editAnaliseEfe = (url) => {
         ajaxEdit(url, '#form_analise_efe', json => {
             id_analise_efe = json.id;
             $('#modal_analise_efe .modal-title').text('Editar análise EFE');
-            modalAnaliseEfe.show();
+            modalAnaliseEfe.show(null);
         });
     };
 

@@ -47,6 +47,7 @@
             </div>
             <div class="modal-body">
                 <form action="#" id="form_analise_ife" class="row row-cols-1">
+                    <?= csrf_field(); ?>
                     <div class="col mb-3">
                         <label for="nome" class="form-label">Nome</label>
                         <input type="text" class="form-control" name="nome" id="nome" required>
@@ -65,7 +66,7 @@
                 </form>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancelar</button>
                 <button type="button" class="btn btn-success" id="btnSaveAnaliseIfe" onclick="saveAnaliseIfe()">Salvar
                 </button>
             </div>
@@ -84,7 +85,7 @@
                 <embed data="" type="application/pdf" width="100%" height="500">
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Fechar</button>
+                <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Fechar</button>
             </div>
         </div>
     </div>
@@ -135,14 +136,14 @@
         $('#form_analise_ife')[0].reset();
         clearErrors('#form_analise_ife');
         $('#modal_analise_ife .modal-title').text('Nova análise IFE');
-        modalAnaliseIfe.show();
+        modalAnaliseIfe.show(null);
     };
 
     window.editAnaliseIfe = (url) => {
         ajaxEdit(url, '#form_analise_ife', json => {
             id_analise_ife = json.id;
             $('#modal_analise_ife .modal-title').text('Editar análise IFE');
-            modalAnaliseIfe.show();
+            modalAnaliseIfe.show(null);
         });
     };
 
