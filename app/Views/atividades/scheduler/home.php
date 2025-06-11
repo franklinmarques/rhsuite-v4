@@ -222,7 +222,7 @@ use App\Cells\FileinputCell;
     const tableAtividades = new DataTable('#table_atividades', {
         order: [[0, 'asc']],
         ajax: {
-            url: '<?= url_to('scheduler.list') ?>',
+            url: '<?= url_to('scheduler_de_atividades.list') ?>',
             data: d => {
                 d.dias = Array.from(document.getElementsByClassName('dia')).filter(el => el.checked).map(el => el.value);
                 d.meses = Array.from(document.getElementsByClassName('mes')).filter(el => el.checked).map(el => el.value);
@@ -281,7 +281,7 @@ use App\Cells\FileinputCell;
             if (meses.length > 0) {
                 q['meses'] = meses.join(',');
             }
-            const new_url = encodeURI('<?= url_to('scheduler') ?>' + (Object.keys(q).length > 0 ? '?' + $.param(q) : ''));
+            const new_url = encodeURI('<?= url_to('scheduler_de_atividades') ?>' + (Object.keys(q).length > 0 ? '?' + $.param(q) : ''));
             history.replaceState({}, null, new_url);
             tableAtividades.draw();
         });

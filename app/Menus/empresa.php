@@ -10,17 +10,17 @@ return [
         'hide' => true,
     ],
     [
-        'title' => 'Processos/Atividades',
+        'title' => 'Atividades',
         'icon' => 'calendar-check',
         'id' => 'PD',
         'value' => '1',
         'children' => [
             [
-                'title' => 'Scheduler - Atividades',
-                'route' => 'scheduler',
+                'title' => 'Scheduler',
+                'route' => 'scheduler_de_atividades',
             ],
             [
-                'title' => 'Gestão de Processos',
+                'title' => 'Processos',
                 'route' => 'processos_de_atividades',
             ],
         ],

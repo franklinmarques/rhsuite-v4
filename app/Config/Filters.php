@@ -2,8 +2,9 @@
 
 namespace Config;
 
+use App\Filters\AdministradorEmpresaFilter;
 use App\Filters\AdministradorFilter;
-use App\Filters\AuthFIlter;
+use App\Filters\AuthFilter;
 use App\Filters\CandidatoExternoFilter;
 use App\Filters\CandidatoFilter;
 use App\Filters\ClienteFilter;
@@ -44,13 +45,14 @@ class Filters extends BaseFilters
         'pagecache'     => PageCache::class,
         'performance'   => PerformanceMetrics::class,
 
-        'auth' => AuthFIlter::class,
-        'administrador' => [AuthFIlter::class, AdministradorFilter::class],
-        'empresa' => [AuthFIlter::class, EmpresaFilter::class],
-        'funcionario' => [AuthFIlter::class, FuncionarioFilter::class],
-        'cliente' => [AuthFIlter::class, ClienteFilter::class],
-        'candidato' => [AuthFIlter::class, CandidatoFilter::class],
-        'candidato_externo' => [AuthFIlter::class, CandidatoExternoFilter::class],
+        'auth' => AuthFilter::class,
+        'administrador' => [AuthFilter::class, AdministradorFilter::class],
+        'empresa' => [AuthFilter::class, EmpresaFilter::class],
+        'administrador-empresa' => [AuthFilter::class, AdministradorEmpresaFilter::class],
+        'funcionario' => [AuthFilter::class, FuncionarioFilter::class],
+        'cliente' => [AuthFilter::class, ClienteFilter::class],
+        'candidato' => [AuthFilter::class, CandidatoFilter::class],
+        'candidato_externo' => [AuthFilter::class, CandidatoExternoFilter::class],
         'nivel_acesso' => NivelDeAcessoFilter::class,
         'hash_acesso' => HashDeAcessoFilter::class,
     ];

@@ -2,13 +2,12 @@
 
 namespace App\Filters;
 
-use App\Libraries\Auth;
+use CodeIgniter\Exceptions\PageNotFoundException;
 use CodeIgniter\Filters\FilterInterface;
 use CodeIgniter\HTTP\RequestInterface;
 use CodeIgniter\HTTP\ResponseInterface;
-use ReflectionException;
 
-class AuthFIlter implements FilterInterface
+class AdministradorEmpresaFilter implements FilterInterface
 {
     /**
      * Do whatever processing this filter needs to do.
@@ -21,18 +20,14 @@ class AuthFIlter implements FilterInterface
      * redirects, etc.
      *
      * @param RequestInterface $request
-     * @param null $arguments
+     * @param array|null $arguments
      *
-     * @return ResponseInterface|void
-     * @throws ReflectionException
+     * @return void
      */
-    public function before(RequestInterface $request, $arguments = null)
+    public function before(RequestInterface $request, $arguments = null): void
     {
-        if (!session()->has('logado')) {
-            if (request()->isAJAX()) {
-                return response()->setStatusCode(401);
-            }
-            return (new Auth)->logout(true);
+        if (!in_array(session()->get('tipo'), ['administrador', 'empresa'], true)) {
+            throw PageNotFoundException::forPageNotFound();
         }
     }
 

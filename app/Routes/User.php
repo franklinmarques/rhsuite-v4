@@ -21,7 +21,15 @@ $routes->group('meu-perfil', ['filter' => 'auth'], static function ($routes) {
     $routes->put('atualizar-senha', 'MeuPerfil::updateSenha', ['as' => 'meu_perfil.atualizar_senha']);
 });
 
-$filters = ['administrador', 'empresa', 'funcionario', 'candidato', 'cliente', 'recrutamento'];
+$filters = [
+    'administrador',
+    'empresa',
+    'administrador-empresa',
+    'funcionario',
+    'candidato',
+    'cliente',
+    'recrutamento',
+];
 
 foreach ($filters as $filter) {
     if (!is_dir($path = APPPATH . 'Routes' . DIRECTORY_SEPARATOR . ucfirst($filter))) {

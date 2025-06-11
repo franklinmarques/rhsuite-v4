@@ -6,64 +6,68 @@ return [
         'icon' => 'house',
         'url' => '/',
     ],
-//    [
-//        'title' => 'Lista de Pendências',
-//        'icon' => 'calendar',
-//        'url' => 'lista-de-pendencias',
-//    ],
-//    [
-//        'title' => 'Biblioteca',
-//        'icon' => 'book',
-//        'url' => 'biblioteca',
-//    ],
+    [
+        'title' => 'Lista de Pendências',
+        'icon' => 'calendar',
+        'route' => 'processos_de_atividades',
+    ],
+    [
+        'title' => 'Biblioteca',
+        'icon' => 'book',
+        'route' => 'biblioteca',
+    ],
     [
         'title' => 'Empresas',
         'icon' => 'building',
-        'url' => 'empresas',
+        'route' => 'empresas',
     ],
-//    [
-//        'title' => 'Programas de Capacitação',
-//        'icon' => 'graduation-cap',
-//        'children' => [
-//            [
-//                'title' => 'Gestão de Treinamentos',
-//                'url' => 'treinamentos',
-//            ],
-//            [
-//                'title' => 'Alocação de Treinamentos',
-//                'url' => 'alocacao-de-treinamentos',
-//            ],
-//        ],
-//    ],
-//    [
-//        'title' => 'Tipos de Documentos',
-//        'icon' => 'object-group',
-//        'url' => 'tipos-de-documento',
-//    ],
-//    [
-//        'title' => 'Gestão da Plataforma',
-//        'icon' => 'server',
-//        'children' => [
-//            [
-//                'title' => 'Gestão de Processos',
-//                'url' => 'processos',
-//            ],
-//            [
-//                'title' => 'Backup/Restore de Database',
-//                'url' => 'backups',
-//            ],
-//            [
-//                'title' => 'Logs de Acessos',
-//                'url' => 'logs',
-//            ],
-//            [
-//                'title' => 'Páginas Visitadas',
-//                'url' => 'historico',
-//            ],
-//            [
-//                'title' => 'Usuários',
-//                'url' => 'usuarios',
-//            ],
-//        ],
-//    ],
+    [
+        'title' => 'Programas de Capacitação',
+        'icon' => 'graduation-cap',
+        'id' => 'PC',
+        'value' => '15',
+        'children' => [
+            [
+                'title' => 'Treinamentos',
+                'route' => 'treinamentos',
+            ],
+            [
+                'title' => 'Treinamentos de Clientes',
+                'route' => 'treinamentos_de_clientes',
+            ],
+        ],
+    ],
+    [
+        'title' => 'Tipos de Documentos',
+        'icon' => 'object-group',
+        'route' => 'tipos_de_documentos',
+    ],
+    [
+        'title' => 'Gestão da Plataforma',
+        'icon' => 'server',
+        'id' => 'PL',
+        'value' => '22',
+        'children' => [
+            [
+                'title' => 'Gestão de Processos',
+                'route' => 'gestao_de_processos',
+            ],
+            [
+                'title' => 'Backup/Restore de Database',
+                'route' => 'backups',
+            ],
+            [
+                'title' => 'Logs de Acessos',
+                'route' => 'logs_de_acessos',
+            ],
+            [
+                'title' => 'Páginas Visitadas',
+                'route' => 'paginas_visitadas',
+            ],
+            [
+                'title' => 'Termos de Uso/Consentimento',
+                'route' => 'documentos_termos',
+            ],
+        ],
+    ],
 ];

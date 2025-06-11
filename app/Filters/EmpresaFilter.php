@@ -6,6 +6,7 @@ use CodeIgniter\Exceptions\PageNotFoundException;
 use CodeIgniter\Filters\FilterInterface;
 use CodeIgniter\HTTP\RequestInterface;
 use CodeIgniter\HTTP\ResponseInterface;
+use Mpdf\Http\Exception\ForbiddenRequestException;
 
 class EmpresaFilter implements FilterInterface
 {
@@ -27,7 +28,9 @@ class EmpresaFilter implements FilterInterface
     public function before(RequestInterface $request, $arguments = null): void
     {
         if (session()->get('tipo') !== 'empresa') {
-            throw PageNotFoundException::forPageNotFound();
+            response()->setStatusCode(403);
+//            return view('errors/html/error_404', ['message' => 'Página não encontrada.']);
+//            throw PageNotFoundException::forPageNotFound();
         }
     }
 
