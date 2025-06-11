@@ -13,17 +13,23 @@ class DocumentosTipos extends BaseController
 {
     public function index(): string
     {
-        return view('documento_tipos', ['categorias' => CategoriaEnum::labels()]);
+        return view('documento_tipos', [
+            'totalFilters' => count($this->getQueryParams()),
+            'categorias' => CategoriaEnum::labels(),
+        ]);
     }
 
     public function list(): ResponseInterface
     {
+        parse_str($this->request->getPost('filtro'), $filtro);
         $sql = (new DocumentoTipoModel)
             ->builder()
             ->select('id')
             ->select(CategoriaEnum::dbCase('categoria'))
             ->select('descricao')
-            ->getCompiledSelect();
+            ->when($filtro['categoria'] ?? null, static function ($qb, $categoria) {
+                $qb->where('categoria', CategoriaEnum::tryLabel($categoria)?->value);
+            })->getCompiledSelect();
         $output = (new DataTables)->query($sql);
         $data = [];
         foreach ($output->data as $row) {
@@ -32,16 +38,17 @@ class DocumentosTipos extends BaseController
                 $row->categoria,
                 $row->descricao,
                 ButtonCell::edit(
-                    onclick: "editDocumentoTipo('" . url_to('documento_tipos.edit', $row->id) . "')",
+                    onclick: "editDocumentoTipo('" . url_to('tipos_de_documentos.edit', $row->id) . "')",
                     title: 'Editar tipo de documento'
                 ) .
                 ButtonCell::delete(
-                    onclick: "deleteDocumentoTipo('" . url_to('documento_tipos.delete', $row->id) . "', $row->id)",
+                    onclick: "deleteDocumentoTipo('" . url_to('tipos_de_documentos.delete', $row->id) . "', $row->id)",
                     title: 'Excluir tipo de documento'
                 ),
             ];
         }
         $output->data = $data;
+        $output->filtroCategoria = ['categoria' => $filtro['categoria'] ?? ''];
         return $this->response->setJSON($output);
     }
 

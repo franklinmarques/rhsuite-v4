@@ -8,6 +8,7 @@ use App\Entities\DocumentoTermoEntity;
 use App\Enums\DocumentoTermo\TipoEnum;
 use App\Libraries\DataTables;
 use App\Models\DocumentoTermoModel;
+use CodeIgniter\Exceptions\PageNotFoundException;
 use CodeIgniter\HTTP\ResponseInterface;
 
 class DocumentosTermos extends BaseController
@@ -53,12 +54,22 @@ class DocumentosTermos extends BaseController
 
     public function create(): ResponseInterface
     {
-        return $this->baseCreate(new DocumentoTermoModel, new DocumentoTermoEntity, 'Termo criado com sucesso!');
+        $entity = new DocumentoTermoEntity($this->request->getPost());
+        $entity->id_empresa = session('id_empresa');
+        return $this->baseCreate(new DocumentoTermoModel, $entity, 'Termo criado com sucesso!');
     }
 
     public function edit(int $id): ResponseInterface
     {
-        return $this->baseEdit(new DocumentoTermoModel, $id, 'Termo não encontrado.');
+        if ($data = (new DocumentoTermoModel)->find($id)) {
+//        $data->arquivo = null;
+            return $this->response->setJSON($data->toArray(), 'json-unencoded');
+        }
+        if ($this->request->isAJAX()) {
+            return $this->response->setStatusCode(404)->setJSON(['error' => 'Termo não encontrado.']);
+        }
+        throw new PageNotFoundException('Termo não encontrado.');
+//        return $this->baseEdit(new DocumentoTermoModel, $id, 'Termo não encontrado.');
     }
 
     public function update(int $id): ResponseInterface

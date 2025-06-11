@@ -51,19 +51,20 @@ class Biblioteca extends BaseController
         return array_column($categorias, 'curso', 'id');
     }
 
-    public function new(): string
+    public function new(): ResponseInterface
     {
-        return view('biblioteca_novo', [
-            'tipos' => TipoEnum::dropdown(),
-            'categorias' => $this->getCategorias(),
-        ]);
+        $data = [
+            'tipos' => form_dropdown('', TipoEnum::dropdown()),
+            'categorias' => form_dropdown('', $this->getCategorias()),
+        ];
+        return $this->response->setJSON($data);
     }
 
     public function edit($id): ResponseInterface
     {
         if ($data = (new BibliotecaModel)->find($id)) {
-            $data->tipos = TipoEnum::dropdown();
-            $data->categorias = $this->getCategorias();
+            $data->tipos = form_dropdown('', TipoEnum::dropdown(), $data->tipo);
+            $data->categorias = form_dropdown('', $this->getCategorias(), $data->id_categoria);
             return $this->response->setJSON($data);
         }
         throw new PageNotFoundException('Biblioteca não encontrada.');

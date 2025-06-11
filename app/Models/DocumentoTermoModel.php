@@ -34,14 +34,14 @@ class DocumentoTermoModel extends Model
     protected $dateFormat    = 'datetime';
     protected $createdField  = 'created_at';
     protected $updatedField  = 'updated_at';
-    protected $deletedField  = 'deleted_at';
+    protected $deletedField  = '';
 
     // Validation
     protected $validationRules      = [
         'id_empresa' => ['required', 'is_natural_no_zero', 'max_length[11]'],
         'nome' => ['required', 'string', 'max_length[255]'],
         'tipo' => ['required', 'integer', 'max_length[1]'],
-        'arquivo' => ['max_length[255]', 'is_uploaded[arquivo]'],
+        'arquivo' => ['max_length[255]', 'uploaded[arquivo]'],
     ];
     protected $validationMessages   = [];
     protected $skipValidation       = false;

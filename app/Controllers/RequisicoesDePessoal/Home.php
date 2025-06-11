@@ -123,8 +123,8 @@ class Home extends BaseController
         $qSearch = $qb->get(reset: false)->getResultArray();
         parse_str($this->request->getPost('filtro'), $post);
         return [
-            'status' => form_dropdown('', StatusEnum::filter(array_unique(array_column($qSearch, 'status'))), $post['status'] ?? ''),
-            'estagio' => form_dropdown('', EstagioEnum::filter(array_unique(array_column($qSearch, 'estagio'))), $post['estagio'] ?? ''),
+            'status' => form_dropdown('', StatusEnum::filter(array_filter(array_unique(array_column($qSearch, 'status')))), $post['status'] ?? ''),
+            'estagio' => form_dropdown('', EstagioEnum::filter(array_filter(array_unique(array_column($qSearch, 'estagio')))), $post['estagio'] ?? ''),
             'municipio' => form_dropdown('', ['' => 'Todos'] + array_column($qSearch, 'municipio', 'municipio'), $post['municipio'] ?? ''),
             'departamento' => form_dropdown('', ['' => 'Todos'] + array_column($qSearch, 'departamento', 'departamento'), $post['departamento'] ?? ''),
             'cargo' => form_dropdown('', ['' => 'Todos'] + array_column($qSearch, 'cargo', 'cargo'), $post['cargo'] ?? ''),
