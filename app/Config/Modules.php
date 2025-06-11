@@ -9,8 +9,6 @@ use CodeIgniter\Modules\Modules as BaseModules;
  *
  * NOTE: This class is required prior to Autoloader instantiation,
  *       and does not extend BaseConfig.
- *
- * @immutable
  */
 class Modules extends BaseModules
 {
@@ -60,7 +58,7 @@ class Modules extends BaseModules
      *
      * @var array{only?: list<string>, exclude?: list<string>}
      */
-    public array $composerPackages = [];
+    public $composerPackages = [];
 
     /**
      * --------------------------------------------------------------------------
