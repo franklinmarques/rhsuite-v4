@@ -37,6 +37,9 @@ use Mihatori\CodeigniterVite\Vite;
             <div id="toast-container" class="toast-container position-fixed top-0 mt-4 mt-md-5 end-0 p-3"></div>
         </section>
         <?= $this->renderSection('modal') ?>
+        <form id="form_csrf">
+            <?= csrf_field() ?>
+        </form>
     </section>
     <?= $this->include('layout/loading') ?>
 </div>

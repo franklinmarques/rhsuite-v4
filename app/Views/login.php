@@ -43,6 +43,7 @@
         <div class="card-body">
             <form id="form" method="post" data-aviso="alert" class="ajax-simple" @submit.prevent="ajaxForm($el, $data)"
                   action="<?= url_to('signup') ?>" autocomplete="off">
+                <?= csrf_field() ?>
                 <input type="hidden" name="geolocalizacao" value="">
 
                 <div class="input-group mb-3">
@@ -102,7 +103,7 @@
             url: form.action,
             type: 'POST',
             dataType: 'json',
-            data: $(form).serialize() + '&url=' + '<?= $redirectUrl ?>',
+            data: $(form).serialize() + '&return_to=' + '<?= $redirectUrl ?>',
             global: false,
             beforeSend: () => {
                 $('html, body').animate({scrollTop: 0}, 1500);

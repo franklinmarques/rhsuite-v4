@@ -10,8 +10,7 @@ $.extend($.fn.dataTable.defaults, {
     processing: true,
     serverSide: true,
     ajax: {
-        global: false,
-        type: 'POST'
+        global: false
     }
 });
 

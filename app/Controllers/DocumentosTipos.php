@@ -21,7 +21,7 @@ class DocumentosTipos extends BaseController
 
     public function list(): ResponseInterface
     {
-        parse_str($this->request->getPost('filtro'), $filtro);
+        parse_str($this->request->getGet('filtro'), $filtro);
         $sql = (new DocumentoTipoModel)
             ->builder()
             ->select('id')
