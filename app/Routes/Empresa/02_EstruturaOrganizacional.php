@@ -11,7 +11,7 @@ use CodeIgniter\Router\RouteCollection;
 // Estrutura Organizacional
 $routes->group('departamentos-areas-setores', static function ($routes) {
     $routes->get('/', [DepartamentosAreasSetores::class, 'index'], ['as' => 'departamentos_areas_setores']);
-    $routes->post('listar', [DepartamentosAreasSetores::class, 'list'], ['as' => 'departamentos_areas_setores.list']);
+    $routes->get('listar', [DepartamentosAreasSetores::class, 'list'], ['as' => 'departamentos_areas_setores.list']);
     $routes->post('criar-departamento', [DepartamentosAreasSetores::class, 'createDepartamento'], ['as' => 'departamentos_areas_setores.create_departamento']);
     $routes->get('editar-departamento/(:num)', [DepartamentosAreasSetores::class, 'editDepartamento'], ['as' => 'departamentos_areas_setores.edit_departamento']);
     $routes->put('atualizar-departamento/(:num)', [DepartamentosAreasSetores::class, 'updateDepartamento'], ['as' => 'departamentos_areas_setores.update_departamento']);
@@ -31,7 +31,7 @@ $routes->group('departamentos-areas-setores', static function ($routes) {
 // Cargos-Funções
 $routes->group('cargos-funcoes', static function ($routes) {
     $routes->get('/', [CargosFuncoes::class, 'index'], ['as' => 'cargos_funcoes']);
-    $routes->post('listar', [CargosFuncoes::class, 'list'], ['as' => 'cargos_funcoes.list']);
+    $routes->get('listar', [CargosFuncoes::class, 'list'], ['as' => 'cargos_funcoes.list']);
     $routes->post('criar-cargo', [CargosFuncoes::class, 'createCargo'], ['as' => 'cargos_funcoes.create_cargo']);
     $routes->get('editar-cargo/(:num)', [CargosFuncoes::class, 'editCargo'], ['as' => 'cargos_funcoes.edit_cargo']);
     $routes->put('atualizar-cargo/(:num)', [CargosFuncoes::class, 'updateCargo'], ['as' => 'cargos_funcoes.update_cargo']);

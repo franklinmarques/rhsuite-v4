@@ -30,7 +30,7 @@ use CodeIgniter\Router\RouteCollection;
 $routes->group('processos-seletivos', static function ($routes) {
     $routes->group('modelos-de-testes', static function ($routes) {
         $routes->get('/', [ModelosDeTestes::class, 'index'], ['as' => 'modelos_de_testes_online']);
-        $routes->post('listar', [ModelosDeTestes::class, 'list'], ['as' => 'modelos_de_testes_online.list']);
+        $routes->get('listar', [ModelosDeTestes::class, 'list'], ['as' => 'modelos_de_testes_online.list']);
         $routes->post('criar', [ModelosDeTestes::class, 'create'], ['as' => 'modelos_de_testes_online.create']);
         $routes->get('editar/(:num)', [ModelosDeTestes::class, 'edit'], ['as' => 'modelos_de_testes_online.edit']);
         $routes->put('atualizar/(:num)', [ModelosDeTestes::class, 'update'], ['as' => 'modelos_de_testes_online.update']);
@@ -50,8 +50,8 @@ $routes->group('processos-seletivos', static function ($routes) {
 
         $routes->group('eneagrama', static function ($routes) {
             $routes->get('(:num)', [Eneagrama::class, 'index'], ['as' => 'modelos_de_testes_online_eneagrama']);
-            $routes->post('listar-perguntas/(:num)', [Eneagrama::class, 'listPerguntas'], ['as' => 'modelos_de_testes_online_eneagrama.list_perguntas']);
-            $routes->post('listar-respostas/(:num)', [Eneagrama::class, 'listRespostas'], ['as' => 'modelos_de_testes_online_eneagrama.list_respostas']);
+            $routes->get('listar-perguntas/(:num)', [Eneagrama::class, 'listPerguntas'], ['as' => 'modelos_de_testes_online_eneagrama.list_perguntas']);
+            $routes->get('listar-respostas/(:num)', [Eneagrama::class, 'listRespostas'], ['as' => 'modelos_de_testes_online_eneagrama.list_respostas']);
             $routes->post('criar-pergunta/(:num)', [Eneagrama::class, 'createPergunta'], ['as' => 'modelos_de_testes_online_eneagrama.create_pergunta']);
             $routes->get('editar-pergunta/(:num)', [Eneagrama::class, 'editPergunta'], ['as' => 'modelos_de_testes_online_eneagrama.edit_pergunta']);
             $routes->put('atualizar-pergunta/(:num)', [Eneagrama::class, 'updatePergunta'], ['as' => 'modelos_de_testes_online_eneagrama.update_pergunta']);
@@ -62,7 +62,7 @@ $routes->group('processos-seletivos', static function ($routes) {
 
         $routes->group('jung', static function ($routes) {
             $routes->get('(:num)', [Jung::class, 'index'], ['as' => 'modelos_de_testes_online_jung']);
-            $routes->post('listar/(:num)', [Jung::class, 'list'], ['as' => 'modelos_de_testes_online_jung.list']);
+            $routes->get('listar/(:num)', [Jung::class, 'list'], ['as' => 'modelos_de_testes_online_jung.list']);
             $routes->post('criar/(:num)', [Jung::class, 'create'], ['as' => 'modelos_de_testes_online_jung.create']);
             $routes->get('editar/(:num)', [Jung::class, 'edit'], ['as' => 'modelos_de_testes_online_jung.edit']);
             $routes->put('atualizar/(:num)', [Jung::class, 'update'], ['as' => 'modelos_de_testes_online_jung.update']);
@@ -71,7 +71,7 @@ $routes->group('processos-seletivos', static function ($routes) {
 
         $routes->group('estilos-lifo', static function ($routes) {
             $routes->get('(:num)', [EstilosLifo::class, 'index'], ['as' => 'modelos_de_testes_online_lifo']);
-            $routes->post('listar/(:num)', [EstilosLifo::class, 'list'], ['as' => 'modelos_de_testes_online_lifo.list']);
+            $routes->get('listar/(:num)', [EstilosLifo::class, 'list'], ['as' => 'modelos_de_testes_online_lifo.list']);
             $routes->post('criar/(:num)', [EstilosLifo::class, 'create'], ['as' => 'modelos_de_testes_online_lifo.create']);
             $routes->get('editar/(:num)', [EstilosLifo::class, 'edit'], ['as' => 'modelos_de_testes_online_lifo.edit']);
             $routes->put('atualizar/(:num)', [EstilosLifo::class, 'update'], ['as' => 'modelos_de_testes_online_lifo.update']);
@@ -80,7 +80,7 @@ $routes->group('processos-seletivos', static function ($routes) {
 
         $routes->group('entrevistas', static function ($routes) {
             $routes->get('(:num)', [Entrevistas::class, 'index'], ['as' => 'modelos_de_testes_online_entrevistas']);
-            $routes->post('listar/(:num)', [Entrevistas::class, 'list'], ['as' => 'modelos_de_testes_online_entrevistas.list']);
+            $routes->get('listar/(:num)', [Entrevistas::class, 'list'], ['as' => 'modelos_de_testes_online_entrevistas.list']);
             $routes->get('nova', [Entrevistas::class, 'new'], ['as' => 'modelos_de_testes_online_entrevistas.new']);
             $routes->post('criar/(:num)', [Entrevistas::class, 'create'], ['as' => 'modelos_de_testes_online_entrevistas.create']);
             $routes->get('editar/(:num)/(:any)', [Entrevistas::class, 'edit'], ['as' => 'modelos_de_testes_online_entrevistas.edit']);
@@ -91,7 +91,7 @@ $routes->group('processos-seletivos', static function ($routes) {
 
         $routes->group('preferencias', static function ($routes) {
             $routes->get('(:num)', [Preferencias::class, 'index'], ['as' => 'modelos_de_testes_online_preferencias']);
-            $routes->post('listar/(:num)', [Preferencias::class, 'list'], ['as' => 'modelos_de_testes_online_preferencias.list']);
+            $routes->get('listar/(:num)', [Preferencias::class, 'list'], ['as' => 'modelos_de_testes_online_preferencias.list']);
             $routes->post('criar/(:num)', [Preferencias::class, 'create'], ['as' => 'modelos_de_testes_online_preferencias.create']);
             $routes->get('editar/(:num)', [Preferencias::class, 'edit'], ['as' => 'modelos_de_testes_online_preferencias.edit']);
             $routes->put('atualizar/(:num)', [Preferencias::class, 'update'], ['as' => 'modelos_de_testes_online_preferencias.update']);
@@ -100,7 +100,7 @@ $routes->group('processos-seletivos', static function ($routes) {
 
         $routes->group('questoes', static function ($routes) {
             $routes->get('(:num)', [Questoes::class, 'index'], ['as' => 'modelos_de_testes_online_questoes']);
-            $routes->post('listar/(:num)', [Questoes::class, 'list'], ['as' => 'modelos_de_testes_online_questoes.list']);
+            $routes->get('listar/(:num)', [Questoes::class, 'list'], ['as' => 'modelos_de_testes_online_questoes.list']);
             $routes->post('criar/(:num)', [Questoes::class, 'create'], ['as' => 'modelos_de_testes_online_questoes.create']);
             $routes->get('editar/(:num)', [Questoes::class, 'edit'], ['as' => 'modelos_de_testes_online_questoes.edit']);
             $routes->put('atualizar/(:num)', [Questoes::class, 'update'], ['as' => 'modelos_de_testes_online_questoes.update']);
@@ -110,7 +110,7 @@ $routes->group('processos-seletivos', static function ($routes) {
 
     $routes->group('emails-de-apoio', static function ($routes) {
         $routes->get('/', [EmailsDeApoio::class, 'index'], ['as' => 'emails_de_apoio']);
-        $routes->post('listar', [EmailsDeApoio::class, 'list'], ['as' => 'emails_de_apoio.list']);
+        $routes->get('listar', [EmailsDeApoio::class, 'list'], ['as' => 'emails_de_apoio.list']);
         $routes->post('criar', [EmailsDeApoio::class, 'create'], ['as' => 'emails_de_apoio.create']);
         $routes->get('editar/(:num)', [EmailsDeApoio::class, 'edit'], ['as' => 'emails_de_apoio.edit']);
         $routes->put('atualizar/(:num)', [EmailsDeApoio::class, 'update'], ['as' => 'emails_de_apoio.update']);
@@ -120,7 +120,7 @@ $routes->group('processos-seletivos', static function ($routes) {
     $routes->group('banco-de-candidatos', static function ($routes) {
         $routes->get('/', [BancoDeCandidatos::class, 'index'], ['as' => 'banco_de_candidatos']);
         $routes->post('atualizar-filtro', [BancoDeCandidatos::class, 'getFilters'], ['as' => 'banco_de_candidatos.filters']);
-        $routes->post('listar', [BancoDeCandidatos::class, 'list'], ['as' => 'banco_de_candidatos.list']);
+        $routes->get('listar', [BancoDeCandidatos::class, 'list'], ['as' => 'banco_de_candidatos.list']);
         $routes->post('listar-historico-de-processos/(:num)', [BancoDeCandidatos::class, 'listHistorico'], ['as' => 'banco_de_candidatos.list_historico']);
         $routes->delete('(:num)', [BancoDeCandidatos::class, 'delete'], ['as' => 'banco_de_candidatos.delete']);
         $routes->post('notificar-atualizacao', [BancoDeCandidatos::class, 'notificarAtualizacao'], ['as' => 'banco_de_candidatos.notificar_atualizacao']);
@@ -153,7 +153,7 @@ $routes->group('processos-seletivos', static function ($routes) {
 
     $routes->group('gestao-de-vagas', static function ($routes) {
         $routes->get('/', [GestaoDeVagas::class, 'index'], ['as' => 'gestao_de_vagas']);
-        $routes->post('listar', [GestaoDeVagas::class, 'list'], ['as' => 'gestao_de_vagas.list']);
+        $routes->get('listar', [GestaoDeVagas::class, 'list'], ['as' => 'gestao_de_vagas.list']);
         $routes->get('nova', [GestaoDeVagas::class, 'new'], ['as' => 'gestao_de_vagas.new']);
         $routes->post('criar', [GestaoDeVagas::class, 'create'], ['as' => 'gestao_de_vagas.create']);
         $routes->get('editar/(:num)', [GestaoDeVagas::class, 'edit'], ['as' => 'gestao_de_vagas.edit']);
@@ -164,8 +164,8 @@ $routes->group('processos-seletivos', static function ($routes) {
 
     $routes->group('fontes-aprovadores', static function ($routes) {
         $routes->get('/', [FontesAprovadores::class, 'index'], ['as' => 'fontes_aprovadores']);
-        $routes->post('listar-fontes', [FontesAprovadores::class, 'listFontes'], ['as' => 'fontes_aprovadores.list_fontes']);
-        $routes->post('listar-aprovadores', [FontesAprovadores::class, 'listAprovadores'], ['as' => 'fontes_aprovadores.list_aprovadores']);
+        $routes->get('listar-fontes', [FontesAprovadores::class, 'listFontes'], ['as' => 'fontes_aprovadores.list_fontes']);
+        $routes->get('listar-aprovadores', [FontesAprovadores::class, 'listAprovadores'], ['as' => 'fontes_aprovadores.list_aprovadores']);
         $routes->post('criar-fonte', [FontesAprovadores::class, 'createFonte'], ['as' => 'fontes_aprovadores.create_fonte']);
         $routes->get('editar-fonte/(:num)', [FontesAprovadores::class, 'editFonte'], ['as' => 'fontes_aprovadores.edit_fonte']);
         $routes->put('atualizar-fonte/(:num)', [FontesAprovadores::class, 'updateFonte'], ['as' => 'fontes_aprovadores.update_fonte']);
@@ -178,13 +178,13 @@ $routes->group('processos-seletivos', static function ($routes) {
 
     $routes->group('relatorios-de-gestao', static function ($routes) {
         $routes->get('/', [RelatoriosDeGestao::class, 'index'], ['as' => 'relatorios_de_gestao']);
-        $routes->post('listar', [RelatoriosDeGestao::class, 'list'], ['as' => 'relatorios_de_gestao.list']);
+        $routes->get('listar', [RelatoriosDeGestao::class, 'list'], ['as' => 'relatorios_de_gestao.list']);
         $routes->get('exportar-xlsx', [RelatoriosDeGestao::class, 'exportarXlsx'], ['as' => 'relatorios_de_gestao.export_xlsx']);
     });
 
     $routes->group('textos-de-emails-de-apoio', static function ($routes) {
         $routes->get('/', [TextosDeEmailsDeApoio::class, 'index'], ['as' => 'textos_de_emails_de_apoio']);
-        $routes->post('listar', [TextosDeEmailsDeApoio::class, 'list'], ['as' => 'textos_de_emails_de_apoio.list']);
+        $routes->get('listar', [TextosDeEmailsDeApoio::class, 'list'], ['as' => 'textos_de_emails_de_apoio.list']);
         $routes->post('criar', [TextosDeEmailsDeApoio::class, 'create'], ['as' => 'textos_de_emails_de_apoio.create']);
         $routes->get('editar/(:num)', [TextosDeEmailsDeApoio::class, 'edit'], ['as' => 'textos_de_emails_de_apoio.edit']);
         $routes->put('atualizar/(:num)', [TextosDeEmailsDeApoio::class, 'update'], ['as' => 'textos_de_emails_de_apoio.update']);

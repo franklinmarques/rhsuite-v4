@@ -21,7 +21,7 @@ $routes->group('gestao-de-pessoas', ['namespace' => 'App\Controllers\GestaoDePes
     $routes->group('colaboradores', static function ($routes) {
         $routes->get('/', [Home::class, 'index'], ['as' => 'colaboradores']);
         $routes->post('atualizar-filtros', [Home::class, 'getFilters'], ['as' => 'colaboradores.filters']);
-        $routes->post('listar', [Home::class, 'list'], ['as' => 'colaboradores.list']);
+        $routes->get('listar', [Home::class, 'list'], ['as' => 'colaboradores.list']);
         $routes->post('duplicar/(:num)', [Home::class, 'clone'], ['as' => 'colaboradores.clone']);
         $routes->delete('excluir/(:num)', [Home::class, 'delete'], ['as' => 'colaboradores.delete']);
 
@@ -33,7 +33,7 @@ $routes->group('gestao-de-pessoas', ['namespace' => 'App\Controllers\GestaoDePes
         $routes->post('salvar-integracao/(:num)', [Cadastro::class, 'saveIntegracao'], ['as' => 'colaboradores.save_integracao']);
 
         $routes->group('experiencias', static function ($routes) {
-            $routes->post('listar/(:num)', [Experiencias::class, 'list'], ['as' => 'colaborador_experiencias.list']);
+            $routes->get('listar/(:num)', [Experiencias::class, 'list'], ['as' => 'colaborador_experiencias.list']);
             $routes->post('criar/(:num)', [Experiencias::class, 'create'], ['as' => 'colaborador_experiencias.create']);
             $routes->get('editar/(:num)', [Experiencias::class, 'edit'], ['as' => 'colaborador_experiencias.edit']);
             $routes->put('atualizar/(:num)', [Experiencias::class, 'update'], ['as' => 'colaborador_experiencias.update']);
@@ -42,7 +42,7 @@ $routes->group('gestao-de-pessoas', ['namespace' => 'App\Controllers\GestaoDePes
         });
 
         $routes->group('exames-periodicos', static function ($routes) {
-            $routes->post('listar/(:num)', [ExamesPeriodicos::class, 'list'], ['as' => 'colaborador_exames.list']);
+            $routes->get('listar/(:num)', [ExamesPeriodicos::class, 'list'], ['as' => 'colaborador_exames.list']);
             $routes->post('criar/(:num)', [ExamesPeriodicos::class, 'create'], ['as' => 'colaborador_exames.create']);
             $routes->get('editar/(:num)', [ExamesPeriodicos::class, 'edit'], ['as' => 'colaborador_exames.edit']);
             $routes->put('atualizar/(:num)', [ExamesPeriodicos::class, 'update'], ['as' => 'colaborador_exames.update']);
@@ -52,7 +52,7 @@ $routes->group('gestao-de-pessoas', ['namespace' => 'App\Controllers\GestaoDePes
 
         $routes->group('treinamentos', static function ($routes) {
             $routes->post('enviar-email/(:num)', [Treinamentos::class, 'enviarEmail'], ['as' => 'colaborador_treinamentos.email']);
-            $routes->post('listar/(:num)', [Treinamentos::class, 'list'], ['as' => 'colaborador_treinamentos.list']);
+            $routes->get('listar/(:num)', [Treinamentos::class, 'list'], ['as' => 'colaborador_treinamentos.list']);
             $routes->get('novo', [Treinamentos::class, 'new'], ['as' => 'colaborador_treinamentos.new']);
             $routes->post('criar/(:num)', [Treinamentos::class, 'create'], ['as' => 'colaborador_treinamentos.create']);
             $routes->get('editar/(:num)', [Treinamentos::class, 'edit'], ['as' => 'colaborador_treinamentos.edit']);
@@ -63,7 +63,7 @@ $routes->group('gestao-de-pessoas', ['namespace' => 'App\Controllers\GestaoDePes
         });
 
         $routes->group('afastamentos', static function ($routes) {
-            $routes->post('listar/(:num)', [Afastamentos::class, 'list'], ['as' => 'colaborador_afastamentos.list']);
+            $routes->get('listar/(:num)', [Afastamentos::class, 'list'], ['as' => 'colaborador_afastamentos.list']);
             $routes->post('criar/(:num)', [Afastamentos::class, 'create'], ['as' => 'colaborador_afastamentos.create']);
             $routes->get('editar/(:num)', [Afastamentos::class, 'edit'], ['as' => 'colaborador_afastamentos.edit']);
             $routes->put('atualizar/(:num)', [Afastamentos::class, 'update'], ['as' => 'colaborador_afastamentos.update']);
@@ -71,7 +71,7 @@ $routes->group('gestao-de-pessoas', ['namespace' => 'App\Controllers\GestaoDePes
         });
 
         $routes->group('avaliacoes-periodicas', static function ($routes) {
-            $routes->post('listar/(:num)', [AvaliacoesPeriodicas::class, 'list'], ['as' => 'colaborador_avaliacoes.list']);
+            $routes->get('listar/(:num)', [AvaliacoesPeriodicas::class, 'list'], ['as' => 'colaborador_avaliacoes.list']);
             $routes->post('criar/(:num)', [AvaliacoesPeriodicas::class, 'create'], ['as' => 'colaborador_avaliacoes.create']);
             $routes->get('editar/(:num)', [AvaliacoesPeriodicas::class, 'edit'], ['as' => 'colaborador_avaliacoes.edit']);
             $routes->put('atualizar/(:num)', [AvaliacoesPeriodicas::class, 'update'], ['as' => 'colaborador_avaliacoes.update']);
@@ -79,7 +79,7 @@ $routes->group('gestao-de-pessoas', ['namespace' => 'App\Controllers\GestaoDePes
         });
 
         $routes->group('faltas-atrasos', static function ($routes) {
-            $routes->post('listar/(:num)', [FaltasAtrasos::class, 'list'], ['as' => 'colaborador_faltas_atrasos.list']);
+            $routes->get('listar/(:num)', [FaltasAtrasos::class, 'list'], ['as' => 'colaborador_faltas_atrasos.list']);
             $routes->post('criar/(:num)', [FaltasAtrasos::class, 'create'], ['as' => 'colaborador_faltas_atrasos.create']);
             $routes->get('editar/(:num)', [FaltasAtrasos::class, 'edit'], ['as' => 'colaborador_faltas_atrasos.edit']);
             $routes->put('atualizar/(:num)', [FaltasAtrasos::class, 'update'], ['as' => 'colaborador_faltas_atrasos.update']);
@@ -87,7 +87,7 @@ $routes->group('gestao-de-pessoas', ['namespace' => 'App\Controllers\GestaoDePes
         });
 
         $routes->group('pdis', static function ($routes) {
-            $routes->post('listar/(:num)', [Pdis::class, 'list'], ['as' => 'colaborador_pdis.list']);
+            $routes->get('listar/(:num)', [Pdis::class, 'list'], ['as' => 'colaborador_pdis.list']);
             $routes->post('criar/(:num)', [Pdis::class, 'create'], ['as' => 'colaborador_pdis.create']);
             $routes->get('editar/(:num)', [Pdis::class, 'edit'], ['as' => 'colaborador_pdis.edit']);
             $routes->put('atualizar/(:num)', [Pdis::class, 'update'], ['as' => 'colaborador_pdis.update']);
@@ -98,7 +98,7 @@ $routes->group('gestao-de-pessoas', ['namespace' => 'App\Controllers\GestaoDePes
         });
 
         $routes->group('documentos', static function ($routes) {
-            $routes->post('listar/(:num)', [Documentos::class, 'list'], ['as' => 'colaborador_documentos.list']);
+            $routes->get('listar/(:num)', [Documentos::class, 'list'], ['as' => 'colaborador_documentos.list']);
             $routes->get('novo', [Documentos::class, 'new'], ['as' => 'colaborador_documentos.new']);
             $routes->post('criar/(:num)', [Documentos::class, 'create'], ['as' => 'colaborador_documentos.create']);
             $routes->get('editar/(:num)', [Documentos::class, 'edit'], ['as' => 'colaborador_documentos.edit']);

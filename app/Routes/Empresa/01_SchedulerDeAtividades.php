@@ -11,7 +11,7 @@ use CodeIgniter\Router\RouteCollection;
 $routes->group('scheduler-de-atividades', static function ($routes) {
     // Scheduler-Atividades
     $routes->get('/', [Scheduler::class, 'index'], ['as' => 'scheduler_de_atividades']);
-    $routes->post('listar', [Scheduler::class, 'list'], ['as' => 'scheduler_de_atividades.list']);
+    $routes->get('listar', [Scheduler::class, 'list'], ['as' => 'scheduler_de_atividades.list']);
     $routes->post('criar', [Scheduler::class, 'create'], ['as' => 'scheduler_de_atividades.create']);
     $routes->get('editar/(:num)', [Scheduler::class, 'edit'], ['as' => 'scheduler_de_atividades.edit']);
     $routes->put('atualizar/(:num)', [Scheduler::class, 'update'], ['as' => 'scheduler_de_atividades.update']);

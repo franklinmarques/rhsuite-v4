@@ -9,7 +9,7 @@ use CodeIgniter\Router\RouteCollection;
 
 $routes->group('empresas', static function ($routes) {
     $routes->get('/', [Empresas::class, 'index'], ['as' => 'empresas']);
-    $routes->post('listar', [Empresas::class, 'list'], ['as' => 'empresas.list']);
+    $routes->get('listar', [Empresas::class, 'list'], ['as' => 'empresas.list']);
     $routes->get('nova', [Empresas::class, 'new'], ['as' => 'empresas.new']);
     $routes->get('(:num)', [Empresas::class, 'edit'], ['as' => 'empresas.edit']);
     $routes->post('/', [Empresas::class, 'create'], ['as' => 'empresas.create']);

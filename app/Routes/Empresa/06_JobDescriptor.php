@@ -10,7 +10,7 @@ use CodeIgniter\Router\RouteCollection;
 $routes->group('job-descriptor', ['namespace' => 'App\Controllers\JobDescriptor'], static function ($routes) {
     $routes->get('/', 'Home::index', ['as' => 'job_descriptor']);
     $routes->post('atualizar-filtros', 'Home::getFilters', ['as' => 'job_descriptor.filters']);
-    $routes->post('listar', 'Home::list', ['as' => 'job_descriptor.list']);
+    $routes->get('listar', 'Home::list', ['as' => 'job_descriptor.list']);
     $routes->get('adicionar-versao/(:num)', 'Home::new/$1', ['as' => 'job_descriptor.new']);
     $routes->post('criar-versao', 'Home::create', ['as' => 'job_descriptor.create']);
     $routes->get('editar-versao/(:num)', 'Home::edit/$1', ['as' => 'job_descriptor.edit']);

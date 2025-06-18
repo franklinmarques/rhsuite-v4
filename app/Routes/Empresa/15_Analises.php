@@ -9,7 +9,7 @@ use CodeIgniter\Router\RouteCollection;
 $routes->group('analises', static function ($routes) {
     $routes->group('ife', ['namespace' => 'App\Controllers\Analises\Ife'], static function ($routes) {
         $routes->get('/', 'Home::index', ['as' => 'analises_ife']);
-        $routes->post('listar', 'Home::list', ['as' => 'analises_ife.list']);
+        $routes->get('listar', 'Home::list', ['as' => 'analises_ife.list']);
         $routes->post('criar', 'Home::create', ['as' => 'analises_ife.create']);
         $routes->get('editar/(:num)', 'Home::edit/$1', ['as' => 'analises_ife.edit']);
         $routes->put('atualizar/(:num)', 'Home::update/$1', ['as' => 'analises_ife.update']);
@@ -23,7 +23,7 @@ $routes->group('analises', static function ($routes) {
 
         $routes->group('ambientes', static function ($routes) {
             $routes->get('(:num)', 'Ambientes::index/$1', ['as' => 'analises_ife.ambientes']);
-            $routes->post('listar/(:num)', 'Ambientes::list/$1', ['as' => 'analises_ife.ambientes.list']);
+            $routes->get('listar/(:num)', 'Ambientes::list/$1', ['as' => 'analises_ife.ambientes.list']);
             $routes->post('criar', 'Ambientes::create', ['as' => 'analises_ife.ambientes.create']);
             $routes->get('editar/(:num)', 'Ambientes::edit/$1', ['as' => 'analises_ife.ambientes.edit']);
             $routes->put('atualizar/(:num)', 'Ambientes::update/$1', ['as' => 'analises_ife.ambientes.update']);
@@ -33,7 +33,7 @@ $routes->group('analises', static function ($routes) {
 
     $routes->group('efe', ['namespace' => 'App\Controllers\Analises\Efe'], static function ($routes) {
         $routes->get('/', 'Home::index', ['as' => 'analises_efe']);
-        $routes->post('listar', 'Home::list', ['as' => 'analises_efe.list']);
+        $routes->get('listar', 'Home::list', ['as' => 'analises_efe.list']);
         $routes->post('criar', 'Home::create', ['as' => 'analises_efe.create']);
         $routes->get('editar/(:num)', 'Home::edit/$1', ['as' => 'analises_efe.edit']);
         $routes->put('atualizar/(:num)', 'Home::update/$1', ['as' => 'analises_efe.update']);
@@ -42,7 +42,7 @@ $routes->group('analises', static function ($routes) {
 
     $routes->group('cfe', ['namespace' => 'App\Controllers\Analises\Cfe'], static function ($routes) {
         $routes->get('/', 'Home::index', ['as' => 'analises_cfe']);
-        $routes->post('listar', 'Home::list', ['as' => 'analises_cfe.list']);
+        $routes->get('listar', 'Home::list', ['as' => 'analises_cfe.list']);
         $routes->post('criar', 'Home::create', ['as' => 'analises_cfe.create']);
         $routes->get('editar/(:num)', 'Home::edit/$1', ['as' => 'analises_cfe.edit']);
         $routes->put('atualizar/(:num)', 'Home::update/$1', ['as' => 'analises_cfe.update']);
@@ -51,7 +51,7 @@ $routes->group('analises', static function ($routes) {
 
     $routes->group('swot', ['namespace' => 'App\Controllers\Analises\Swot'], static function ($routes) {
         $routes->get('/', 'Home::index', ['as' => 'analises_swot']);
-        $routes->post('listar', 'Home::list', ['as' => 'analises_swot.list']);
+        $routes->get('listar', 'Home::list', ['as' => 'analises_swot.list']);
         $routes->post('criar', 'Home::create', ['as' => 'analises_swot.create']);
         $routes->get('editar/(:num)', 'Home::edit/$1', ['as' => 'analises_swot.edit']);
         $routes->put('atualizar/(:num)', 'Home::update/$1', ['as' => 'analises_swot.update']);
@@ -64,7 +64,7 @@ $routes->group('analises', static function ($routes) {
 
     $routes->group('multicriterios', ['namespace' => 'App\Controllers\Analises\Multicriterios'], static function ($routes) {
         $routes->get('/', 'Home::index', ['as' => 'analises_multicriterios']);
-        $routes->post('listar', 'Home::list', ['as' => 'analises_multicriterios.list']);
+        $routes->get('listar', 'Home::list', ['as' => 'analises_multicriterios.list']);
         $routes->post('criar', 'Home::create', ['as' => 'analises_multicriterios.create']);
         $routes->get('editar/(:num)', 'Home::edit/$1', ['as' => 'analises_multicriterios.edit']);
         $routes->put('atualizar/(:num)', 'Home::update/$1', ['as' => 'analises_multicriterios.update']);
@@ -73,7 +73,7 @@ $routes->group('analises', static function ($routes) {
 
     $routes->group('percepcao', ['namespace' => 'App\Controllers\Analises\Percepcao'], static function ($routes) {
         $routes->get('/', 'Home::index', ['as' => 'analises_percepcao']);
-        $routes->post('listar', 'Home::list', ['as' => 'analises_percepcao.list']);
+        $routes->get('listar', 'Home::list', ['as' => 'analises_percepcao.list']);
         $routes->post('criar', 'Home::create', ['as' => 'analises_percepcao.create']);
         $routes->get('editar/(:num)', 'Home::edit/$1', ['as' => 'analises_percepcao.edit']);
         $routes->put('atualizar/(:num)', 'Home::update/$1', ['as' => 'analises_percepcao.update']);
@@ -82,7 +82,7 @@ $routes->group('analises', static function ($routes) {
 
     $routes->group('adl', ['namespace' => 'App\Controllers\Analises\Adl'], static function ($routes) {
         $routes->get('/', 'Home::index', ['as' => 'analises_adl']);
-        $routes->post('listar', 'Home::list', ['as' => 'analises_adl.list']);
+        $routes->get('listar', 'Home::list', ['as' => 'analises_adl.list']);
         $routes->post('criar', 'Home::create', ['as' => 'analises_adl.create']);
         $routes->get('editar/(:num)', 'Home::edit/$1', ['as' => 'analises_adl.edit']);
         $routes->put('atualizar/(:num)', 'Home::update/$1', ['as' => 'analises_adl.update']);
@@ -91,7 +91,7 @@ $routes->group('analises', static function ($routes) {
 
     $routes->group('lucratividade', ['namespace' => 'App\Controllers\Analises\Lucratividade'], static function ($routes) {
         $routes->get('/', 'Home::index', ['as' => 'analises_lucratividade']);
-        $routes->post('listar', 'Home::list', ['as' => 'analises_lucratividade.list']);
+        $routes->get('listar', 'Home::list', ['as' => 'analises_lucratividade.list']);
         $routes->post('criar', 'Home::create', ['as' => 'analises_lucratividade.create']);
         $routes->get('editar/(:num)', 'Home::edit/$1', ['as' => 'analises_lucratividade.edit']);
         $routes->put('atualizar/(:num)', 'Home::update/$1', ['as' => 'analises_lucratividade.update']);
@@ -100,7 +100,7 @@ $routes->group('analises', static function ($routes) {
 
     $routes->group('ge', ['namespace' => 'App\Controllers\Analises\Ge'], static function ($routes) {
         $routes->get('/', 'Home::index', ['as' => 'analises_ge']);
-        $routes->post('listar', 'Home::list', ['as' => 'analises_ge.list']);
+        $routes->get('listar', 'Home::list', ['as' => 'analises_ge.list']);
         $routes->post('criar', 'Home::create', ['as' => 'analises_ge.create']);
         $routes->get('editar/(:num)', 'Home::edit/$1', ['as' => 'analises_ge.edit']);
         $routes->put('atualizar/(:num)', 'Home::update/$1', ['as' => 'analises_ge.update']);
