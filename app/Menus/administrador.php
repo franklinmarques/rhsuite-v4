@@ -4,10 +4,10 @@ return [
     [
         'title' => 'Início',
         'icon' => 'house',
-        'url' => '/',
+        'route' => '/',
     ],
     [
-        'title' => 'Lista de Pendências',
+        'title' => 'Processos de Atividades',
         'icon' => 'calendar',
         'route' => 'processos_de_atividades',
     ],

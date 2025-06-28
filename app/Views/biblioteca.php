@@ -1,6 +1,7 @@
 <?= $this->extend('layout/default') ?>
 
 <?= $this->section('content') ?>
+<?= view_cell('BreadcrumbCell', ['active' => 'Biblioteca']) ?>
 <div id="alert"></div>
 <section class="card border-secondary">
     <header class="card-header text-bg-default d-flex align-items-center">

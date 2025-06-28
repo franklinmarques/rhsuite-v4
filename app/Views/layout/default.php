@@ -33,6 +33,7 @@ use Mihatori\CodeigniterVite\Vite;
                 <div data-simplebar class="content-body">
                     <?= $this->renderSection('content') ?>
                     <?= $this->include('layout/scrollspy') ?>
+                </div>
             </section>
             <div id="toast-container" class="toast-container position-fixed top-0 mt-4 mt-md-5 end-0 p-3"></div>
         </section>

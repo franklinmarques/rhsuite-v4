@@ -14,7 +14,7 @@
  * @see: https://codeigniter.com/user_guide/extending/common.html
  */
 
-function read_file(string $filename = null): false|string|null
+function read_file(?string $filename = null): false|string|null
 {
     $filepath = WRITEPATH . 'uploads/' . $filename;
     if (!is_file($filepath)) {

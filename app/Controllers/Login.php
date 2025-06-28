@@ -3,6 +3,8 @@
 namespace App\Controllers;
 
 use App\Libraries\Auth;
+use CodeIgniter\HTTP\Exceptions\HTTPException;
+use Mpdf\Http\Exception\RequestException;
 use ReflectionException;
 
 class Login extends BaseController
@@ -23,10 +25,15 @@ class Login extends BaseController
             return $this->response->setStatusCode(401)->setJSON(['error' => $auth->errors()]);
         }
         $redirectUrl = base_url(urldecode($this->request->getPost('return_to')));
-        $isValidUrl = get_headers($redirectUrl, true)[1] ?? null;
+        try {
+            $client = service('curlrequest');
+            $client->request('GET', $redirectUrl);
+        } catch (RequestException|HTTPException $e) {
+            $redirectUrl = '/';
+        }
         return $this->response->setJSON([
             'message' => 'Login efetuado com sucesso! Carregando...',
-            'redirect' => $isValidUrl ? $redirectUrl : '/',
+            'redirect' => $redirectUrl,
         ]);
     }
 }
