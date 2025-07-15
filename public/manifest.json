@@ -1,10 +1,10 @@
 {
   "assets/main.js": {
-    "file": "build/main.1e65e4b9.js",
+    "file": "build/main.49d5c041.js",
     "src": "assets/main.js",
     "isEntry": true,
     "css": [
-      "build/main.0ea2265b.css"
+      "build/main.02a046f9.css"
     ]
   }
 }

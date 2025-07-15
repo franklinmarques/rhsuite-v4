@@ -1,3 +1,11 @@
+<?php
+
+use App\Enums\Usuario\TipoEnum;
+
+/**
+ * @var int $totalFilters
+ */
+?>
 <?= $this->extend('layout/default') ?>
 
 <?= $this->section('content') ?>
@@ -13,11 +21,69 @@
     <div class="card-body">
         <div class="tab-pane show active" id="nav_office" role="tabpanel" aria-labelledby="nav_office-tab"
              tabindex="0">
-            <div class="row-cols-auto mb-5">
-                <button id="new_office" class="btn btn-sm btn-primary" onclick="addCurso()"><i
-                            class="fa fa-plus" data-bs-toggle="modal" data-bs-target="#modalCurso"></i> Novo
-                    treinamento
-                </button>
+            <div class="row justify-content-between">
+                <div class="col">
+                    <button class="btn btn-sm btn-primary" onclick="addCurso()">
+                        <i class="fa fa-plus"></i><span class="d-none d-sm-inline"> Novo treinamento</span>
+                    </button>
+                </div>
+                <div class="col-auto">
+                    <button id="btnFiltro" class="btn btn-sm btn-secondary" type="button"
+                            data-bs-toggle="collapse" data-bs-target="#collapseFiltro" aria-expanded="false"
+                            aria-controls="collapseFiltro" title="Exibir filtros">
+                        <i class="fa fa-eye"></i><span class="d-none d-sm-inline"> Filtros</span>
+                        <?php if ($totalFilters): ?>
+                            <span class="badge rounded-pill text-bg-warning"><?= $totalFilters ?></span>
+                        <?php endif; ?>
+                    </button>
+                </div>
+            </div>
+            <div class="collapse mt-3" id="collapseFiltro">
+                <form id="form_filtro">
+                    <div class="card card-body">
+                        <div class="row">
+                            <?php if (session('tipo') === TipoEnum::ADMINISTRADOR->value): ?>
+                                <div class="col col-md-auto mb-3">
+                                    <label for="filtro_acesso" class="form-label">Acesso</label>
+                                    <select id="filtro_acesso" name="acesso" class="form-select"
+                                            form="form_filtro">
+                                        <option value="">Todos</option>
+                                    </select>
+                                </div>
+                            <?php endif; ?>
+                            <?php if (session('tipo') === TipoEnum::EMPRESA->value): ?>
+                                <div class="col col-md-auto mb-3">
+                                    <label for="filtro_tipo" class="form-label">Tipo</label>
+                                    <select id="filtro_tipo" name="tipo" class="form-select" form="form_filtro">
+                                        <option value="">Todos</option>
+                                    </select>
+                                </div>
+                            <?php endif; ?>
+                            <div class="col mb-3">
+                                <label for="filtro_categoria" class="form-label">Categoria</label>
+                                <select id="filtro_categoria" name="categoria" class="form-select">
+                                    <option value="">Todas</option>
+                                </select>
+                            </div>
+                            <div class="col mb-3">
+                                <label for="filtro_area_conhecimento" class="form-label">Área de conhecimento</label>
+                                <select id="filtro_area_conhecimento" name="area_conhecimento" class="form-select">
+                                    <option value="">Todas</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="row justify-content-end">
+                            <div class="col-auto">
+                                <button type="reset" class="btn btn-sm btn-secondary" id="btnLimparFiltros">
+                                    <i class="fa fa-eraser"></i> Limpar filtros
+                                </button>
+                                <button type="submit" class="btn btn-sm btn-default" id="btnFiltrarResultados">
+                                    <i class="fa fa-filter"></i> Filtrar resultados
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </form>
             </div>
             <div class="table-responsive">
                 <table id="table_curso" class="table align-middle table-striped table-sm mt-3 w-100">
@@ -25,6 +91,7 @@
                     <tr>
                         <th scope="col" class="text-end">#</th>
                         <th scope="col">Acesso</th>
+                        <th scope="col">Tipo</th>
                         <th scope="col">Nome</th>
                         <th scope="col" class="text-center">Ações</th>
                     </tr>
@@ -134,6 +201,8 @@
 <script type="module">
     let id_curso = '';
 
+    const filtro = new SearchFilter('#btnFiltro', () => tableCurso.draw());
+
     const modalCurso = new bootstrap.Modal('#modal_curso');
 
     const tagify = new Tagify(document.getElementById('tags'), {
@@ -143,7 +212,15 @@
     const tableCurso = new DataTable('#table_curso', {
         order: [[0, 'asc']],
         ajax: {
-            url: '<?= url_to('treinamentos.list') ?>'
+            url: '<?= url_to('treinamentos.list') ?>',
+            data: d => {
+                d.filtro = filtro.getUrlParams();
+                return d;
+            },
+            dataSrc: ({dropdowns, data}) => {
+                filtro.fillForm(dropdowns);
+                return data;
+            }
         },
         columnDefs: [
             {
@@ -158,17 +235,22 @@
                 targets: 0
             },
             {
-                name: 'titulo',
+                name: 'acesso',
+                className: 'text-center',
+                visible: <?= session('tipo') === TipoEnum::ADMINISTRADOR->value ? 'true' : 'false' ?>,
                 targets: 1
             },
             {
-                name: 'disciplina',
+                name: 'tipo',
+                className: 'text-center',
+                visible: <?= session('tipo') === TipoEnum::EMPRESA->value ? 'true' : 'false' ?>,
                 targets: 2
             },
             {
                 type: 'string',
-                width: '50%',
-                targets: [1, 2]
+                name: 'nome',
+                width: '100%',
+                targets: 3
             },
             {
                 type: 'html',

@@ -65,9 +65,9 @@ abstract class BaseController extends Controller
         // E.g.: $this->session = \Config\Services::session();
     }
 
-    protected function getQueryParams(): array
+    protected function getQueryParams(array $params = []): array
     {
-        parse_str(urldecode(request()->getUri()->getQuery()), $data);
+        parse_str(urldecode(request()->getUri()->getQuery(['only' => $params])), $data);
         return $data;
     }
 

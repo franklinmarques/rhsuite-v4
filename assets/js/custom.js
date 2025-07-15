@@ -490,8 +490,9 @@ const SearchFilter = class {
             }
             const formData = event.type === 'submit' ? new FormData(event.currentTarget, event.submitter) : new FormData(event.currentTarget);
             const q = [];
-            for (const [key, value] of Object.entries(Object.fromEntries(formData))) {
+            for (let [key, value] of Object.entries(Object.fromEntries(formData))) {
                 if (value.length > 0) {
+                    value = typeof value === 'string' ? value.replace('&', '%26').replace('=', '%3D') : value;
                     q.push(encodeURI(`${key}=${value}`));
                 }
             }
@@ -505,7 +506,8 @@ const SearchFilter = class {
     serializeData = () => {
         const formData = new FormData(this.formFiltro);
         const q = [];
-        for (const [key, value] of Object.entries(Object.fromEntries(formData))) {
+        for (let [key, value] of Object.entries(Object.fromEntries(formData))) {
+            value = typeof value === 'string' ? value.replace('&', '%26').replace('=', '%3D') : value;
             q.push(encodeURI(`${key}=${value}`));
         }
         return q.join('&');
