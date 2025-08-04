@@ -16,6 +16,14 @@ label:not(:empty):has(+ div textarea:required):after {
     color: var(--bs-danger);
 }
 
+.form-label {
+    margin-bottom: .2rem;
+}
+
+.modal-content {
+    border-radius: 0;
+}
+
 .breadcrumb {
     --bs-breadcrumb-margin-bottom: .5rem;
 }
@@ -326,6 +334,11 @@ ul.sidebar-menu li a i {
 section.card {
     min-height: calc(100vh - 132px);
     box-shadow: 0.1rem 0.2rem 0.3rem rgba(0, 0, 0, 0.2);
+    border-radius: 0;
+}
+
+section.card .card-header {
+    border-radius: 0;
 }
 
 .dropdown .dropdown-menu {

@@ -1,7 +1,6 @@
 <?php
 
 use CodeIgniter\HTTP\Header;
-use Config\Services;
 use CodeIgniter\CodeIgniter;
 
 /**
@@ -34,7 +33,7 @@ $errorId = uniqid('error', true);
 <!-- Header -->
 <div class="header">
     <div class="environment">
-        Displayed at <?= esc(date('H:i:sa')) ?> &mdash;
+        Displayed at <?= esc(date('H:i:s')) ?> &mdash;
         PHP: <?= esc(PHP_VERSION) ?> &mdash;
         CodeIgniter: <?= esc(CodeIgniter::CI_VERSION) ?> --
         Environment: <?= ENVIRONMENT ?>
@@ -104,7 +103,7 @@ $errorId = uniqid('error', true);
                     <?php foreach ($trace as $index => $row) : ?>
 
                         <li>
-                            <div>
+                            <p>
                                 <!-- Trace info -->
                                 <?php if (isset($row['file']) && is_file($row['file'])) : ?>
                                     <?php
@@ -120,44 +119,43 @@ $errorId = uniqid('error', true);
 
                                 <!-- Class/Method -->
                                 <?php if (isset($row['class'])) : ?>
-                                    &nbsp;&nbsp;&mdash;&nbsp;&nbsp;<?= esc($row['class'] . $row['type'] . $row['function']) ?>
-                                    <?php if (!empty($row['args'])) : ?>
-                                        <?php $argsId = $errorId . 'args' . $index ?>
-                                        ( <a href="#"
-                                             onclick="return toggle('<?= esc($argsId, 'attr') ?>');">arguments</a> )
-                                        <div class="args" id="<?= esc($argsId, 'attr') ?>">
-                                            <table style="border-spacing: 0">
+                                &nbsp;&nbsp;&mdash;&nbsp;&nbsp;<?= esc($row['class'] . $row['type'] . $row['function']) ?>
+                                <?php if (!empty($row['args'])) : ?>
+                                <?php $argsId = $errorId . 'args' . $index ?>
+                                ( <a href="#" onclick="return toggle('<?= esc($argsId, 'attr') ?>');">arguments</a> )
+                            <div class="args" id="<?= esc($argsId, 'attr') ?>">
+                                <table style="border-spacing: 0">
 
-                                                <?php
-                                                $params = null;
-                                                // Reflection by name is not available for closure function
-                                                if (!str_ends_with($row['function'], '}')) {
-                                                    $mirror = isset($row['class']) ? new ReflectionMethod($row['class'], $row['function']) : new ReflectionFunction($row['function']);
-                                                    $params = $mirror->getParameters();
-                                                }
+                                    <?php
+                                    $params = null;
+                                    // Reflection by name is not available for closure function
+                                    if (!str_ends_with($row['function'], '}')) {
+                                        $mirror = isset($row['class']) ? new ReflectionMethod($row['class'], $row['function']) : new ReflectionFunction($row['function']);
+                                        $params = $mirror->getParameters();
+                                    }
 
-                                                foreach ($row['args'] as $key => $value) : ?>
-                                                    <tr>
-                                                        <td>
-                                                            <code><?= esc(isset($params[$key]) ? '$' . $params[$key]->name : "#$key") ?></code>
-                                                        </td>
-                                                        <td>
-                                                            <pre><?= esc(print_r($value, true)) ?></pre>
-                                                        </td>
-                                                    </tr>
-                                                <?php endforeach ?>
+                                    foreach ($row['args'] as $key => $value) : ?>
+                                        <tr>
+                                            <td>
+                                                <code><?= esc(isset($params[$key]) ? '$' . $params[$key]->name : "#{$key}") ?></code>
+                                            </td>
+                                            <td>
+                                                <pre><?= esc(print_r($value, true)) ?></pre>
+                                            </td>
+                                        </tr>
+                                    <?php endforeach ?>
 
-                                            </table>
-                                        </div>
-                                    <?php else : ?>
-                                        ()
-                                    <?php endif; ?>
-                                <?php endif; ?>
-
-                                <?php if (!isset($row['class']) && isset($row['function'])) : ?>
-                                    &nbsp;&nbsp;&mdash;&nbsp;&nbsp;    <?= esc($row['function']) ?>()
-                                <?php endif; ?>
+                                </table>
                             </div>
+                            <?php else : ?>
+                                ()
+                            <?php endif; ?>
+                            <?php endif; ?>
+
+                            <?php if (!isset($row['class']) && isset($row['function'])) : ?>
+                                &nbsp;&nbsp;&mdash;&nbsp;&nbsp;    <?= esc($row['function']) ?>()
+                            <?php endif; ?>
+                            </p>
 
                             <!-- Source? -->
                             <?php if (isset($row['file']) && is_file($row['file']) && isset($row['class'])) : ?>
@@ -239,7 +237,7 @@ $errorId = uniqid('error', true);
 
             <!-- Request -->
             <div class="content" id="request">
-                <?php $request = Services::request(); ?>
+                <?php $request = service('request'); ?>
 
                 <table>
                     <tbody>
@@ -357,7 +355,7 @@ $errorId = uniqid('error', true);
 
             <!-- Response -->
             <?php
-            $response = Services::response();
+            $response = service('response');
             $response->setStatusCode(http_response_code());
             ?>
             <div class="content" id="response">
