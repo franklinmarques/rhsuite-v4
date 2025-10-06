@@ -182,7 +182,7 @@ class GestaoDeProcessos extends BaseController
         ];
     }
 
-    public function new()
+    public function new(): ResponseInterface
     {
         $data['id_empresa'] = session('id_empresa');
         $data['urlPaginas'] = self::getUrlPaginas();
@@ -192,7 +192,6 @@ class GestaoDeProcessos extends BaseController
     public function create(): ResponseInterface
     {
         return $this->baseCreate(new Abcbr304ProcessoModel, new Abcbr304ProcessoEntity, 'Processo criado com sucesso!');
-
     }
 
     public function edit(int $id): ResponseInterface

@@ -52,7 +52,7 @@ use App\Cells\FileinputCell;
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
             <div class="modal-body">
-                <form action="#" id="form_processo" class="row">
+                <form action="#" id="form_processo" class="row" enctype="multipart/form-data">
                     <div class="col-12 mb-3">
                         <label for="url_pagina" class="form-label">URL da página</label>
                         <?= form_dropdown('url_pagina', $urlPaginas, '', 'id="url_pagina" class="form-select" required') ?>
