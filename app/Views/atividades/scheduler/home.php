@@ -98,6 +98,13 @@ use App\Cells\FileinputCell;
             </div>
             <div class="modal-body">
                 <form action="#" id="form_atividade" class="row">
+                    <div class="col-12 row">
+                        <div class="col-12 col-md-auto mb-3">
+                            <label for="data_limite" class="form-label">Data limite</label>
+                            <input type="text" class="form-control flatpickr" name="data_limite" id="data_limite">
+                            <div class="invalid-feedback"></div>
+                        </div>
+                    </div>
                     <div class="col-12 col-lg-6 mb-3">
                         <label for="atividade" class="form-label">Atividade</label>
                         <textarea class="form-control" name="atividade" id="atividade" required></textarea>
@@ -106,11 +113,6 @@ use App\Cells\FileinputCell;
                     <div class="col-12 col-lg-6 mb-3">
                         <label for="objetivos" class="form-label">Objetivos</label>
                         <textarea class="form-control" name="objetivos" id="objetivos"></textarea>
-                        <div class="invalid-feedback"></div>
-                    </div>
-                    <div class="col-12 mb-3">
-                        <label for="data_limite" class="form-label">Data limite</label>
-                        <input type="text" class="form-control" name="data_limite" id="data_limite">
                         <div class="invalid-feedback"></div>
                     </div>
                     <div class="col-12 col-lg-6 mb-3">
@@ -218,6 +220,13 @@ use App\Cells\FileinputCell;
 
     const modalAtividade = new bootstrap.Modal('#modal_atividade');
     const modalDocumentos = new bootstrap.Modal('#modal_documentos');
+
+    const fp = flatpickr('.flatpickr', {
+        altFormat: 'd/m/Y',
+        dateFormat: 'Y-m-d',
+        altInput: true,
+        static: true,
+    });
 
     const tableAtividades = new DataTable('#table_atividades', {
         order: [[0, 'asc']],

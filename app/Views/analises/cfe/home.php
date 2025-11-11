@@ -54,7 +54,7 @@
                     </div>
                     <div class="col mb-3">
                         <label for="data" class="form-label w-100">Data</label>
-                        <input type="text" class="form-control text-center flatpickr" name="data" id="data" required>
+                        <input type="text" class="form-control flatpickr" name="data" id="data" required>
                         <div class="invalid-feedback"></div>
                     </div>
                     <div class="col mb-3">

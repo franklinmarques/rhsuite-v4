@@ -102,12 +102,12 @@ use App\Enums\Usuario\TipoEnum;
                             <div class="col-2 mb-3">
                                 <label for="filtro_data_inicio" class="form-label">Data início</label>
                                 <input id="filtro_data_inicio" name="inicio" type="text" value="<?= $inicio ?>"
-                                       class="form-control text-center flatpickr">
+                                       class="form-control flatpickr">
                             </div>
                             <div class="col-2 mb-3">
                                 <label for="filtro_data_termino" class="form-label">Data término</label>
                                 <input id="filtro_data_termino" name="termino" type="text"
-                                       value="<?= $termino ?>" class="form-control text-center flatpickr">
+                                       value="<?= $termino ?>" class="form-control flatpickr">
                             </div>
                         </div>
                         <div class="row">
@@ -210,7 +210,7 @@ use App\Enums\Usuario\TipoEnum;
                         </div>
                         <div class="col-3 mb-3">
                             <label for="data_abertura" class="form-label">Data abertura RP</label>
-                            <input type="text" class="form-control text-center flatpickr" name="data_abertura"
+                            <input type="text" class="form-control flatpickr" name="data_abertura"
                                    id="data_abertura" required>
                             <div class="invalid-feedback"></div>
                         </div>
@@ -235,7 +235,7 @@ use App\Enums\Usuario\TipoEnum;
                             <div class="row-cols">
                                 <label for="data_processo_seletivo" class="form-label">Data início processo
                                     seletivo</label>
-                                <input type="text" class="form-control text-center flatpickr"
+                                <input type="text" class="form-control flatpickr"
                                        name="data_processo_seletivo" id="data_processo_seletivo">
                                 <div class="invalid-feedback"></div>
                             </div>
@@ -270,14 +270,14 @@ use App\Enums\Usuario\TipoEnum;
                         <div class="row gestao_pessoas">
                             <div class="col-3 mb-3">
                                 <label for="data_fechamento" class="form-label">Data fechamento RP</label>
-                                <input type="text" class="form-control text-center flatpickr" name="data_fechamento"
+                                <input type="text" class="form-control flatpickr" name="data_fechamento"
                                        id="data_fechamento">
                                 <div class="invalid-feedback"></div>
                             </div>
                             <div class="col-3 mb-3">
                                 <label for="data_solicitacao_exame" class="form-label">Data solicitação exame
                                     médico</label>
-                                <input type="text" class="form-control text-center flatpickr"
+                                <input type="text" class="form-control flatpickr"
                                        name="data_solicitacao_exame" id="data_solicitacao_exame">
                                 <div class="invalid-feedback"></div>
                             </div>
@@ -289,13 +289,13 @@ use App\Enums\Usuario\TipoEnum;
                             </div>
                             <div class="col-3 mb-3">
                                 <label for="data_suspensao" class="form-label">Data suspensão RP</label>
-                                <input type="text" class="form-control text-center flatpickr" name="data_suspensao"
+                                <input type="text" class="form-control flatpickr" name="data_suspensao"
                                        id="data_suspensao">
                                 <div class="invalid-feedback"></div>
                             </div>
                             <div class="col-3 mb-3">
                                 <label for="data_cancelamento" class="form-label">Data cancelamento RP</label>
-                                <input type="text" class="form-control text-center flatpickr" name="data_cancelamento"
+                                <input type="text" class="form-control flatpickr" name="data_cancelamento"
                                        id="data_cancelamento">
                                 <div class="invalid-feedback"></div>
                             </div>
@@ -425,7 +425,7 @@ use App\Enums\Usuario\TipoEnum;
                         <div class="row align-items-start">
                             <div class="col-3 mb-3">
                                 <label for="data_aprovacao" class="form-label">Data de aprovação</label>
-                                <input type="text" class="form-control text-center flatpickr" name="data_aprovacao"
+                                <input type="text" class="form-control flatpickr" name="data_aprovacao"
                                        id="data_aprovacao">
                                 <div class="invalid-feedback"></div>
                             </div>
@@ -480,7 +480,7 @@ use App\Enums\Usuario\TipoEnum;
                         <div class="row">
                             <div class="col-3 mb-3">
                                 <label for="data_nascimento" class="form-label">Data de nascimento</label>
-                                <input type="text" class="form-control text-center flatpickr" name="data_nascimento"
+                                <input type="text" class="form-control flatpickr" name="data_nascimento"
                                        id="data_nascimento">
                                 <div class="invalid-feedback"></div>
                             </div>
@@ -492,7 +492,7 @@ use App\Enums\Usuario\TipoEnum;
                             </div>
                             <div class="col-3 mb-3">
                                 <label for="rg_data_emissao" class="form-label">Data de emissão do RG</label>
-                                <input type="text" class="form-control text-center flatpickr" name="rg_data_emissao"
+                                <input type="text" class="form-control flatpickr" name="rg_data_emissao"
                                        id="rg_data_emissao" required>
                                 <div class="invalid-feedback"></div>
                             </div>
@@ -655,7 +655,7 @@ use App\Enums\Usuario\TipoEnum;
                     <div class="row align-items-end">
                         <div class="col-3 mb-3">
                             <label for="previsao_inicio" class="form-label">Previsão de início</label>
-                            <input type="text" class="form-control text-center flatpickr" name="previsao_inicio"
+                            <input type="text" class="form-control flatpickr" name="previsao_inicio"
                                    id="previsao_inicio" required>
                             <div class="invalid-feedback"></div>
                         </div>

@@ -345,6 +345,14 @@ section.card .card-header {
     margin: 0 !important;
 }
 
+.flatpickr-wrapper {
+    display: block;
+}
+
+.flatpickr-wrapper .form-control {
+    text-align: center;
+}
+
 .flatpickr-calendar.open {
     z-index: 999;
 }

@@ -118,7 +118,7 @@ use App\Enums\RecutamentoUsuario\StatusEnum;
                         <label for="data_nascimento" class="col-sm-2 col-form-label d-flex justify-content-end">Data de
                             nascimento</label>
                         <div class="col-2">
-                            <input type="text" class="form-control text-center flatpickr" id="data_nascimento"
+                            <input type="text" class="form-control flatpickr" id="data_nascimento"
                                    name="data_nascimento" value="<?= $candidato->data_nascimento ?>">
                             <div class="invalid-feedback"></div>
                         </div>
@@ -159,14 +159,14 @@ use App\Enums\RecutamentoUsuario\StatusEnum;
                             <label for="data_inscricao" class="col-sm-2 col-form-label d-flex justify-content-end">Data/hora
                                 de inscrição</label>
                             <div class="col-2">
-                                <input type="text" class="form-control text-center flatpickr_2" id="data_inscricao"
+                                <input type="text" class="form-control flatpickr_2" id="data_inscricao"
                                        name="data_inscricao" value="<?= $candidato->data_inscricao ?>">
                                 <div class="invalid-feedback"></div>
                             </div>
                             <label for="data_edicao" class="col-2 col-form-label d-flex justify-content-end">Data/hora
                                 de atualização</label>
                             <div class="col-2">
-                                <input type="text" class="form-control text-center flatpickr_2" id="data_edicao"
+                                <input type="text" class="form-control flatpickr_2" id="data_edicao"
                                        name="data_edicao" value="<?= $candidato->data_edicao ?>">
                                 <div class="invalid-feedback"></div>
                             </div>
@@ -222,7 +222,7 @@ use App\Enums\RecutamentoUsuario\StatusEnum;
                         <label for="rg_data_emissao" class="col-2 col-form-label d-flex justify-content-end">Data de
                             emissão do RG</label>
                         <div class="col-2">
-                            <input type="text" class="form-control text-center flatpickr" id="rg_data_emissao"
+                            <input type="text" class="form-control flatpickr" id="rg_data_emissao"
                                    name="rg_data_emissao" value="<?= $candidato->rg_data_emissao ?>">
                             <div class="invalid-feedback"></div>
                         </div>
@@ -621,7 +621,7 @@ use App\Enums\RecutamentoUsuario\StatusEnum;
                                     entrada</label>
                                 <div class="col-2">
                                     <input id="data_entrada_<?= $i ?>" name="data_entrada[<?= $i ?>]" type="text"
-                                           class="form-control text-center flatpickr"
+                                           class="form-control flatpickr"
                                            value="<?= $historicoProfissional->data_entrada ?>" required>
                                     <div class="invalid-feedback"></div>
                                 </div>
@@ -629,7 +629,7 @@ use App\Enums\RecutamentoUsuario\StatusEnum;
                                     saída</label>
                                 <div class="col-2">
                                     <input id="data_saida_<?= $i ?>" name="data_saida[<?= $i ?>]" type="text"
-                                           class="form-control text-center flatpickr"
+                                           class="form-control flatpickr"
                                            value="<?= $historicoProfissional->data_saida ?>">
                                     <div class="invalid-feedback"></div>
                                 </div>

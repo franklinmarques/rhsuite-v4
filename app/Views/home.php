@@ -390,7 +390,7 @@
                 <form action="#" id="form_evento_calendario" class="row">
                     <div class="col-12 mb-3">
                         <label for="data_para" class="form-label">Data/hora</label>
-                        <input type="text" class="form-control text-center flatpickr" name="date_to"
+                        <input type="text" class="form-control flatpickr" name="date_to"
                                id="data_para" required>
                         <div class="invalid-feedback"></div>
                     </div>

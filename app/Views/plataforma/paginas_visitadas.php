@@ -56,12 +56,12 @@
                             <div class="col mb-3">
                                 <label for="filtro_data_inicio" class="form-label w-100">Data de início</label>
                                 <input id="filtro_data_inicio" name="inicio" type="text" value="<?= esc($inicio) ?>"
-                                       class="form-control text-center flatpickr">
+                                       class="form-control flatpickr">
                             </div>
                             <div class="col mb-3">
                                 <label for="filtro_data_termino" class="form-label w-100">Data de término</label>
                                 <input id="filtro_data_termino" name="termino" type="text" value="<?= esc($termino) ?>"
-                                       class="form-control text-center flatpickr">
+                                       class="form-control flatpickr">
                             </div>
                             <div class="col align-content-end mb-3">
                                 <button type="reset" class="btn btn-sm btn-secondary" id="btnLimparFiltros">
@@ -128,7 +128,7 @@
                                 </label>
                             </div>
                             <label for="datas"></label>
-                            <input id="datas" name="datas" type="text" class="form-control text-center flatpickr"
+                            <input id="datas" name="datas" type="text" class="form-control flatpickr"
                                    required>
                             <div class="invalid-feedback"></div>
                         </div>

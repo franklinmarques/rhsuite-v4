@@ -156,7 +156,7 @@
                                 </label>
                             </div>
                             <label for="datas"></label>
-                            <input id="datas" name="datas" type="text" class="form-control text-center flatpickr"
+                            <input id="datas" name="datas" type="text" class="form-control flatpickr"
                                    required>
                             <div class="invalid-feedback"></div>
                         </div>

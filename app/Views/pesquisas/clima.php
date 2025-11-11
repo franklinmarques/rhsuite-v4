@@ -56,13 +56,13 @@
                     </div>
                     <div class="col-12 mb-3">
                         <label for="data_inicio" class="form-label">Data de início</label>
-                        <input type="text" class="form-control text-center flatpickr" name="data_inicio"
+                        <input type="text" class="form-control flatpickr" name="data_inicio"
                                id="data_inicio" required>
                         <div class="invalid-feedback"></div>
                     </div>
                     <div class="col-12 mb-3">
                         <label for="data_termino" class="form-label">Data de término</label>
-                        <input type="text" class="form-control text-center flatpickr" name="data_termino"
+                        <input type="text" class="form-control flatpickr" name="data_termino"
                                id="data_termino" required>
                         <div class="invalid-feedback"></div>
                     </div>

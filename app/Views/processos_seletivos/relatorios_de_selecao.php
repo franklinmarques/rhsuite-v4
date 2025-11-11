@@ -44,12 +44,12 @@
                             <div class="col-12">
                                 <label for="mes_ano_inicio" class="form-label">Mês/ano de início</label>
                                 <input id="mes_ano_inicio" name="mes_ano_inicio" type="text"
-                                       value="<?= $mesAnoInicio ?>" class="form-control text-center flatpickr">
+                                       value="<?= $mesAnoInicio ?>" class="form-control flatpickr">
                             </div>
                             <div class="col-12">
                                 <label for="mes_ano_termino" class="form-label">Mês/ano de término</label>
                                 <input id="mes_ano_termino" name="mes_ano_termino" type="text"
-                                       value="<?= $mesAnoTermino ?>" class="form-control text-center flatpickr">
+                                       value="<?= $mesAnoTermino ?>" class="form-control flatpickr">
                             </div>
                             <div class="col-12">
                                 <button type="reset" class="btn btn-sm btn-secondary" id="btnLimparFiltros">
