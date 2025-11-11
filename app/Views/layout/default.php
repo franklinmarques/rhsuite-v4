@@ -30,7 +30,7 @@ use Mihatori\CodeigniterVite\Vite;
         <?= $this->include('layout/sidebar') ?>
         <section id="main-content">
             <section class="wrapper">
-                <div data-simplebar class="content-body">
+                <div class="content-body">
                     <?= $this->renderSection('content') ?>
                     <?= $this->include('layout/scrollspy') ?>
                 </div>
@@ -38,9 +38,6 @@ use Mihatori\CodeigniterVite\Vite;
             <div id="toast-container" class="toast-container position-fixed top-0 mt-4 mt-md-5 end-0 p-3"></div>
         </section>
         <?= $this->renderSection('modal') ?>
-        <form id="form_csrf">
-            <?= csrf_field() ?>
-        </form>
     </section>
     <?= $this->include('layout/loading') ?>
 </div>
@@ -78,6 +75,9 @@ use Mihatori\CodeigniterVite\Vite;
     })
 </script>
 <?= Vite::tags()['js'] ?>
+<script type="module">
+    loadAjaxSetupCsrfMeta('<?= csrf_header() ?>');
+</script>
 <?= $this->renderSection('scripts') ?>
 </body>
 </html>
